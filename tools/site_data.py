@@ -300,8 +300,9 @@ PRODUCTS = [
     },
 ]
 
-# Hidden until there are better photos of them (Omar, 11 Dec 2026). Remove an id to show it again.
-HIDDEN = {"swab", "fabric-roll"}
+# Products to hide from every page and form. Empty: all are shown (Omar, 11 Dec 2026: the swab and roll stay as
+# products; they are only kept out of the range images).
+HIDDEN = set()
 PRODUCTS = [p for p in PRODUCTS if p["id"] not in HIDDEN]
 CATEGORIES = [c for c in CATEGORIES if any(p["cat"] == c["id"] for p in PRODUCTS)]
 

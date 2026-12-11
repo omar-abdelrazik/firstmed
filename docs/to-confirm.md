@@ -12,7 +12,7 @@ The site only states what's known. These items are written carefully or left out
 - [ ] The coverage map places a few cities per region for orientation only. It draws no borders between regions.
 - [x] Founded 2021 by partners with more than thirty years in medical supplies; the factory started production in 2022.
 - [ ] Which products are made in the factory: the site says the Right Pro adhesive dressing, the absorbent dressing and the eye patch.
-- [ ] **Hidden for now:** the non-woven swab and the non-woven fabric roll (Omar, 11 Dec 2026), until there are better photos. To bring them back, remove their ids from `HIDDEN` in `tools/site_data.py` and rebuild.
+- [ ] The non-woven swab and fabric roll stay on the site as products, but are kept out of the range images (Omar, 11 Dec 2026). Their photos are small (360 px); better photos are wanted. `HIDDEN` in `tools/site_data.py` can hide a product everywhere if ever needed.
 - [ ] Children's eye patch: it is in the latest catalogue. Add it? Box and carton counts needed.
 - [ ] Import: described as items outside our own range, sourced on request, with the manufacturer's and the item's documents checked. Is this how the import side works today?
 - [ ] Export buyers are described as hospitals, medical centres and distributors abroad.
