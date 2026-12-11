@@ -261,8 +261,8 @@
 <p class="wrap clients-more">{{ tt(CLIENT_GROUPS) }}</p>
 {%- endmacro %}
 {% macro client(c) -%}
-<li class="client">
-  {% if c.logo %}{{ img(c.logo, tt(c.name)) }}
+<li class="client{{ ' client--logo' if c.logo }}">
+  {% if c.logo %}{{ img(c.logo, tt(c.name) if c.wordmark else '', 'client-logo') }}{% if not c.wordmark %}<span>{{ tt(c.name) }}</span>{% endif %}
   {% else %}{% if c.icon %}{{ icon(c.icon) }}{% endif %}<span>{{ tt(c.name) }}</span>{% endif %}
 </li>
 {%- endmacro %}

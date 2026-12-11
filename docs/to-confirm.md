@@ -20,14 +20,13 @@ The site only states what's known. These items are written carefully or left out
 ## Clients
 
 - [x] Named: المجمع الطبي للقوات المسلحة بالمعادي (Maadi Armed Forces Medical Complex), المركز الطبي العالمي (International Medical Center), شركات الإنتاج الحربي (Military Production companies), أمان. Names checked against official sources (presidency.eg, the Ministry of Military Production).
-- [ ] «أمان»: which organisation exactly? The full name is needed.
-- [ ] Logos: send the official logo files (SVG or a large PNG), with each client's approval, especially the military bodies. They drop into `assets/img/clients/`.
+- [x] Logos received from Omar (11 Dec 2026) and shown in the clients strip: Maadi complex, IMC, the Ministry of Military Production emblem (shown for «شركات الإنتاج الحربي»), and Aman (its wordmark). Each needs the client's approval, especially the military bodies.
+- [ ] Military Production: keep the name «شركات الإنتاج الحربي» under the Ministry's emblem, or write «وزارة الإنتاج الحربي»?
 - [ ] Private hospitals, clinics, pharmacies and distributors are mentioned as groups, under the strip.
 
 ## Images
 
 - [ ] **Production line photo:** the manufacturing page shows the Right Pro boxes for now. Wanted: real photos of the 3MA line and team, or a licensed stock photo (no other company's name or logo). No AI-made factory, and no building with the 3MA logo that isn't ours.
-- [ ] Client logos still to come (see above).
 - The hero still life and the range image are enhanced visuals of our own boxes.
 - The printed pouch films are the owner's photos, straightened and cleaned.
 - The catalogue photos (box, pouch and piece for each size) come from the December 2026 price lists.

@@ -152,13 +152,13 @@ SERVICES = [
 
 # ---------------------------------------------------------------- clients
 # Named clients scroll in the strip; groups of clients are listed in one line under it.
-# To show a logo: put the file in assets/img/clients/ and set "logo" to its path (img/clients/name.svg).
+# Logos from Omar (11 Dec 2026), in assets/img/clients/. "wordmark": the logo already spells the name, so no caption.
 # Use a client's logo only with that client's approval, especially government and military bodies.
 CLIENTS = [
-    {"name": ("Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"), "logo": None, "icon": "hospital"},
-    {"name": ("International Medical Center (IMC)", "المركز الطبي العالمي"), "logo": None, "icon": "hospital"},
-    {"name": ("Military Production companies", "شركات الإنتاج الحربي"), "logo": None, "icon": "factory"},
-    {"name": ("Aman", "أمان"), "logo": None, "icon": "clinic"},
+    {"name": ("Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"), "logo": "img/clients/maadi.webp", "icon": "hospital"},
+    {"name": ("International Medical Center (IMC)", "المركز الطبي العالمي"), "logo": "img/clients/imc.webp", "icon": "hospital"},
+    {"name": ("Military Production companies", "شركات الإنتاج الحربي"), "logo": "img/clients/military-production.webp", "icon": "factory"},
+    {"name": ("Aman", "أمان"), "logo": "img/clients/aman.webp", "wordmark": True, "icon": "clinic"},
 ]
 CLIENT_GROUPS = ("Private hospitals, clinics, pharmacies and distributors in governorates across Egypt.",
                  "إلى جانب مستشفيات خاصة وعيادات وصيدليات وتجار في محافظات مصر المختلفة.")
