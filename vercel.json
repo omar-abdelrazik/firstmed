@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/ar", "destination": "/", "permanent": true },
+    { "source": "/ar/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}

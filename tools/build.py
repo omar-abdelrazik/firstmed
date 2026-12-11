@@ -81,6 +81,11 @@ def tt(ctx, pair):
     return pair[1] if ctx["lang"] == "ar" else pair[0]
 
 
+def lp(l):
+    """Path prefix for a language: Arabic is the site's root, English lives under /en/."""
+    return "" if l == "ar" else "en/"
+
+
 def public_url(out_rel):
     path = out_rel[:-len("index.html")] if out_rel.endswith("index.html") else out_rel
     return f"{D.SITE_URL}/{path}"
@@ -120,11 +125,11 @@ def build():
         for slug, tpl, nav_id, _ in PAGES:
             if only and slug not in only.split(","):
                 continue
-            out_rel = ("ar/" if lang == "ar" else "") + slug
+            out_rel = lp(lang) + slug
             prefix = "../" * out_rel.count("/")
 
             def link(target, l=lang, prefix=prefix):
-                return prefix + ("ar/" if l == "ar" else "") + target
+                return prefix + lp(l) + target
 
             def asset(p, prefix=prefix):
                 return prefix + "assets/" + p
@@ -138,7 +143,7 @@ def build():
             html = env.get_template(tpl).render(
                 lang=lang, other=other, dir="rtl" if lang == "ar" else "ltr", slug=slug, page_id=nav_id,
                 link=link, asset=asset, img=img, alt_link=link(slug, other),
-                canonical=public_url(out_rel), href_en=public_url(slug), href_ar=public_url("ar/" + slug),
+                canonical=public_url(out_rel), href_en=public_url("en/" + slug), href_ar=public_url(slug),
                 version=ver, org_jsonld=org_jsonld(),
             )
             dest = ROOT / out_rel
@@ -152,8 +157,8 @@ def build():
         if not in_map:
             continue
         for l in ("en", "ar"):
-            rel = ("ar/" if l == "ar" else "") + slug
-            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{public_url(("ar/" if x == "ar" else "") + slug)}"/>' for x in ("en", "ar"))
+            rel = lp(l) + slug
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{public_url(lp(x) + slug)}"/>' for x in ("en", "ar"))
             urls.append(f"<url><loc>{public_url(rel)}</loc>{alts}</url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

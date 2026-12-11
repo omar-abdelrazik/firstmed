@@ -1,7 +1,7 @@
 # 3MA Medical Supplies Group website
 
 Bilingual static website for 3MA Medical Supplies Group (مجموعة 3MA للمستلزمات الطبية), an Egyptian medical supplies group: manufacturing, supply, import and export.
-English pages live at the root and Arabic pages under `/ar/`. Each language is written for its own reader, not translated.
+Arabic pages live at the root (the site opens in Arabic) and English pages under `/en/`. Old `/ar/…` links redirect to the root (see `vercel.json`). Each language is written for its own reader, not translated. The site opens in the light theme; a visitor's own switch to dark is remembered.
 
 ## Pages
 
@@ -20,7 +20,7 @@ English pages live at the root and Arabic pages under `/ar/`. Each language is w
 
 | Path | What it is |
 |---|---|
-| `index.html`, `services/…`, `ar/…` | Generated pages. **Don't edit by hand**: change the templates and rebuild. |
+| `index.html`, `services/…`, `en/…` | Generated pages. **Don't edit by hand**: change the templates and rebuild. |
 | `tools/templates/` | Page templates. Both languages sit side by side: `t("English", "عربي")`. |
 | `tools/site_data.py` | Activities, products, sizes and packing, regions and numbers, export lines, clients (English/Arabic pairs). |
 | `tools/build.py` | The generator. Also writes `sitemap.xml` and `robots.txt`, and draws the QR codes. |

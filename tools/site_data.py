@@ -65,7 +65,7 @@ CONTACT = {
 # ---------------------------------------------------------------- what the group does
 # Each activity has its own page. Tone: say what we do and for whom, plainly, the way the sector says it.
 ACTIVITIES = [
-    {"id": "manufacturing", "page": "manufacturing.html", "icon": "factory", "photo": "img/photo/cartons-group.webp", "alt": ("Right Pro boxes in three sizes", "علب رايت برو بثلاثة مقاسات"),
+    {"id": "manufacturing", "page": "manufacturing.html", "icon": "factory", "photo": "img/photo/range-sets.webp", "alt": ("Right Pro products, each with its box, printed pouch and the piece itself", "منتجات رايت برو، كل صنف بعلبته وعبوته المطبوعة والقطعة نفسها"),
      "name": ("Manufacturing", "التصنيع"),
      "short": ("Right Pro wound care and eye care, made and packed in our factory.",
                "منتجات رايت برو للعناية بالجروح والعين، من إنتاج مصنعنا وتعبئته."),
@@ -95,7 +95,7 @@ ACTIVITIES = [
                 ("A written offer: price, lead time and documents", "عرض مكتوب بالسعر والموعد والمستندات"),
                 ("Delivered with the rest of your order", "تسليم مع باقي طلبك")],
      "cta": ("Ask for an item", "اطلب صنفًا للاستيراد"), "cta_href": "services/import.html#request"},
-    {"id": "export", "page": "services/export.html", "icon": "globe", "photo": "img/hero/still-life.webp",
+    {"id": "export", "page": "services/export.html", "icon": "globe", "photo": "img/photo/range-export.webp", "alt": ("Right Pro products, each with its box, printed pouch and the piece itself", "منتجات رايت برو، كل صنف بعلبته وعبوته المطبوعة والقطعة نفسها"),
      "name": ("Export", "التصدير"),
      "short": ("Hospitals, medical centres and distributors abroad, through our export department.",
                "للمستشفيات والمراكز الطبية والموزعين في الخارج، عبر قسم التصدير."),

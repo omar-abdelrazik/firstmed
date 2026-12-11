@@ -389,8 +389,8 @@
                    aria-describedby="{{ rid }}-unit">
             {% if r.carton %}
             <select id="{{ rid }}-unit" data-unit-select aria-label="{{ t('Unit', 'الوحدة') }}">
-              <option value="carton"{% if not exp %} selected{% endif %}>{{ t('cartons', 'كرتونة') }}</option>
-              <option value="box"{% if exp %} selected{% endif %}>{{ t('boxes', 'علبة') }}</option>
+              <option value="carton" selected>{{ t('cartons', 'كرتونة') }}</option>
+              <option value="box">{{ t('boxes', 'علبة') }}</option>
             </select>
             {% else %}<span class="og-unit" id="{{ rid }}-unit">{{ t('packs', 'عبوة') if g.unit == 'pack' else t('rolls', 'ثوب') }}</span>{% endif %}
           </span>
