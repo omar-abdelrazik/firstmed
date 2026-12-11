@@ -57,7 +57,7 @@ Layout ranges in `assets/css/site.css`: phones up to 599 px, tablets 600 to 1100
 ## Publish
 
 The live site is deployed from `main` (Vercel). Pushing to `main` updates it.
-Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `tools/site_data.py`, currently `https://firstmed.vercel.app`. Change it to the group's own domain only once that domain serves the site, then rebuild.
+Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `tools/site_data.py`, currently `https://3ma-medical.vercel.app` (the old firstmed.vercel.app still serves the site). Change it to `https://3ma-medical.com` once that domain is registered and serves the site, then rebuild.
 
 ## Content rules (they apply to every edit)
 

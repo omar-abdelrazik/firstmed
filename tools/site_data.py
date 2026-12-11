@@ -12,7 +12,7 @@ Sources (December 2026): the 3MA pharmacy and wholesale price lists and the expo
 
 # The address the site is served from. Link previews (WhatsApp, LinkedIn) load the logo from here,
 # so switch it to the group's own domain once that domain points at the site.
-SITE_URL = "https://firstmed.vercel.app"
+SITE_URL = "https://3ma-medical.vercel.app"   # switch to https://3ma-medical.com once that domain is bought and serves the site
 
 BRAND = {
     "name": ("3MA Medical Supplies Group", "مجموعة 3MA للمستلزمات الطبية"),
