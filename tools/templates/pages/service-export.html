@@ -58,7 +58,7 @@
           <tr>
             {% if loop.first %}<th scope="rowgroup" rowspan="{{ g.rows|length }}"><span class="xt-prod">{{ img(g.product.img, '', extra=' style="--bg:' ~ g.product.bg ~ '"') }}<span>{% if g.product.line %}<span class="line-tag">{{ tt(g.product.line) }}</span>{% endif %}{{ tt(g.product.name) }}</span></span></th>{% endif %}
             <td>{{ tt(r.label) }}</td>
-            <td class="num">{% if r.pcs %}{{ r.pcs }}{% elif g.unit == 'roll' %}{{ t('By the roll', 'بالثوب') }}{% else %}–{% endif %}</td>
+            <td class="num">{% if r.pcs %}{{ r.pcs }}{% elif g.unit == 'roll' %}{{ t('By the bolt', 'بالثوب') }}{% else %}–{% endif %}</td>
             <td class="num">{% if r.carton %}{{ r.carton }}{% else %}{{ t('On request', 'حسب الطلب') }}{% endif %}</td>
             <td class="num">{% if r.carton and r.pcs %}{{ fmt(r.pcs * r.carton) }}{% else %}–{% endif %}</td>
           </tr>

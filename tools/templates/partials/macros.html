@@ -399,7 +399,7 @@
           <span class="og-pack">
             {% if r.carton %}{{ box_line(r.pcs) }}<br><span>{{ t('Carton: ' ~ r.carton ~ ' boxes', 'الكرتونة: ' ~ r.carton ~ ' علبة') }}</span>
             {% elif g.unit == 'pack' %}{{ t('Pack of ' ~ r.pcs, 'عبوة ' ~ r.pcs ~ ' قطعة') }}
-            {% else %}{{ t('Sold by the roll', 'يُباع بالثوب') }}{% endif %}
+            {% else %}{{ t('Sold by the bolt', 'يُباع بالثوب') }}{% endif %}
           </span>
           <span class="og-qty">
             <input id="{{ rid }}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-qty

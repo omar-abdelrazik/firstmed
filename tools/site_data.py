@@ -158,7 +158,7 @@ SERVICES = [
 CLIENTS = [
     {"name": ("Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"), "logo": "img/clients/maadi.webp", "icon": "hospital"},
     {"name": ("International Medical Center (IMC)", "المركز الطبي العالمي"), "logo": "img/clients/imc.webp", "icon": "hospital"},
-    {"name": ("Military Production companies", "شركات الإنتاج الحربي"), "logo": "img/clients/military-production.webp", "icon": "factory"},
+    {"name": ("Military Production hospitals", "مستشفيات الإنتاج الحربي"), "logo": "img/clients/military-production.webp", "icon": "factory"},
     {"name": ("Aman", "أمان"), "logo": "img/clients/aman.webp", "wordmark": True, "icon": "clinic"},
 ]
 CLIENT_GROUPS = ("Private hospitals, clinics, pharmacies and distributors in governorates across Egypt.",
@@ -284,7 +284,7 @@ PRODUCTS = [
     {
         "id": "fabric-roll", "cat": "nonwoven", "made": True,
         "badge": ("1 m wide", "عرض 1 متر"), "unit": "roll",
-        "name": ("Non-woven Fabric Roll", "ثوب نون ووفن"),
+        "name": ("Non-woven Fabric Bolt", "ثوب نون ووفن"),
         "short": ("1 m wide", "بعرض 1 متر"),
         "desc": ("White non-woven fabric, 1 m wide.",
                  "قماش نون ووفن أبيض، بعرض 1 متر."),
