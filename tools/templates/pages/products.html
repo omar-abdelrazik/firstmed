@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, sizes, facts, spec_table, add_link with context %}
+{% from 'partials/macros.html' import icon, phead, sizes, facts, spec_table, add_link, variant_cards with context %}
 {% block title %}{{ t('Products | 3MA Medical Supplies Group', 'المنتجات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
 {% block desc %}{{ t('The 3MA range: Right Pro adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch, plus non-woven swabs and non-woven fabric. Sizes, pieces per box and boxes per carton for every item.', 'منتجات 3MA: غيار رايت برو الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق، ومعها سواب وثوب النون ووفن. المقاسات وعدد القطع في العلبة وعدد العلب في الكرتونة لكل صنف.') }}{% endblock %}
 {% block content %}
@@ -40,14 +40,14 @@
       <p>{{ tt(cat.desc) }}</p>
     </div>
     {% for p in PRODUCTS if p.cat == cat.id %}
-    <article class="item item--row{{ ' item--small-photo' if not p.line }}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-name">
-      <div class="item-photo" style="--bg:{{ p.bg }}">{{ img(p.img, tt(p.name)) }}</div>
+    <article class="item item--row{{ ' item--small-photo' if not p.line }}{{ ' item--variants' if p.variants }}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-name">
+      {% if not p.variants %}<div class="item-photo" style="--bg:{{ p.bg }}">{{ img(p.img, tt(p.name)) }}</div>{% endif %}
       <div class="item-body">
         {% if p.line %}<p class="line-tag">{{ tt(p.line) }}</p>{% endif %}
         <h3 id="{{ p.id }}-name">{{ tt(p.name) }}</h3>
         <p>{{ tt(p.desc) }}</p>
-        {{ spec_table(p.spec) }}{{ facts(p) }}
-        <a class="btn btn--line" href="{{ add_link(p.id ~ (':adult' if p.id == 'eye-pad' else ':10x10' if p.id == 'swab' else ':1m')) }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
+        {% if p.variants %}{{ variant_cards(p) }}{% else %}{{ spec_table(p.spec) }}{% endif %}{{ facts(p) }}
+        {% if not p.variants %}<a class="btn btn--line" href="{{ add_link(ORDER_ROW[p.id]) }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>{% endif %}
       </div>
     </article>
     {% endfor %}

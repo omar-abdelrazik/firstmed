@@ -11,9 +11,10 @@ The site only states what's known. These items are written carefully or left out
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).
 - [ ] The coverage map places a few cities per region for orientation only. It draws no borders between regions.
 - [x] Founded 2021 by partners with more than thirty years in medical supplies; the factory started production in 2022.
-- [ ] Which products are made in the factory: the site says the Right Pro adhesive dressing, the absorbent dressing and the eye patch.
+- [x] Made in the factory (Omar, 11 Dec 2026): the Right Pro adhesive dressing, absorbent dressing and eye patch, and the non-woven swab and fabric roll.
+- [ ] Eye patch for children (Omar, 11 Dec 2026): shown with 40 pieces per box and 45 boxes per carton, as in the December price lists. Confirm. Its picture is made from the adult photo (box and pouch say «Child», the patch drawn smaller) until there is a photo of the child box.
+- [ ] Swab and fabric roll: boxes per carton are not known, so the export table says «حسب الطلب».
 - [ ] The non-woven swab and fabric roll stay on the site as products, but are kept out of the range images (Omar, 11 Dec 2026). Their photos are small (360 px); better photos are wanted. `HIDDEN` in `tools/site_data.py` can hide a product everywhere if ever needed.
-- [ ] Children's eye patch: it is in the latest catalogue. Add it? Box and carton counts needed.
 - [ ] Import: described as items outside our own range, sourced on request, with the manufacturer's and the item's documents checked. Is this how the import side works today?
 - [ ] Export buyers are described as hospitals, medical centres and distributors abroad.
 

@@ -583,6 +583,10 @@ button { font: inherit; }
 .szc-card { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-lg); overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
 .szc-photo { display: block; aspect-ratio: 1062 / 744; background: var(--bg, var(--mint)); }
 .szc--wide .szc-photo { aspect-ratio: 2 / 1; }
+.szc--variants { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); max-width: 760px; }
+.szc--variants .szc-photo { aspect-ratio: 1600 / 1125; }
+.item--variants { grid-template-columns: 1fr; }
+.item--variants .szc--variants { margin-block: 18px 6px; }
 .szc-photo img { width: 100%; height: 100%; object-fit: contain; }
 .szc-body { display: grid; gap: 3px; align-content: start; justify-items: start; padding: 14px 16px 12px; }
 .szc-size { font: 600 1.4rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; }

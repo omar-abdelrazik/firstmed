@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, pagenav, export_lines, order_form, steps with context %}
 {% block title %}{{ t('Export | 3MA Medical Supplies Group', 'التصدير | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
-{% block desc %}{{ t('3MA exports Right Pro wound care and eye care products, made in Egypt, to hospitals, medical centres and distributors abroad. Export department lines in Egypt, Saudi Arabia and the United Kingdom, packing data for every carton, and an enquiry form.', 'تصدّر 3MA منتجات رايت برو للعناية بالجروح والعين، صنع في مصر، إلى المستشفيات والمراكز الطبية والموزعين في الخارج. أرقام قسم التصدير في مصر والسعودية والمملكة المتحدة، وبيانات التعبئة لكل كرتونة، ونموذج استفسار.') }}{% endblock %}
+{% block desc %}{{ t('3MA exports Right Pro wound care and eye care products and non-woven swabs and fabric, made in Egypt, to hospitals, medical centres and distributors abroad. Export department lines in Egypt, Saudi Arabia and the United Kingdom, packing data for every carton, and an enquiry form.', 'تصدّر 3MA منتجات رايت برو للعناية بالجروح والعين، وسواب وثوب النون ووفن، صنع في مصر، إلى المستشفيات والمراكز الطبية والموزعين في الخارج. أرقام قسم التصدير في مصر والسعودية والمملكة المتحدة، وبيانات التعبئة لكل كرتونة، ونموذج استفسار.') }}{% endblock %}
 {% block mobilebar %}{% endblock %}
 {% block content %}
 
@@ -56,11 +56,11 @@
         <tbody>
           {% for r in g.rows %}
           <tr>
-            {% if loop.first %}<th scope="rowgroup" rowspan="{{ g.rows|length }}"><span class="xt-prod">{{ img(g.product.img, '', extra=' style="--bg:' ~ g.product.bg ~ '"') }}<span><span class="line-tag">{{ tt(g.product.line) }}</span>{{ tt(g.product.name) }}</span></span></th>{% endif %}
+            {% if loop.first %}<th scope="rowgroup" rowspan="{{ g.rows|length }}"><span class="xt-prod">{{ img(g.product.img, '', extra=' style="--bg:' ~ g.product.bg ~ '"') }}<span>{% if g.product.line %}<span class="line-tag">{{ tt(g.product.line) }}</span>{% endif %}{{ tt(g.product.name) }}</span></span></th>{% endif %}
             <td>{{ tt(r.label) }}</td>
-            <td class="num">{{ r.pcs }}</td>
-            <td class="num">{{ r.carton }}</td>
-            <td class="num">{{ fmt(r.pcs * r.carton) }}</td>
+            <td class="num">{% if r.pcs %}{{ r.pcs }}{% elif g.unit == 'roll' %}{{ t('By the roll', 'بالثوب') }}{% else %}–{% endif %}</td>
+            <td class="num">{% if r.carton %}{{ r.carton }}{% else %}{{ t('On request', 'حسب الطلب') }}{% endif %}</td>
+            <td class="num">{% if r.carton and r.pcs %}{{ fmt(r.pcs * r.carton) }}{% else %}–{% endif %}</td>
           </tr>
           {% endfor %}
         </tbody>

@@ -114,7 +114,7 @@ def org_jsonld():
 def build():
     env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=False,
                       trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(t=t, tt=tt, dims=dims, qr=qr, fmt=fmt, MAP=MAP, ORDER_GROUPS=D.ORDER_GROUPS, CLIENT_GROUPS=D.CLIENT_GROUPS, C=D.CONTACT, B=D.BRAND, SERVICES=D.SERVICES, ACTIVITIES=D.ACTIVITIES,
+    env.globals.update(t=t, tt=tt, dims=dims, qr=qr, fmt=fmt, MAP=MAP, ORDER_GROUPS=D.ORDER_GROUPS, ORDER_ROW=D.ORDER_ROW, MADE_COUNTS=D.MADE_COUNTS, CLIENT_GROUPS=D.CLIENT_GROUPS, C=D.CONTACT, B=D.BRAND, SERVICES=D.SERVICES, ACTIVITIES=D.ACTIVITIES,
                        PRODUCTS=D.PRODUCTS, CATEGORIES=D.CATEGORIES, REGIONS=D.REGIONS, EXPORT=D.EXPORT,
                        CLIENTS=D.CLIENTS, SITE_URL=D.SITE_URL)
     ver = version()

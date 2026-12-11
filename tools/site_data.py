@@ -67,13 +67,14 @@ CONTACT = {
 ACTIVITIES = [
     {"id": "manufacturing", "page": "manufacturing.html", "icon": "factory", "photo": "img/photo/range-sets.webp", "alt": ("Right Pro products, each with its box, printed pouch and the piece itself", "منتجات رايت برو، كل صنف بعلبته وعبوته المطبوعة والقطعة نفسها"),
      "name": ("Manufacturing", "التصنيع"),
-     "short": ("Right Pro wound care and eye care, made and packed in our factory.",
-               "منتجات رايت برو للعناية بالجروح والعين، من إنتاج مصنعنا وتعبئته."),
-     "desc": ("3MA's factory makes the Right Pro range and packs every piece in its own pouch, printed with its production and expiry dates.",
-              "يصنع مصنع 3MA منتجات رايت برو، ويعبّئ كل قطعة في عبوة مستقلة مطبوع عليها تاريخ الإنتاج وتاريخ الانتهاء."),
+     "short": ("Right Pro wound care and eye care, and non-woven swabs and fabric, made and packed in our factory.",
+               "منتجات رايت برو للعناية بالجروح والعين، وسواب وثوب النون ووفن، من إنتاج مصنعنا وتعبئته."),
+     "desc": ("3MA's factory makes the Right Pro range, each piece in its own pouch printed with its production and expiry dates, and non-woven swabs and fabric.",
+              "يصنع مصنع 3MA منتجات رايت برو، كل قطعة في عبوة مستقلة مطبوع عليها تاريخ الإنتاج وتاريخ الانتهاء، ويصنع كذلك سواب وثوب النون ووفن."),
      "points": [("Adhesive dressing in five sizes", "الغيار الطبي اللاصق بخمسة مقاسات"),
                 ("Absorbent dressing in three sizes", "الغيار عالي الامتصاص بثلاثة مقاسات"),
-                ("Adhesive eye patch", "غطاء العين اللاصق")],
+                ("Adhesive eye patch, adult and child", "غطاء العين اللاصق للكبار وللأطفال"),
+                ("Non-woven swabs and fabric", "سواب وثوب النون ووفن")],
      "cta": ("Inside the factory", "تعرّف على المصنع")},
     {"id": "supply", "page": "services/supply.html", "icon": "truck", "photo": "img/hero/range.webp", "alt": ("The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch", "منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين"),
      "name": ("Supply", "التوريدات"),
@@ -170,7 +171,7 @@ CATEGORIES = [
     {"id": "eye", "name": ("Eye care", "العناية بالعين"),
      "desc": ("The Right Pro adhesive eye patch.", "غطاء العين اللاصق من رايت برو.")},
     {"id": "nonwoven", "name": ("Non-woven", "النون ووفن"),
-     "desc": ("Non-woven swabs and non-woven fabric.", "سواب نون ووفن وثوب نون ووفن.")},
+     "desc": ("Non-woven swabs and non-woven fabric, made in our factory.", "سواب نون ووفن وثوب نون ووفن، من مصنعنا.")},
 ]
 
 LINE = ("Right Pro", "رايت برو")
@@ -230,9 +231,13 @@ PRODUCTS = [
     },
     {
         "id": "eye-pad", "cat": "eye", "line": LINE, "made": True,
-        "badge": ("Adult", "للكبار"), "unit": "box", "pcs": 40, "carton": 45,
+        "badge": ("Adult and child", "للكبار وللأطفال"), "unit": "box", "pcs": 40, "carton": 45,
+        "variants": [
+            {"key": "adult", "label": ("Adult", "للكبار"), "pcs": 40, "carton": 45, "img": "img/products/set-eye.webp"},
+            {"key": "child", "label": ("Child", "للأطفال"), "pcs": 40, "carton": 45, "img": "img/products/set-eye-child.webp"},
+        ],
         "name": ("Eye Patch", "غطاء عين لاصق"),
-        "short": ("Box of 40, carton of 45 boxes", "علبة 40 قطعة، وكرتونة 45 علبة"),
+        "short": ("Adult and child. Box of 40, carton of 45 boxes", "للكبار وللأطفال. علبة 40 قطعة، وكرتونة 45 علبة"),
         "desc": ("Oval adhesive eye patch with a soft absorbent pad in the centre.",
                  "غطاء عين بيضاوي لاصق، بوسادة ماصّة ناعمة في المنتصف."),
         "img": "img/products/set-eye.webp", "bg": "#FCECDD",
@@ -247,13 +252,13 @@ PRODUCTS = [
             ("Adhesive edge holds it without tape", "حافة لاصقة تثبّته من غير بلاستر"),
         ],
         "spec": [
-            (("Size", "المقاس"), ("Adult", "للكبار")),
+            (("Sizes", "المقاسات"), ("Adult and child", "للكبار وللأطفال")),
             (("Pieces per box", "عدد القطع في العلبة"), ("40", "40 قطعة")),
             (("Boxes per carton", "عدد العلب في الكرتونة"), ("45 boxes, 1,800 pieces", "45 علبة، بإجمالي 1,800 قطعة")),
         ],
     },
     {
-        "id": "swab", "cat": "nonwoven",
+        "id": "swab", "cat": "nonwoven", "made": True,
         "badge": ("Pack of 100", "عبوة 100 قطعة"), "unit": "pack", "pcs": 100,
         "name": ("Non-woven Swab", "سواب نون ووفن"),
         "short": ("10 × 10 cm, 4-ply, pack of 100", "10 × 10 سم، 4 طبقات، عبوة 100 قطعة"),
@@ -277,7 +282,7 @@ PRODUCTS = [
         ],
     },
     {
-        "id": "fabric-roll", "cat": "nonwoven",
+        "id": "fabric-roll", "cat": "nonwoven", "made": True,
         "badge": ("1 m wide", "عرض 1 متر"), "unit": "roll",
         "name": ("Non-woven Fabric Roll", "ثوب نون ووفن"),
         "short": ("1 m wide", "بعرض 1 متر"),
@@ -315,7 +320,7 @@ def _order_groups():
             rows = [{"id": f"{p['id']}:{z['key']}", "label": (f"{z['w']} × {z['h']} cm", f"{z['w']} × {z['h']} سم"),
                      "pcs": z["pcs"], "carton": z["carton"], "img": z["set"]} for z in p["sizes"]]
         elif p["id"] == "eye-pad":
-            rows = [{"id": "eye-pad:adult", "label": ("Adult", "للكبار"), "pcs": p["pcs"], "carton": p["carton"], "img": p["img"]}]
+            rows = [{"id": f"eye-pad:{v['key']}", "label": v["label"], "pcs": v["pcs"], "carton": v["carton"], "img": v["img"]} for v in p["variants"]]
         elif p["id"] == "swab":
             rows = [{"id": "swab:10x10", "label": ("10 × 10 cm, 4-ply", "10 × 10 سم، 4 طبقات"), "pcs": p["pcs"], "carton": None, "img": p["img"]}]
         else:
@@ -325,3 +330,7 @@ def _order_groups():
 
 
 ORDER_GROUPS = _order_groups()
+# first form row of each product, for single "add to request" links
+ORDER_ROW = {g["product"]["id"]: g["rows"][0]["id"] for g in ORDER_GROUPS}
+# what the factory makes: (products, items)
+MADE_COUNTS = (sum(1 for g in ORDER_GROUPS if g["product"].get("made")), sum(len(g["rows"]) for g in ORDER_GROUPS if g["product"].get("made")))

@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, pagenav, size_cards, facts, spec_table, box_line, add_link with context %}
+{% from 'partials/macros.html' import icon, phead, pagenav, size_cards, facts, spec_table, box_line, add_link, variant_cards with context %}
 {% block title %}{{ t('Manufacturing | 3MA Medical Supplies Group', 'التصنيع | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
-{% block desc %}{{ t('3MA’s factory in Menoufia makes and packs the Right Pro range: adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch. Sizes, boxes and cartons for every item.', 'مصنع 3MA بمحافظة المنوفية يصنع منتجات رايت برو ويعبّئها: الغيار الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق. المقاسات والعلب والكراتين لكل صنف.') }}{% endblock %}
+{% block desc %}{{ t('3MA’s factory in Menoufia makes and packs the Right Pro range: adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch for adults and children, plus non-woven swabs and fabric. Sizes, boxes and cartons for every item.', 'مصنع 3MA بمحافظة المنوفية يصنع منتجات رايت برو ويعبّئها: الغيار الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق للكبار وللأطفال، ومعها سواب وثوب النون ووفن. المقاسات والعلب والكراتين لكل صنف.') }}{% endblock %}
 {% block content %}
 
 {{ phead('art', t('Manufacturing', 'التصنيع'),
-  t('3MA’s factory is in Menoufia. It started production in 2022, and makes and packs the Right Pro range for wound care and eye care.', 'مصنع 3MA بمحافظة المنوفية. بدأ الإنتاج عام 2022، ويصنع منتجات رايت برو للعناية بالجروح والعين ويعبّئها.'),
+  t('3MA’s factory is in Menoufia. It started production in 2022, and makes and packs the Right Pro range for wound care and eye care, and non-woven swabs and fabric.', 'مصنع 3MA بمحافظة المنوفية. بدأ الإنتاج عام 2022، ويصنع منتجات رايت برو للعناية بالجروح والعين، وسواب وثوب النون ووفن، ويعبّئها.'),
   art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Manufacturing', 'التصنيع'), '')]) }}
 
@@ -20,27 +20,29 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="range-title">{{ t('What the factory makes', 'ما ينتجه المصنع') }}</h2>
-      <p>{{ t('Three products in nine items. Each item below shows its box and pouch, the pieces in a box and the boxes in a carton, as they appear in our catalogue.', 'ثلاثة منتجات في تسعة أصناف. لكل صنف هنا علبته وعبوته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج 3MA.') }}</p>
+      <p>{{ t(MADE_COUNTS[0] ~ ' products in ' ~ MADE_COUNTS[1] ~ ' items. Each item below shows its box and pouch, the pieces in a box and the boxes in a carton, as they appear in our catalogue.', MADE_COUNTS[0] ~ ' منتجات في ' ~ MADE_COUNTS[1] ~ ' صنفًا. لكل صنف هنا علبته وعبوته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج 3MA.') }}</p>
     </div>
 
     {% for p in PRODUCTS if p.made %}
     <article class="mprod" id="make-{{ p.id }}" aria-labelledby="make-{{ p.id }}-title">
       <header class="mprod-head">
         <div>
-          <p class="line-tag">{{ tt(p.line) }}</p>
+          {% if p.line %}<p class="line-tag">{{ tt(p.line) }}</p>{% endif %}
           <h3 id="make-{{ p.id }}-title">{{ tt(p.name) }}</h3>
           <p>{{ tt(p.desc) }}</p>
         </div>
-        {% if p.sizes %}<p class="mprod-badge"><strong>{{ p.sizes|length }}</strong><span>{{ t('sizes', 'مقاسات') }}</span></p>{% else %}<p class="mprod-badge mprod-badge--one"><span>{{ t('One size, adult', 'مقاس واحد للكبار') }}</span></p>{% endif %}
+        {% if p.sizes %}<p class="mprod-badge"><strong>{{ p.sizes|length }}</strong><span>{{ t('sizes', 'مقاسات') }}</span></p>{% else %}<p class="mprod-badge mprod-badge--one"><span>{{ tt(p.badge) }}</span></p>{% endif %}
       </header>
       {% if p.sizes %}
         {{ size_cards(p) }}
+      {% elif p.variants %}
+        {{ variant_cards(p) }}
       {% else %}
       <div class="mprod-one">
         <span class="szc-photo" style="--bg:{{ p.bg }}">{{ img(p.img, tt(p.name)) }}</span>
         <div class="mprod-one-body">
           {{ spec_table(p.spec) }}
-          <a class="btn btn--line" href="{{ add_link('eye-pad:adult') }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
+          <a class="btn btn--line" href="{{ add_link(ORDER_ROW[p.id]) }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
         </div>
       </div>
       {% endif %}

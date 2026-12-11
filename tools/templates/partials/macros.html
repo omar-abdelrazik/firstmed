@@ -69,6 +69,23 @@
 {% macro box_line(pcs) -%}{{ t('Box of ' ~ pcs, 'علبة ' ~ pcs ~ (' قطع' if 3 <= pcs <= 10 else ' قطعة')) }}{%- endmacro %}
 {% macro carton_line(carton, pcs) -%}{{ t('Carton of ' ~ carton ~ ' boxes, ' ~ fmt(carton * pcs) ~ ' pieces', 'الكرتونة ' ~ carton ~ ' علبة، بإجمالي ' ~ fmt(carton * pcs) ~ ' قطعة') }}{%- endmacro %}
 
+{#- One card per variant (the eye patch: adult and child), like the size cards. -#}
+{% macro variant_cards(p) -%}
+<ul class="szc szc--variants">
+  {% for v in p.variants %}
+  <li class="szc-card">
+    <span class="szc-photo" style="--bg:{{ p.bg }}">{{ img(v.img, tt(p.name) ~ t(', ', '، ') ~ tt(v.label)) }}</span>
+    <span class="szc-body">
+      <strong class="szc-size">{{ tt(v.label) }}</strong>
+      <span class="szc-box">{{ box_line(v.pcs) }}</span>
+      <span class="szc-carton">{{ t('Carton: ' ~ v.carton ~ ' boxes', 'الكرتونة: ' ~ v.carton ~ ' علبة') }}<span class="szc-total">{{ t(fmt(v.carton * v.pcs) ~ ' pieces in total', 'بإجمالي ' ~ fmt(v.carton * v.pcs) ~ ' قطعة') }}</span></span>
+      <a class="szc-add" href="{{ add_link(p.id ~ ':' ~ v.key) }}">{{ t('Add to request', 'أضف إلى الطلب') }}</a>
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
 {#- Link that adds one item to the supply request form. -#}
 {% macro add_link(id) -%}{{ link('services/supply.html') }}?add={{ id }}#request{%- endmacro %}
 
