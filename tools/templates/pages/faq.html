@@ -1,24 +1,34 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead with context %}
-{% block title %}{{ t('FAQ | First Medical', 'الأسئلة الشائعة | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('Answers for buyers: manufacturing, exports, documents, minimum orders, samples, private label and factory visits.', 'إجابات للمشترين عن التصنيع والتصدير والمستندات والحد الأدنى للطلب والعينات والتصنيع بعلامتك التجارية وزيارة المصنع.') }}{% endblock %}
+{% block title %}{{ t('FAQ | 3MA Medical Supplies Group', 'الأسئلة الشائعة | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('Answers for buyers: who we are, how to place a supply order, prices, coverage, tenders, import, export, licences, minimum orders, private label, samples and factory visits.', 'إجابات للمشترين: من نحن، وطريقة طلب التوريد، والأسعار، والتغطية، والمناقصات، والاستيراد، والتصدير، والتراخيص، والحد الأدنى للطلب، والتصنيع بعلامتك، والعينات، وزيارة المصنع.') }}{% endblock %}
 {% set faqs = [
-  (('Are you a manufacturer or a trader?', 'هل أنتم مصنع أم شركة تجارية؟'),
-   ('A manufacturer. Right Pro dressings are made in our factory in Tala, Menoufia.', 'مصنع. يُصنع غيار رايت برو في مصنعنا بتلا في محافظة المنوفية.')),
+  (('What is 3MA?', 'ما مجموعة 3MA؟'),
+   ('An Egyptian medical supplies group, founded in 2021 by partners with more than thirty years in the sector. We manufacture, supply, import and export medical supplies, and our factory in Tala, Menoufia makes the Right Pro range.', 'مجموعة مصرية للمستلزمات الطبية، أسّسها عام 2021 شركاء أمضوا أكثر من ثلاثين عامًا في القطاع. نعمل في تصنيع المستلزمات الطبية وتوريدها واستيرادها وتصديرها، ومصنعنا في تلا بالمنوفية ينتج منتجات رايت برو.')),
+  (('Are you a manufacturer or a supplier?', 'هل أنتم مصنع أم شركة توريد؟'),
+   ('Both. We make the Right Pro range in our own factory, supply our products and the items we import to hospitals, clinics, pharmacies and distributors, and export abroad.', 'الاثنان. نصنع منتجات رايت برو في مصنعنا، ونورّد منتجاتنا وما نستورده للمستشفيات والعيادات والصيدليات والتجار، ونصدّر إلى الخارج.')),
+  (('How do I place a supply order?', 'كيف أطلب توريدة؟'),
+   ('Use the <a href="' ~ link('services/supply.html') ~ '#request">supply request form</a>: choose the items, the quantities and your region, and the request reaches that region’s sales manager on WhatsApp. You can also call the manager directly.', 'من <a href="' ~ link('services/supply.html') ~ '#request">نموذج طلب التوريد</a>: اختر الأصناف والكميات ومنطقتك، ويصل الطلب على واتساب إلى مدير مبيعات المنطقة. ويمكنك أيضًا الاتصال به مباشرة.')),
+  (('How do I get your prices?', 'كيف أعرف الأسعار؟'),
+   ('Pharmacies receive the pharmacy price list and traders the wholesale price list, both from the sales manager for their region. Hospitals and tenders receive a quotation for their quantities. <a href="' ~ link('contact.html') ~ '#regions">Sales managers by region</a>.', 'تحصل الصيدليات على قائمة أسعار الصيدليات، والتجار على قائمة أسعار الجملة، من مدير مبيعات المنطقة. وتحصل المستشفيات والمناقصات على عرض سعر لكمياتها. <a href="' ~ link('contact.html') ~ '#regions">أرقام مديري المبيعات</a>.')),
+  (('Which parts of Egypt do you cover?', 'ما المناطق التي تغطونها في مصر؟'),
+   ('Every governorate, through four regions, each with its own sales manager: Cairo and the Canal, the Delta, Alexandria and West Delta, and Upper Egypt.', 'كل محافظات الجمهورية، عبر أربع مناطق لكل منها مدير مبيعات: القاهرة والقناة، والدلتا (بحري)، والإسكندرية وغرب الدلتا، والصعيد (قبلي).')),
+  (('Do you take part in tenders?', 'هل تتقدمون للمناقصات؟'),
+   ('Yes. We prepare the items and documents the specification asks for, and copies of our licences and certificates go into the tender file. <a href="' ~ link('services/government.html') ~ '">Tenders and public buyers</a>.', 'نعم. نجهّز الأصناف والمستندات التي تطلبها كراسة الشروط، ونسخ التراخيص والشهادات ضمن ملف المناقصة. <a href="' ~ link('services/government.html') ~ '">المناقصات والجهات الحكومية</a>.')),
+  (('Can you import items you do not make?', 'هل تستوردون أصنافًا خارج منتجاتكم؟'),
+   ('Yes, on request. Send the item, its specification and the quantity from the <a href="' ~ link('services/import.html') ~ '#request">import page</a>, and we reply with a written offer.', 'نعم، حسب الطلب. أرسل الصنف ومواصفته وكميته من <a href="' ~ link('services/import.html') ~ '#request">صفحة الاستيراد</a>، ونرد عليك بعرض مكتوب.')),
   (('Do you export?', 'هل تصدّرون؟'),
-   ('Our first export markets are the Gulf and Europe, targeted for 2027. If you distribute in those markets, contact us now.', 'أول أسواق التصدير التي نستهدفها هي الخليج وأوروبا بحلول 2027. إن كنت موزعًا في هذه الأسواق، تواصل معنا من الآن.')),
-  (('Which certificates and registrations do you hold?', 'ما الشهادات والتسجيلات المتوفرة لديكم؟'),
-   ('Ask about the product you need and we will send its current documents and registration status.', 'اسأل عن المنتج الذي تحتاجه، وسنرسل لك مستنداته الحالية وحالة تسجيله.')),
+   ('Yes. Our export department serves hospitals, medical centres and distributors outside Egypt, with lines in Egypt, Saudi Arabia and the United Kingdom. <a href="' ~ link('services/export.html') ~ '">Export</a>.', 'نعم. يخدم قسم التصدير المستشفيات والمراكز الطبية والموزعين خارج مصر، بأرقام في مصر والسعودية والمملكة المتحدة. <a href="' ~ link('services/export.html') ~ '">التصدير</a>.')),
+  (('Which licences and certificates do you hold?', 'ما التراخيص والشهادات المتوفرة لديكم؟'),
+   ('We meet the requirements and hold the licences and certificates our work needs. Copies are available on request.', 'نستوفي الشروط والتراخيص والشهادات اللازمة لعملنا، ونسخها متاحة عند الطلب.')),
   (('What is your minimum order?', 'ما الحد الأدنى للطلب؟'),
-   ('It depends on the product and the packaging. Your quote states the exact figure.', 'يختلف حسب المنتج والتغليف، ويحدده عرض السعر بدقة.')),
+   ('It depends on the product and the packaging. Your quotation states the exact figure.', 'يختلف حسب المنتج والتغليف، ويحدده عرض السعر بدقة.')),
   (('Can you manufacture under our brand?', 'هل تصنّعون باسم علامتنا التجارية؟'),
-   ('Yes. <a href="' ~ link('services/oem.html') ~ '">See how private label works</a>.', 'نعم. <a href="' ~ link('services/oem.html') ~ '">اطّلع على طريقة التصنيع بعلامتك التجارية</a>.')),
+   ('Yes. <a href="' ~ link('services/oem.html') ~ '">See how private label works</a>.', 'نعم. <a href="' ~ link('services/oem.html') ~ '">اطّلع على طريقة التصنيع بعلامتك الخاصة</a>.')),
   (('Can we get samples?', 'هل يمكن الحصول على عينات؟'),
    ('Tell us the product and size you need, and we will let you know what we can send.', 'أخبرنا بالمنتج والمقاس الذي تحتاجه، وسنخبرك بما يمكننا إرساله.')),
-  (('What should a quote request include?', 'ماذا أكتب في طلب عرض السعر؟'),
-   ('Product, size, quantity, delivery city or port, and any documents your tender or customer requires.', 'المنتج والمقاس والكمية، ومدينة أو ميناء التسليم، وأي مستندات تطلبها المناقصة أو عميلك.')),
   (('Can we visit the factory?', 'هل يمكن زيارة المصنع؟'),
-   ('Yes. Contact sales to arrange a visit.', 'نعم. تواصل مع فريق المبيعات لترتيب الزيارة.')),
+   ('Yes. Ask the sales manager for your region to arrange a visit.', 'نعم. اطلب من مدير مبيعات منطقتك ترتيب الزيارة.')),
 ] %}
 {% block head %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faqs %}{"@type":"Question","name":{{ tt(q)|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ tt(a)|striptags|tojson }}}}{{ "," if not loop.last }}{% endfor %}]}</script>

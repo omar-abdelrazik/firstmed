@@ -1,43 +1,24 @@
 {% from 'partials/macros.html' import icon %}
 <header class="site-header">
   <div class="wrap header-bar">
-    <a class="brand" href="{{ link('index.html') }}" aria-label="{{ t('First Medical, home page', 'فيرست ميديكال، الصفحة الرئيسية') }}">
-      <img class="logo logo--light" src="{{ asset('img/brand/logo.png') }}" width="720" height="356" alt="{{ t('1st MED', 'فيرست ميديكال') }}">
-      <img class="logo logo--dark" src="{{ asset('img/brand/logo-dark.png') }}" width="720" height="356" alt="" aria-hidden="true">
+    <a class="brand" href="{{ link('index.html') }}" aria-label="{{ t('3MA Medical Supplies Group, home page', 'مجموعة 3MA للمستلزمات الطبية، الصفحة الرئيسية') }}">
+      <img class="logo logo--light" src="{{ asset('img/brand/3ma-logo.svg') }}" width="495" height="100" alt="{{ tt(B.name) }}">
+      <img class="logo logo--dark" src="{{ asset('img/brand/3ma-logo-dark.svg') }}" width="495" height="100" alt="" aria-hidden="true">
+      <img class="logo-mark" src="{{ asset('img/brand/3ma-mark.svg') }}" width="146" height="100" alt="" aria-hidden="true">
     </a>
 
     <nav class="primary" id="site-nav" aria-label="{{ t('Main', 'القائمة الرئيسية') }}" data-nav>
       <ul class="nav-list">
-        <li><a class="nav-link" href="{{ link('products.html') }}"{% if page_id == 'products' %} aria-current="page"{% endif %}>{{ t('Products', 'المنتجات') }}</a></li>
-        <li><a class="nav-link" href="{{ link('manufacturing.html') }}"{% if page_id == 'manufacturing' %} aria-current="page"{% endif %}>{{ t('Manufacturing', 'التصنيع') }}</a></li>
-        <li class="has-mega">
-          <button class="nav-trigger{% if page_id == 'services' %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="mega-services" data-mega-trigger>
-            {{ t('Services', 'خدماتنا') }} {{ icon('chevron') }}
-          </button>
-          <div class="mega" id="mega-services">
-            <div class="wrap">
-              <div class="mega-grid">
-                {% for g in SERVICES %}
-                <div class="mega-col">
-                  <a class="mega-title" href="{{ link(g.slug) }}">{{ tt(g.title) }}</a>
-                  <p class="mega-lead">{{ tt(g.lead) }}</p>
-                  <ul class="mega-items">
-                    {% for it in g['items'] %}
-                    <li><a href="{{ link(it.page) if it.page else link(g.slug) ~ '#' ~ it.id }}"><strong>{{ tt(it.name) }}</strong><span>{{ tt(it.desc) }}</span></a></li>
-                    {% endfor %}
-                  </ul>
-                </div>
-                {% endfor %}
-              </div>
-              <p class="mega-foot"><a href="{{ link('services/index.html') }}">{{ t('All services and how ordering works', 'كل الخدمات وطريقة الطلب') }}</a></p>
-            </div>
-          </div>
-        </li>
+        {% for a in ACTIVITIES %}
+        <li><a class="nav-link nav-link--act" href="{{ link(a.page) }}"{% if page_id == a.id %} aria-current="page"{% endif %}>{{ icon(a.icon) }}<span>{{ tt(a.name) }}</span></a></li>
+        {% endfor %}
+        <li class="nav-gap"><a class="nav-link" href="{{ link('products.html') }}"{% if page_id == 'products' %} aria-current="page"{% endif %}>{{ t('Products', 'المنتجات') }}</a></li>
         <li><a class="nav-link" href="{{ link('about.html') }}"{% if page_id == 'about' %} aria-current="page"{% endif %}>{{ t('About', 'من نحن') }}</a></li>
-        <li><a class="nav-link" href="{{ link('faq.html') }}"{% if page_id == 'faq' %} aria-current="page"{% endif %}>{{ t('FAQ', 'الأسئلة الشائعة') }}</a></li>
+        <li class="nav-more"><a class="nav-link" href="{{ link('faq.html') }}"{% if page_id == 'faq' %} aria-current="page"{% endif %}>{{ t('FAQ', 'الأسئلة الشائعة') }}</a></li>
+        <li class="nav-more"><a class="nav-link" href="{{ link('contact.html') }}"{% if page_id == 'contact' %} aria-current="page"{% endif %}>{{ t('Contact', 'تواصل معنا') }}</a></li>
       </ul>
       <div class="mobile-cta actions">
-        <a class="btn btn--primary" href="{{ link('contact.html') }}">{{ t('Request a quote', 'اطلب عرض سعر') }}</a>
+        <a class="btn btn--primary" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
         <a class="btn btn--line" href="https://wa.me/{{ C.wa }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} {{ t('WhatsApp', 'واتساب') }}</a>
       </div>
     </nav>
@@ -45,7 +26,7 @@
     <div class="header-tools">
       <a class="lang-link" href="{{ alt_link }}" hreflang="{{ other }}" lang="{{ other }}">{{ 'English' if lang == 'ar' else 'العربية' }}</a>
       <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ t('Dark mode', 'الوضع الداكن') }}">{{ icon('sun') }}{{ icon('moon') }}</button>
-      <a class="btn btn--primary btn--sm header-cta" href="{{ link('contact.html') }}">{{ t('Request a quote', 'اطلب عرض سعر') }}</a>
+      <a class="btn btn--primary btn--sm header-cta" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="{{ t('Menu', 'القائمة') }}">{{ icon('menu') }}</button>
     </div>
   </div>

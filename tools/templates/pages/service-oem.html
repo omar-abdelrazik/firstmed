@@ -1,29 +1,29 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead with context %}
-{% block title %}{{ t('OEM and private label | First Medical', 'التصنيع بعلامتك التجارية | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('Adhesive wound dressings made in Egypt under your brand: your pouch, your carton and your pack count, with minimums, documents and dates agreed in writing.', 'غيار طبي لاصق يُصنع في مصر باسم علامتك التجارية: عبوتك وكرتونتك وعدد القطع الذي تريده، مع الاتفاق كتابةً على الحد الأدنى والمستندات والمواعيد.') }}{% endblock %}
+{% block title %}{{ t('Private label | 3MA Medical Supplies Group', 'التصنيع بعلامتك الخاصة | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('Products made in our factory in Egypt under your brand: your pouch, your box and your pack count, with minimums, documents and dates agreed in writing.', 'منتجات من مصنعنا في مصر باسم علامتك التجارية: عبوتك وعلبتك وعدد القطع الذي تريده، مع الاتفاق كتابةً على الحد الأدنى والمستندات والمواعيد.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('OEM and private label', 'التصنيع بعلامتك التجارية'),
-  t('Right Pro comes in its own printed pouches and cartons. Your product can too.', 'يُطرح رايت برو في عبوات وكراتين مطبوعة خاصة به، ويمكن أن يُطرح منتجك بالطريقة نفسها.'),
+{{ phead('pack', t('Private label', 'التصنيع بعلامتك الخاصة'),
+  t('Products made in our factory, in your pouch and your box, with the pack count your market needs.', 'منتجات من مصنعنا، في عبوتك وعلبتك، وبعدد القطع الذي يحتاجه سوقك.'),
   packs=[
     {'src': 'img/products/right-pro-10x12.webp', 'style': 'width:46%;inset-inline-end:34%;bottom:14%'},
     {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:24%;inset-inline-end:10%;bottom:12%'},
   ],
-  crumbs=[(t('Our services', 'خدماتنا'), link('services/index.html')), (t('OEM and private label', 'التصنيع بعلامتك التجارية'), None)]) }}
+  crumbs=[(t('Manufacturing', 'التصنيع'), link('manufacturing.html')), (t('Private label', 'التصنيع بعلامتك الخاصة'), None)]) }}
 
 <section class="sec" aria-labelledby="custom-title">
   <div class="wrap split">
     <div class="split-media">
-      {{ img('img/detail/film-eye-pad.webp', t('Printed pouch film for the Right Pro adhesive eye patch', 'فيلم عبوات غيار العين اللاصق من رايت برو')) }}
+      {{ img('img/detail/film-eye-pad.webp', t('Printed pouch film for the Right Pro eye patch', 'فيلم عبوات غطاء العين اللاصق من رايت برو')) }}
     </div>
     <div class="split-copy">
       <h2 id="custom-title">{{ t('What you can customise', 'ما يمكن تخصيصه') }}</h2>
       <ul class="checklist">
         <li>{{ icon('check') }}<span>{{ t('Your brand and artwork on the pouch.', 'علامتك وتصميمك على العبوة.') }}</span></li>
-        <li>{{ icon('check') }}<span>{{ t('Your carton design, and the languages on it.', 'تصميم الكرتونة، واللغات المكتوبة عليها.') }}</span></li>
-        <li>{{ icon('check') }}<span>{{ t('The number of pieces per carton.', 'عدد القطع في الكرتونة.') }}</span></li>
-        <li>{{ icon('check') }}<span>{{ t('Sizes within our range, from 6 × 8 to 10 × 35 cm. Ask about others.', 'المقاسات ضمن منتجاتنا من 6 × 8 حتى 10 × 35 سم، واسأل عن غيرها.') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('Your box design, and the languages on it.', 'تصميم العلبة، واللغات المكتوبة عليها.') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('The number of pieces in each box.', 'عدد القطع في العلبة.') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('Sizes within our range, such as 6 × 8 to 10 × 35 cm for the adhesive dressing. Ask about others.', 'المقاسات ضمن منتجاتنا، مثل 6 × 8 حتى 10 × 35 سم للغيار اللاصق، واسأل عن غيرها.') }}</span></li>
       </ul>
     </div>
   </div>

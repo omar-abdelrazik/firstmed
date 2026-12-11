@@ -2,43 +2,42 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="{{ asset('img/brand/logo-dark.png') }}" width="720" height="356" alt="{{ t('1st MED', 'فيرست ميديكال') }}" loading="lazy">
-        <p>{{ t('Medical consumables made in Tala, Menoufia, Egypt.', 'مستلزمات طبية تُصنع في تلا بمحافظة المنوفية، مصر.') }}</p>
+        <img src="{{ asset('img/brand/3ma-logo-dark.svg') }}" width="495" height="100" alt="{{ tt(B.name) }}" loading="lazy">
+        <p>{{ t('An Egyptian medical supplies group: manufacturing, supply, import and export, for hospitals, clinics, pharmacies, distributors and public buyers.', 'مجموعة مصرية للمستلزمات الطبية: تصنيع وتوريد واستيراد وتصدير، للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية.') }}</p>
+      </div>
+      <div>
+        <h2>{{ t('What we do', 'أنشطة المجموعة') }}</h2>
+        <ul>
+          {% for a in ACTIVITIES %}<li><a href="{{ link(a.page) }}">{{ tt(a.name) }}</a></li>{% endfor %}
+          <li><a href="{{ link('services/oem.html') }}">{{ t('Private label', 'التصنيع بعلامتك الخاصة') }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ t('Who we supply', 'لمن نورّد') }}</h2>
+        <ul>
+          {% for g in SERVICES %}<li><a href="{{ link(g.slug) }}">{{ tt(g.title) }}</a></li>{% endfor %}
+          <li><a href="{{ link('services/supply.html') }}#request">{{ t('Supply request form', 'نموذج طلب التوريد') }}</a></li>
+        </ul>
       </div>
       <div>
         <h2>{{ t('Products', 'المنتجات') }}</h2>
         <ul>
-          {% for c in CATEGORIES %}<li><a href="{{ link('products.html') }}#{{ c.id }}">{{ tt(c.name) }}</a></li>{% endfor %}
+          {% for p in PRODUCTS %}<li><a href="{{ link('products.html') }}#{{ p.id }}">{{ tt(p.name) }}</a></li>{% endfor %}
         </ul>
       </div>
       <div>
-        <h2>{{ t('Services', 'خدماتنا') }}</h2>
-        <ul>
-          {% for g in SERVICES %}<li><a href="{{ link(g.slug) }}">{{ tt(g.title) }}</a></li>{% endfor %}
-          <li><a href="{{ link('services/oem.html') }}">{{ t('OEM and private label', 'التصنيع بعلامتك التجارية') }}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{{ t('Company', 'الشركة') }}</h2>
+        <h2>{{ t('The group', 'المجموعة') }}</h2>
         <ul>
           <li><a href="{{ link('about.html') }}">{{ t('About us', 'من نحن') }}</a></li>
-          <li><a href="{{ link('manufacturing.html') }}">{{ t('Manufacturing', 'التصنيع') }}</a></li>
           <li><a href="{{ link('faq.html') }}">{{ t('FAQ', 'الأسئلة الشائعة') }}</a></li>
-          <li><a href="{{ link('contact.html') }}">{{ t('Request a quote', 'اطلب عرض سعر') }}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{{ t('Contact', 'تواصل معنا') }}</h2>
-        <ul>
-          <li><a href="https://wa.me/{{ C.wa }}" target="_blank" rel="noopener">{{ t('Message us on WhatsApp', 'راسلنا على واتساب') }}</a></li>
-          <li><a href="tel:{{ C.sales_phone|replace(' ', '') }}">{{ t('Phone', 'هاتف') }} <span class="ltr">{{ C.sales_phone }}</span></a></li>
-          <li><a href="mailto:{{ C.sales_email }}">{{ C.sales_email }}</a></li>
-          <li><a href="{{ C.maps }}" target="_blank" rel="noopener">{{ t('Tala, Menoufia, Egypt', 'تلا، المنوفية، مصر') }}</a></li>
+          <li><a href="{{ link('contact.html') }}">{{ t('Contact', 'تواصل معنا') }}</a></li>
+          <li><a href="{{ link('contact.html') }}#regions">{{ t('Area sales managers', 'مديرو المبيعات في المناطق') }}</a></li>
+          <li><a href="mailto:{{ EXPORT.email }}"><span class="ltr">{{ EXPORT.email }}</span></a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> {{ t('First Medical', 'فيرست ميديكال') }}</span>
+      <span>© <span data-year>2026</span> {{ tt(B.name) }}</span>
       <a href="{{ alt_link }}" hreflang="{{ other }}" lang="{{ other }}">{{ 'English' if lang == 'ar' else 'العربية' }}</a>
     </div>
   </div>

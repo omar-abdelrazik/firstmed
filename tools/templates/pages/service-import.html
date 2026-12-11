@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% from 'partials/macros.html' import icon, phead, pagenav, steps, import_art with context %}
+{% block title %}{{ t('Import | 3MA Medical Supplies Group', 'الاستيراد | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('We import medical supplies outside our own production range for hospitals, distributors and public buyers in Egypt. Send the item, its specification and the quantity, and receive a written offer.', 'نستورد مستلزمات طبية من خارج نطاق إنتاجنا للمستشفيات والموزعين وجهات الشراء الحكومية في مصر. أرسل الصنف ومواصفته وكميته، ويصلك عرض مكتوب.') }}{% endblock %}
+{% block content %}
+
+{{ phead('plain', t('Import', 'الاستيراد'),
+  t('We import medical supplies outside our own production range, so our customers can get what they need from one partner.', 'نستورد مستلزمات طبية من خارج نطاق إنتاجنا، ليحصل عملاؤنا على احتياجاتهم من جهة واحدة.'),
+  crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Import', 'الاستيراد'), '')]) }}
+
+<section class="sec" aria-labelledby="what-title">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2 id="what-title">{{ t('What we import', 'ما نستورده') }}</h2>
+      <p>{{ t('Medical supplies that we do not make in our factory, requested by hospitals, distributors and public buyers. We agree each item with you by specification and quantity, look for it with manufacturers whose documents we check, and come back with the price and the lead time before anything is ordered.', 'مستلزمات طبية لا نصنعها في مصنعنا، يطلبها عملاؤنا من المستشفيات والموزعين وجهات الشراء الحكومية. نتفق معك على كل صنف بمواصفته وكميته، ونبحث عنه لدى مصنّعين نراجع مستنداتهم، ثم نعرض عليك السعر وموعد التوريد قبل أي طلب شراء.') }}</p>
+      <ul class="checklist">
+        <li>{{ icon('check') }}<span>{{ t('A written specification for every item, agreed before we buy', 'مواصفة مكتوبة لكل صنف، نتفق عليها قبل الشراء') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('The manufacturer’s and the item’s documents, checked', 'مراجعة مستندات المصنّع ومستندات الصنف') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('A written offer: price, lead time and the documents available', 'عرض مكتوب بالسعر وموعد التوريد والمستندات المتاحة') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('Delivered with the rest of your order, through your sales manager', 'التسليم مع باقي طلبك، عبر مدير مبيعات منطقتك') }}</span></li>
+      </ul>
+    </div>
+    <div class="imp-stage">{{ import_art() }}</div>
+  </div>
+</section>
+
+<section class="sec sec--mist" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="steps-title">{{ t('How an import request works', 'خطوات طلب الاستيراد') }}</h2></div>
+    {{ steps([
+      (t('Send the item', 'أرسل الصنف'), t('Name, specification, quantity and the date you need it.', 'الاسم والمواصفة والكمية، والموعد الذي تحتاجه فيه.')),
+      (t('We source and check', 'نبحث ونراجع'), t('We look for the item and check its documents and the manufacturer’s.', 'نبحث عن الصنف ونراجع مستنداته ومستندات مصنّعه.')),
+      (t('Receive a written offer', 'استلم عرضًا مكتوبًا'), t('Price, lead time and the documents available for the item.', 'السعر وموعد التوريد والمستندات المتاحة للصنف.')),
+      (t('Confirm and receive', 'أكّد واستلم'), t('Once you approve, we import the item and deliver it as agreed.', 'بعد موافقتك نستورد الصنف ونسلّمه كما اتفقنا.')),
+    ]) }}
+  </div>
+</section>
+
+<section class="sec" id="request" aria-labelledby="request-title">
+  <div class="wrap order-wrap">
+    <div class="sec-head">
+      <h2 id="request-title">{{ t('Ask for an item', 'اطلب صنفًا للاستيراد') }}</h2>
+      <p>{{ t('Describe the item as precisely as you can. The request opens in WhatsApp, written out.', 'صف الصنف بأدق ما تستطيع. يفتح الطلب على واتساب مكتوبًا.') }}</p>
+    </div>
+    <form class="form form--card" data-wa-form novalidate data-wa="{{ C.wa }}"
+          data-heading="{{ t('Import request for 3MA Medical Supplies Group', 'طلب استيراد إلى مجموعة 3MA للمستلزمات الطبية') }}">
+      <div class="form-row">
+        <div class="field">
+          <label for="i-item">{{ t('Item', 'الصنف') }}</label>
+          <input id="i-item" name="item" data-label="{{ t('Item', 'الصنف') }}" data-required data-err="{{ t('Write the item you need.', 'اكتب الصنف الذي تحتاجه.') }}"
+                 placeholder="{{ t('e.g. 5 ml syringes', 'مثال: سرنجات 5 مل') }}">
+        </div>
+        <div class="field">
+          <label for="i-qty">{{ t('Quantity', 'الكمية') }}</label>
+          <input id="i-qty" name="qty" data-label="{{ t('Quantity', 'الكمية') }}" placeholder="{{ t('e.g. 200 boxes a month', 'مثال: 200 علبة شهريًا') }}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-spec">{{ t('Specification', 'المواصفة') }} <small>{{ t('size, material, standard, brand if any', 'المقاس، الخامة، المعيار، والماركة إن وجدت') }}</small></label>
+        <textarea id="i-spec" name="spec" data-label="{{ t('Specification', 'المواصفة') }}"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="i-type">{{ t('You are', 'نوع الجهة') }}</label>
+          <select id="i-type" name="type" data-label="{{ t('Buyer', 'نوع الجهة') }}">
+            <option value="">{{ t('Choose one', 'اختر') }}</option>
+            <option>{{ t('A hospital', 'مستشفى') }}</option>
+            <option>{{ t('A clinic or medical centre', 'عيادة أو مركز طبي') }}</option>
+            <option>{{ t('A trader or distributor', 'تاجر أو موزع') }}</option>
+            <option>{{ t('A government body or tender', 'جهة حكومية أو مناقصة') }}</option>
+            <option>{{ t('Something else', 'غير ذلك') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="i-name">{{ t('Name or organisation', 'الاسم أو اسم الجهة') }}</label>
+          <input id="i-name" name="name" autocomplete="organization" data-label="{{ t('From', 'من') }}" data-required data-err="{{ t('Add your name or your organisation.', 'اكتب اسمك أو اسم الجهة.') }}">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="i-city">{{ t('Governorate or city', 'المحافظة أو المدينة') }}</label>
+          <input id="i-city" name="city" autocomplete="address-level2" data-label="{{ t('Delivery to', 'التسليم في') }}">
+        </div>
+        <div class="field">
+          <label for="i-when">{{ t('Needed by', 'الموعد المطلوب') }} <small>{{ t('optional', 'اختياري') }}</small></label>
+          <input id="i-when" name="when" data-label="{{ t('Needed by', 'الموعد المطلوب') }}">
+        </div>
+      </div>
+      <p class="form-msg" data-form-msg role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">{{ icon('whatsapp') }} {{ t('Send on WhatsApp', 'أرسل على واتساب') }}</button>
+      </div>
+      <p class="form-note">{{ t('WhatsApp opens with your request written out. This website stores nothing you type.', 'يفتح واتساب برسالة مكتوب فيها طلبك. ولا يحفظ هذا الموقع أي بيانات تكتبها.') }}</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec sec--tight" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <h2 id="next-title">{{ t('Next: medical devices', 'القادم: الأجهزة الطبية') }}</h2>
+        <p>{{ t('We are widening what we import into other areas of healthcare, medical devices among them.', 'نعمل على توسيع ما نستورده ليشمل مجالات طبية أخرى، منها الأجهزة الطبية.') }}</p>
+      </div>
+      <a class="btn btn--line" href="{{ link('about.html') }}#vision">{{ t('Our vision', 'رؤيتنا') }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

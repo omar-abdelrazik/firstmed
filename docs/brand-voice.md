@@ -1,33 +1,42 @@
-# Brand voice: First Medical / 1st MED
+# Brand voice: 3MA Medical Supplies Group
 
-**Tagline:** Making quality accessible. / جودة طبية في متناول الجميع.
+**Headline:** Keeping healthcare supplied. / نؤمّن احتياجات القطاع الصحي من المستلزمات الطبية.
 
-## How we sound
+**Who we are, in one line:** An Egyptian medical supplies group that brings manufacturing, supply, import and export under one management. / مجموعة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة.
 
-We sound like a confident manufacturer: specific about what we make, and plain about our plans. We state facts and let the products do the talking. We don't comment on our own honesty or on the website itself.
+## Where the tone comes from
 
-## Four pillars (the message behind every page)
+We write the way the sector's leaders write, not the way marketing copy usually sounds (benchmarked December 2026):
 
-| Pillar | English | العربية |
-|---|---|---|
-| Impact | A business with real value for the people it serves. | عمل له قيمة حقيقية لمن نخدمهم. |
-| Accessibility | Reliable medical quality does not have to be expensive. | الجودة الطبية الموثوقة لا يلزم أن تكون باهظة الثمن. |
-| Industrial excellence | Better manufacturing, higher standards, new lines, Gulf and European markets. | تطوير التصنيع، ومعايير أعلى، وخطوط جديدة، وأسواق الخليج وأوروبا. |
-| Sustainable growth | A real return, reinvested in capacity, jobs and new markets. | عائد حقيقي يُعاد استثماره في الطاقة الإنتاجية وفرص العمل والأسواق. |
+- **Medline:** a short promise ("We make healthcare run better"), then a plain statement of role and scope ("the largest provider of medical-surgical products and supply chain solutions serving all points of care").
+- **Cardinal Health:** "Essential to care", then exactly what it is: a distributor, a manufacturer, a provider of services.
+- **Owens & Minor:** "integrating product manufacturing and delivery" across the care continuum.
+- **NUPCO, Tamer and the Egyptian Unified Procurement Authority (Arabic):** institutional Arabic built on the sector's own words: «تأمين الاحتياجات الطبية للقطاع الصحي»، «الإمدادات الطبية»، «سلاسل الإمداد»، «التوريد»، «المناقصات».
+
+So: lead with our role in healthcare, then say plainly what we do and for whom, then prove it with specifics.
 
 ## Rules for both languages
 
-- **Specific beats impressive.** Write "five sizes, 6 × 8 to 10 × 35 cm", not "a wide range".
-- **Targets are written as targets:** "targeted for 2027", never as achievements.
-- **No superlatives:** leading, world-class, premium, best, state-of-the-art, cutting-edge.
-- **No meta-commentary:** never write about the site, about how honest we are, or what we "won't claim".
-- **Never publish internal ambitions as weaknesses** ("we're small", "a small workshop").
+- **Role first, then scope, then proof.** The headline states our role; the next line states what the group does; everything after it is specific (sizes, packs, regions, numbers, documents).
+- **The group, not the factory.** The factory is one activity among four. Never reduce the story to "a factory that delivers".
+- **Specific beats impressive.** "Five sizes, 6 × 8 to 10 × 35 cm", not "a wide range". No "leading", "best", "premium", "world-class".
+- **No slogans that preach** ("quality should not be a privilege"), no "from X to Y" taglines, no "one group, …" formulas.
+- **No meta-commentary:** never write about the website, about our own honesty, or about what we "won't claim".
 - **Short sentences, active verbs, "we" and "you".**
 
 ## Writing Arabic (write it first, don't translate it)
 
-- Every word on an Arabic page is Arabic. Never place the English term next to an Arabic title. The only exceptions are brand marks (CE), email addresses and the language switch.
-- Use simplified MSA (فصحى مبسطة) that reads naturally in Egypt and the Gulf. No slang.
-- Avoid filler that sounds generated: «نسعى جاهدين»، «رائدة»، «حلول متكاملة»، «بأعلى معايير الجودة»، «رحلتنا»، «شريككم الأمثل»، «نفخر بـ».
-- Don't translate idioms. Say the thing the Arabic way.
-- Use Western digits (1، 2، 3), as the packaging does. Let sizes flow right to left: «10 × 18 سم».
+- Use the sector's institutional Arabic: «نؤمّن»، «نورّد»، «جهات الشراء الحكومية»، «كراسة الشروط»، «مدير مبيعات المنطقة»، «عرض السعر وشروط التوريد».
+- Simplified MSA that reads naturally in Egypt and the Gulf. No slang on the site (the WhatsApp messages the forms compose may be plainer).
+- Avoid filler that sounds generated: «نسعى جاهدين»، «رائدة»، «حلول متكاملة»، «بأعلى معايير الجودة»، «رحلتنا»، «شريككم الأمثل»، «نفخر بـ»، «في عالم يتسارع».
+- Every word on an Arabic page is Arabic, except brand names, email addresses and the language switch.
+- Western digits (1، 2، 3), as on the packaging. Sizes flow right to left: «10 × 18 سم».
+
+## Four pillars (from the owners)
+
+| Pillar | English | العربية |
+|---|---|---|
+| Impact | Medical supplies with consistent specifications at sensible prices, available in every governorate. | مستلزمات طبية بمواصفات ثابتة وأسعار مناسبة، متاحة في كل المحافظات. |
+| Access | Pack sizes and price lists for each kind of buyer, with the same specification for all. | أحجام عبوات وقوائم أسعار لكل جهة، بالمواصفات نفسها للجميع. |
+| Industrial excellence | Better manufacturing, higher standards, new lines, Egyptian manufacturing as an advantage. | تطوير التصنيع، ومعايير أعلى، وخطوط جديدة، والتصنيع المصري ميزة تنافسية. |
+| Sustainable growth | Earnings reinvested in capacity, jobs and new areas of healthcare, medical devices among them. | إعادة استثمار العائد في الطاقة الإنتاجية وفرص العمل ومجالات طبية جديدة، منها الأجهزة الطبية. |

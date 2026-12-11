@@ -1,39 +1,41 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, circle, ordering, supply with context %}
-{% block title %}{{ t('Distributors and export partners | First Medical', 'الموزعون وشركاء التصدير | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('Distribute Right Pro and the rest of our range with volume pricing and confirmed lead times. The Gulf and Europe are our first export markets, targeted for 2027.', 'وزّع رايت برو وباقي منتجاتنا بأسعار للكميات ومواعيد توريد مؤكدة. الخليج وأوروبا أول أسواق التصدير التي نستهدفها بحلول 2027.') }}{% endblock %}
+{% block title %}{{ t('Traders and distributors | 3MA Medical Supplies Group', 'التجار والموزعون | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('A wholesale price list with discounts on quantity for traders and distributors in Egypt, an export department for importers abroad, and private label.', 'قائمة أسعار الجملة مع خصومات على الكميات للتجار والموزعين في مصر، وقسم تصدير للمستوردين في الخارج، والتصنيع بعلامتك الخاصة.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Distributors, export partners and private label', 'الموزعون وشركاء التصدير والعلامات الخاصة'),
-  t('Distribute our range, or have it made under your brand.', 'وزّع منتجاتنا، أو اطلب تصنيعها باسم علامتك التجارية.'),
+{{ phead('pack', t('Traders and distributors', 'التجار والموزعون'),
+  t('Distribute our range in Egypt or abroad, or have it made under your brand.', 'وزّع منتجاتنا في مصر أو خارجها، أو اطلب تصنيعها باسم علامتك التجارية.'),
   packs=[
     {'src': 'img/products/right-pro-10x18.webp', 'style': 'width:48%;inset-inline-end:36%;bottom:34%'},
     {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:22%;inset-inline-end:12%;bottom:38%'},
     {'src': 'img/products/right-pro-10x35.webp', 'style': 'width:74%;inset-inline-end:10%;bottom:8%'},
   ],
-  crumbs=[(t('Our services', 'خدماتنا'), link('services/index.html')), (t('For partners', 'للشركاء'), None)]) }}
+  crumbs=[(t('Supply', 'التوريدات'), link('services/supply.html')), (t('Traders and distributors', 'التجار والموزعون'), None)]) }}
 
 <section class="sec">
   <div class="wrap rows">
     <div class="row" id="distributors">
-      <div class="row-media">{{ circle('img/products/right-pro-10x18.webp', t('Right Pro carton, 10 × 18 cm', 'كرتونة رايت برو، مقاس 10 × 18 سم')) }}</div>
+      <div class="row-media">{{ circle('img/products/right-pro-10x18.webp', t('Right Pro box, 10 × 18 cm', 'علبة رايت برو، مقاس 10 × 18 سم')) }}</div>
       <div class="row-copy">
-        <h2>{{ t('Distributors', 'الموزعون') }}</h2>
-        <p>{{ t('Volume pricing on Right Pro and the rest of our range, with lead times confirmed before you order.', 'أسعار للكميات على رايت برو وباقي منتجاتنا، ومواعيد توريد مؤكدة قبل الطلب.') }}</p>
+        <h2>{{ t('Traders and distributors in Egypt', 'التجار والموزعون في مصر') }}</h2>
+        <p>{{ t('The wholesale price list gives the price per box and the number of boxes in each carton, with discounts on quantity. Your area sales manager sends it and quotes your quantity.', 'قائمة أسعار الجملة فيها سعر العلبة وعدد العلب في الكرتونة، وخصومات على الكميات. يرسلها لك مدير مبيعات منطقتك، ويقدّم لك عرض سعر لكميتك.') }}</p>
+        <a class="btn btn--line" href="{{ link('services/supply.html') }}#regions">{{ t('Sales managers by region', 'مديرو المبيعات في المناطق') }}</a>
       </div>
     </div>
-    <div class="row" id="export">
-      <div class="row-media">{{ circle('img/products/right-pro-10x35.webp', t('Right Pro carton, 10 × 35 cm', 'كرتونة رايت برو، مقاس 10 × 35 سم')) }}</div>
+    <div class="row" id="importers">
+      <div class="row-media">{{ circle('img/products/right-pro-10x35.webp', t('Right Pro box, 10 × 35 cm', 'علبة رايت برو، مقاس 10 × 35 سم')) }}</div>
       <div class="row-copy">
-        <h2>{{ t('Export partners', 'شركاء التصدير') }}</h2>
-        <p>{{ t('The Gulf and Europe are our first export markets, targeted for 2027. Each market has its own approvals, from an SFDA marketing authorization in Saudi Arabia to CE marking in the European Union, so we plan registration together with distributors who know those markets.', 'الخليج وأوروبا أول أسواق التصدير التي نستهدفها بحلول 2027. ولكل سوق موافقاته، من إذن التسويق من الهيئة العامة للغذاء والدواء في السعودية إلى علامة CE في الاتحاد الأوروبي؛ لذلك نخطط للتسجيل مع موزعين يعرفون هذه الأسواق.') }}</p>
+        <h2>{{ t('Importers abroad', 'المستوردون في الخارج') }}</h2>
+        <p>{{ t('Our export department serves hospitals, medical centres and distributors outside Egypt, with lines in Egypt, Saudi Arabia and the United Kingdom, and full packing data for every carton.', 'يخدم قسم التصدير المستشفيات والمراكز الطبية والموزعين خارج مصر، بأرقام في مصر والسعودية والمملكة المتحدة، وبيانات تعبئة كاملة لكل كرتونة.') }}</p>
+        <a class="btn btn--line" href="{{ link('services/export.html') }}">{{ t('Export', 'التصدير') }}</a>
       </div>
     </div>
     <div class="row" id="oem">
-      <div class="row-media">{{ circle('img/products/right-pro-10x12.webp', t('Right Pro carton, 10 × 12 cm', 'كرتونة رايت برو، مقاس 10 × 12 سم')) }}</div>
+      <div class="row-media">{{ circle('img/products/right-pro-10x12.webp', t('Right Pro box, 10 × 12 cm', 'علبة رايت برو، مقاس 10 × 12 سم')) }}</div>
       <div class="row-copy">
-        <h2>{{ t('OEM and private label', 'التصنيع بعلامتك التجارية') }}</h2>
-        <p>{{ t('Your brand on dressings made in our factory: pouch, carton and pack count.', 'علامتك التجارية على غيار يُصنع في مصنعنا: العبوة والكرتونة وعدد القطع.') }}</p>
+        <h2>{{ t('Private label', 'التصنيع بعلامتك الخاصة') }}</h2>
+        <p>{{ t('Your brand on products made in our factory: pouch, box and pack count.', 'علامتك التجارية على منتجات من مصنعنا: العبوة والعلبة وعدد القطع.') }}</p>
         <a class="btn btn--line" href="{{ link('services/oem.html') }}">{{ t('How private label works', 'طريقة التصنيع بعلامتك') }}</a>
       </div>
     </div>
@@ -43,14 +45,26 @@
 <section class="sec sec--mist" aria-labelledby="supply-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="supply-title">{{ t('Our range', 'منتجاتنا') }}</h2></div>
-    {{ supply(['right-pro', 'eye-pad', 'pads', 'nonwoven-rolls']) }}
+    {{ supply(PRODUCTS | map(attribute='id') | list) }}
   </div>
 </section>
 
 <section class="sec" aria-labelledby="order-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="order-title">{{ t('How ordering works', 'طريقة الطلب') }}</h2></div>
+    <div class="sec-head"><h2 id="order-title">{{ t('How supply works', 'خطوات التوريد') }}</h2></div>
     {{ ordering() }}
+  </div>
+</section>
+
+<section class="sec sec--tight" aria-labelledby="req-title">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <h2 id="req-title">{{ t('Request a supply order', 'اطلب توريدة') }}</h2>
+        <p>{{ t('Choose items and quantities, and send the request to the sales manager for your region.', 'اختر الأصناف والكميات، وأرسل الطلب إلى مدير مبيعات منطقتك.') }}</p>
+      </div>
+      <a class="btn btn--primary" href="{{ link('services/supply.html') }}#request">{{ t('Open the request form', 'افتح نموذج الطلب') }}</a>
+    </div>
   </div>
 </section>
 {% endblock %}

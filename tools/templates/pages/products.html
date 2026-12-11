@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, lineup, padline, circle, facts, spec_table with context %}
-{% block title %}{{ t('Products | First Medical', 'المنتجات | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('Right Pro adhesive dressings in five sizes from 6 × 8 to 10 × 35 cm, adhesive eye patches, dressing pads in three sizes and 90 cm non-woven fabric rolls, made in Egypt.', 'الغيار الطبي اللاصق رايت برو بخمسة مقاسات من 6 × 8 حتى 10 × 35 سم، وغيار العين اللاصق، وغيار الدريسنج بثلاثة مقاسات، وأتواب النون ووفن بعرض 90 سم، صُنعت في مصر.') }}{% endblock %}
+{% from 'partials/macros.html' import icon, phead, sizes, facts, spec_table, add_link with context %}
+{% block title %}{{ t('Products | 3MA Medical Supplies Group', 'المنتجات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('The 3MA range: Right Pro adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch, plus non-woven swabs and non-woven fabric. Sizes, pieces per box and boxes per carton for every item.', 'منتجات مجموعة 3MA: غيار رايت برو الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق، ومعها سواب وثوب النون ووفن. المقاسات وعدد القطع في العلبة وعدد العلب في الكرتونة لكل صنف.') }}{% endblock %}
 {% block content %}
 
 {{ phead('pack', t('Products', 'المنتجات'),
-  t('Adhesive dressings, dressing pads, eye patches and non-woven fabric rolls, made in our factory in Egypt.', 'غيار طبي لاصق، وغيار دريسنج، وغيار عين، وأتواب نون ووفن، نصنعها في مصنعنا بمصر.'),
+  t('Wound care, eye care and non-woven supplies. Every item with its sizes, its box and pouch, and its packing, as in our catalogue.', 'منتجات العناية بالجروح والعين والنون ووفن. لكل صنف مقاساته، وعلبته وعبوته، وبيانات تعبئته، كما في كتالوج المجموعة.'),
   packs=[
     {'src': 'img/products/right-pro-10x18.webp', 'style': 'width:52%;inset-inline-end:34%;bottom:36%'},
     {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:23%;inset-inline-end:10%;bottom:40%'},
@@ -24,16 +24,14 @@
 <section class="cat" id="wound" aria-labelledby="wound-title">
   <div class="wrap">
     <div class="cat-head">
-      <h2 id="wound-title">{{ t('Wound care', 'العناية بالجروح') }}</h2>
+      <h2 id="wound-title">{{ tt(CATEGORIES[0].name) }}</h2>
       <p>{{ tt(CATEGORIES[0].desc) }}</p>
     </div>
-
-    <article id="right-pro" aria-labelledby="rp-title">
-      {{ lineup(catalog=True) }}
+    <article id="right-pro" aria-labelledby="right-pro-title">
+      {{ sizes(PRODUCTS[0], '10x18', 'rp') }}
     </article>
-
     <article class="cat-more" id="pads" aria-labelledby="pads-title">
-      {{ padline() }}
+      {{ sizes(PRODUCTS[1], '10x20', 'pad') }}
     </article>
   </div>
 </section>
@@ -46,13 +44,14 @@
       <p>{{ tt(cat.desc) }}</p>
     </div>
     {% for p in PRODUCTS if p.cat == cat.id %}
-    <article class="item item--row" id="{{ p.id }}" aria-labelledby="{{ p.id }}-name">
-      {{ circle(p.img, tt(p.name)) }}
+    <article class="item item--row{{ ' item--small-photo' if not p.line }}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-name">
+      <div class="item-photo" style="--bg:{{ p.bg }}">{{ img(p.img, tt(p.name)) }}</div>
       <div class="item-body">
+        {% if p.line %}<p class="line-tag">{{ tt(p.line) }}</p>{% endif %}
         <h3 id="{{ p.id }}-name">{{ tt(p.name) }}</h3>
         <p>{{ tt(p.desc) }}</p>
-        {{ facts(p) }}{{ spec_table(p.spec) }}
-        <a class="btn btn--line" href="{{ link('contact.html') }}?product={{ p.id }}">{{ t('Request a quote', 'اطلب عرض سعر') }}</a>
+        {{ spec_table(p.spec) }}{{ facts(p) }}
+        <a class="btn btn--line" href="{{ add_link(p.id ~ (':adult' if p.id == 'eye-pad' else ':10x10' if p.id == 'swab' else ':90x30')) }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
       </div>
     </article>
     {% endfor %}
@@ -65,9 +64,9 @@
     <div class="panel">
       <div>
         <h2 id="docs-title">{{ t('Product documents', 'مستندات المنتجات') }}</h2>
-        <p>{{ t('For tenders, registrations and distributor files, tell us the product and the market and we will send the documents available for it.', 'للمناقصات والتسجيل وملفات الموزعين، أخبرنا بالمنتج والسوق، وسنرسل لك المستندات المتاحة له.') }}</p>
+        <p>{{ t('For tenders, product registration and distributor files: tell your sales manager or the export department the product and the market, and we send the documents available for it.', 'للمناقصات وتسجيل المنتجات وملفات الموزعين: أخبر مدير مبيعات منطقتك أو قسم التصدير بالمنتج والسوق، ونرسل لك المستندات المتاحة له.') }}</p>
       </div>
-      <a class="btn btn--primary" href="{{ link('contact.html') }}">{{ t('Request documents', 'اطلب المستندات') }}</a>
+      <a class="btn btn--primary" href="{{ link('contact.html') }}">{{ t('Contact us', 'تواصل معنا') }}</a>
     </div>
   </div>
 </section>

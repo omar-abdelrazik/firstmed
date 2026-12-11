@@ -1,91 +1,105 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, lineup, prod_circle with context %}
-{% block title %}{{ t('First Medical | Medical dressings made in Egypt', 'فيرست ميديكال | مستلزمات طبية مصنوعة في مصر') }}{% endblock %}
-{% block desc %}{{ t('First Medical makes Right Pro adhesive dressings in five sizes, adhesive eye patches, dressing pads and non-woven fabric rolls in Tala, Menoufia, Egypt.', 'فيرست ميديكال مصنع في تلا بالمنوفية يصنع الغيار الطبي اللاصق رايت برو بخمسة مقاسات، وغيار العين اللاصق، وغيار الدريسنج، وأتواب النون ووفن.') }}{% endblock %}
+{% from 'partials/macros.html' import icon, sizes, fam_card, act_tabs, clients, coverage with context %}
+{% block title %}{{ t('3MA Medical Supplies Group | Manufacturing, supply, import and export', 'مجموعة 3MA للمستلزمات الطبية | تصنيع وتوريد واستيراد وتصدير') }}{% endblock %}
+{% block desc %}{{ t('An Egyptian medical supplies group that brings manufacturing, supply, import and export under one management, serving hospitals, clinics, pharmacies, distributors and public buyers in Egypt and abroad.', 'مجموعة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، وتخدم المستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في مصر وخارجها.') }}{% endblock %}
 {% block head %}
-<link rel="preload" as="image" href="{{ asset('img/hero/still-life.webp') }}" media="(min-width: 861px)">
+<link rel="preload" as="image" href="{{ asset('img/hero/range.webp') }}">
 <script type="application/ld+json">{{ org_jsonld }}</script>
 {% endblock %}
 {% block content %}
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-grid">
-    <div class="hero-media">
-      <picture>
-        <source media="(max-width: 599px)" srcset="{{ asset('img/hero/still-life-mobile.webp') }}" width="900" height="739">
-        <img src="{{ asset('img/hero/still-life.webp') }}" width="1817" height="866" fetchpriority="high"
-             alt="{{ t('Right Pro dressing cartons with an adhesive dressing and an eye patch', 'كراتين غيار رايت برو، ومعها غيار لاصق وغيار عين') }}">
-      </picture>
-    </div>
+  <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1 id="hero-title">{{ t('Making quality<br> accessible.', 'جودة طبية<br> في متناول الجميع.') }}</h1>
-      <p class="hero-lead">{{ t('Adhesive dressings, dressing pads, eye patches and non-woven fabric, made in Egypt for hospitals, pharmacies and distributors.', 'غيار طبي لاصق ودريسنج، وغيار عين، وأتواب نون ووفن، نصنعها في مصر للمستشفيات والصيدليات والموزعين.') }}</p>
+      <p class="hero-kicker">{{ tt(B.name) }}</p>
+      <h1 id="hero-title">{{ t('Keeping healthcare supplied.', 'نؤمّن احتياجات القطاع الصحي من المستلزمات الطبية.') }}</h1>
+      <p class="hero-lead">{{ t('We bring manufacturing, supply, import and export under one management, serving hospitals, clinics, pharmacies, distributors and public buyers in Egypt and abroad.', 'نجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، ونخدم المستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في مصر وخارجها.') }}</p>
       <div class="actions">
-        <a class="btn btn--primary" href="{{ link('contact.html') }}">{{ t('Request a quote', 'اطلب عرض سعر') }}</a>
-        <a class="btn btn--ghost" href="{{ link('products.html') }}">{{ t('View products', 'تصفّح المنتجات') }}</a>
+        <a class="btn btn--primary" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
+        <a class="btn btn--ghost" href="{{ link('products.html') }}">{{ t('Browse products', 'تصفّح المنتجات') }}</a>
       </div>
     </div>
-    <ul class="hero-cats">
-      <li><a href="{{ link('products.html') }}#wound">{{ icon('dressing') }}<span>{{ t('Wound care', 'العناية بالجروح') }}</span></a></li>
-      <li><a href="{{ link('products.html') }}#eye">{{ icon('eye') }}<span>{{ t('Eye care', 'العناية بالعين') }}</span></a></li>
-      <li><a href="{{ link('products.html') }}#nonwoven">{{ icon('roll') }}<span>{{ t('Non-woven materials', 'الخامات غير المنسوجة') }}</span></a></li>
+    <div class="hero-art">
+      <img src="{{ asset('img/hero/range.webp') }}" width="2000" height="1154" fetchpriority="high"
+           alt="{{ t('Right Pro boxes: adhesive dressings, absorbent dressings and the eye patch', 'علب رايت برو: الغيار الطبي اللاصق، والغيار عالي الامتصاص، وغطاء العين اللاصق') }}">
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="hero-acts" aria-label="{{ t('What we do', 'أنشطة المجموعة') }}">
+      {% for a in ACTIVITIES %}<li><a href="{{ link(a.page) }}">{{ icon(a.icon) }}<span>{{ tt(a.name) }}</span></a></li>{% endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="group-title">
+  <div class="wrap intro">
+    <div class="intro-copy">
+      <h2 class="statement" id="group-title">{{ t('More than thirty years in medical supplies.', 'خبرة تتجاوز ثلاثين عامًا في قطاع المستلزمات الطبية.') }}</h2>
+      <p>{{ t('Our partners have spent more than thirty years in medical supplies. In 2021 they founded 3MA to bring that experience under one management. We make wound care and eye care products in our own factory, import what completes our customers’ needs, supply hospitals, clinics, pharmacies and distributors in every governorate of Egypt, and export abroad.', 'أمضى شركاؤنا أكثر من ثلاثين عامًا في قطاع المستلزمات الطبية، وفي عام 2021 أسّسوا مجموعة 3MA لتجمع هذه الخبرة تحت إدارة واحدة. نصنع في مصنعنا منتجات العناية بالجروح والعين، ونستورد ما يكمّل احتياجات عملائنا، ونورّد إلى المستشفيات والعيادات والصيدليات والتجار في كل محافظات مصر، ونصدّر إلى الخارج.') }}</p>
+      <p>{{ t('Our customers deal with one party that answers for the item, the quantity and the delivery date.', 'يتعامل عملاؤنا مع جهة واحدة مسؤولة عن الصنف والكمية وموعد التسليم.') }}</p>
+      <a class="btn btn--line" href="{{ link('about.html') }}">{{ t('About the group', 'عن المجموعة') }}</a>
+    </div>
+    <dl class="facts-list">
+      <div><dt>2021</dt><dd>{{ t('The group was founded', 'تأسيس المجموعة') }}</dd></div>
+      <div><dt>{{ t('30+ years', '+30 عامًا') }}</dt><dd>{{ t("Our partners' experience in medical supplies", 'خبرة الشركاء في قطاع المستلزمات الطبية') }}</dd></div>
+      <div><dt>{{ t('4 activities', '4 أنشطة') }}</dt><dd>{{ t('Manufacturing, supply, import and export', 'التصنيع والتوريد والاستيراد والتصدير') }}</dd></div>
+      <div><dt>{{ t('All of Egypt', 'كل المحافظات') }}</dt><dd>{{ t('Sales coverage nationwide, with a sales manager for each region', 'تغطية مبيعات على مستوى الجمهورية، ومدير مبيعات لكل منطقة') }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec sec--mist" aria-labelledby="acts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="acts-title">{{ t('What we do', 'أنشطة المجموعة') }}</h2>
+      <p>{{ t('Four activities that work as one system. What we make and what we import feeds one supply network across Egypt, and our export department takes it to markets abroad.', 'أربعة أنشطة تعمل كمنظومة واحدة. ما نصنعه وما نستورده يدخل شبكة توريد واحدة تغطي مصر، ويصل عبر قسم التصدير إلى الأسواق الخارجية.') }}</p>
+    </div>
+    {{ act_tabs() }}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="range-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <h2 id="range-title">{{ t('Our products', 'منتجاتنا') }}</h2>
+        <p>{{ t('Every item is listed with its sizes, pieces per box and boxes per carton, as in our catalogue.', 'لكل صنف مقاساته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج المجموعة.') }}</p>
+      </div>
+      <a class="btn btn--line" href="{{ link('products.html') }}">{{ t('All products', 'كل المنتجات') }}</a>
+    </div>
+    <div class="fams">
+      {% for p in PRODUCTS %}{{ fam_card(p) }}{% endfor %}
+    </div>
   </div>
 </section>
 
 <section class="sec sec--green" aria-labelledby="rp-home-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="rp-home-title">{{ t('Right Pro adhesive dressings', 'الغيار الطبي اللاصق رايت برو') }}</h2>
-      <p>{{ t('Non-woven adhesive dressings with an absorbent pad that does not stick to the wound. Five sizes, drawn here to scale.', 'غيار لاصق من القماش غير المنسوج بوسادة ماصّة لا تلتصق بالجرح، في خمسة مقاسات مرسومة هنا بنسبها الحقيقية.') }}</p>
+      <h2 id="rp-home-title">{{ t('Right Pro adhesive dressing in five sizes', 'غيار رايت برو الطبي اللاصق بخمسة مقاسات') }}</h2>
+      <p>{{ t('Drawn to scale. Choose a size to see its box and pouch, and how many pieces come in a box and a carton.', 'المقاسات مرسومة بنسبها الحقيقية. اختر مقاسًا لترى علبته وعبوته، وعدد القطع في العلبة والكرتونة.') }}</p>
     </div>
-    {{ lineup() }}
+    {{ sizes(PRODUCTS[0], '10x18', 'rp', catalog=False) }}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="more-title">
+<section class="sec sec--forest" aria-labelledby="coverage-title">
+  {{ coverage() }}
+</section>
+
+<section class="sec sec--mist sec--clients" aria-labelledby="clients-title">
   <div class="wrap">
-    <div class="sec-head sec-head--row">
-      <h2 id="more-title">{{ t('More from our factory', 'منتجات أخرى من مصنعنا') }}</h2>
-      <a class="btn btn--line" href="{{ link('products.html') }}">{{ t('All products', 'كل المنتجات') }}</a>
-    </div>
-    {% set more = PRODUCTS | rejectattr("featured") | list %}
-    <div class="prods prods--{{ more | length }}">
-      {% for p in more %}{{ prod_circle(p) }}{% endfor %}
-    </div>
+    <div class="sec-head"><h2 id="clients-title">{{ t('Some of our clients', 'من عملائنا') }}</h2></div>
   </div>
+  {{ clients() }}
 </section>
 
-<section class="sec sec--mist" aria-labelledby="mission-title">
-  <div class="wrap split split--media-end">
-    <div class="split-copy">
-      <h2 class="statement" id="mission-title">{{ t('Reliable medical quality should not be reserved for those who can pay the most.', 'الجودة الطبية الموثوقة لا ينبغي أن تكون حكرًا على من يدفع أكثر.') }}</h2>
-      <p>{{ t('That idea shapes what we make, how we price it and where we grow next.', 'على هذه الفكرة نبني ما نصنعه، وطريقة تسعيره، وخطواتنا القادمة.') }}</p>
-      <a class="btn btn--line" href="{{ link('about.html') }}">{{ t('Our vision and mission', 'رؤيتنا ورسالتنا') }}</a>
-    </div>
-    <div class="split-media">
-      {{ img('img/photo/cartons-group.webp', t('Right Pro cartons in three sizes', 'كراتين رايت برو بثلاثة مقاسات')) }}
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="made-title">
-  <div class="wrap split">
-    <div class="split-media" style="--pos:62% 50%">
-      {{ img('img/photo/machine-soft.webp', t('A dressing production machine', 'ماكينة إنتاج الغيار الطبي اللاصق')) }}
-      {{ img('img/detail/film-right-pro-crop.webp', t('Printed Right Pro pouch film with production and expiry dates', 'فيلم عبوات رايت برو المطبوع عليه تاريخ الإنتاج وتاريخ الانتهاء'), 'inset') }}
-    </div>
-    <div class="split-copy">
-      <h2 id="made-title">{{ t('Made in Tala, Menoufia', 'صُنع في تلا بالمنوفية') }}</h2>
-      <p>{{ t('Right Pro dressings are made and packed in our factory, and every pouch is printed with its production and expiry dates.', 'يُصنع غيار رايت برو ويُعبّأ في مصنعنا، وعلى كل عبوة تاريخ الإنتاج وتاريخ الانتهاء.') }}</p>
-      <a class="btn btn--line" href="{{ link('manufacturing.html') }}">{{ t('Our factory', 'مصنعنا') }}</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--mist" aria-labelledby="who-title">
+<section class="sec" aria-labelledby="who-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="who-title">{{ t('Who we supply', 'لمن نورّد') }}</h2></div>
+    <div class="sec-head">
+      <h2 id="who-title">{{ t('Who we supply', 'لمن نورّد') }}</h2>
+      <p>{{ t('Each kind of buyer orders differently. We set up supply around how you buy.', 'لكل جهة طريقتها في الشراء، ونرتب التوريد على أساسها.') }}</p>
+    </div>
     <div class="tiles">
       {% set arts = [
         [('img/products/right-pro-10x12.webp', 'width:72%;inset-inline-start:-2%;bottom:-5%'), ('img/products/eye-pad-oval.webp', 'width:34%;inset-inline-end:2%;bottom:12%')],
@@ -104,6 +118,19 @@
         </div>
       </a>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--mist" aria-labelledby="next-title">
+  <div class="wrap split split--media-end">
+    <div class="split-copy">
+      <h2 class="statement" id="next-title">{{ t('Growing into wider areas of healthcare.', 'نتوسع نحو مجالات طبية أوسع.') }}</h2>
+      <p>{{ t('The group began with medical supplies, and today makes, supplies, imports and exports them. Our plan is to take the same way of working into other areas of healthcare, medical devices among them: clearly specified products, complete documents, and one person responsible for each order.', 'بدأت المجموعة بالمستلزمات الطبية، وتعمل اليوم في تصنيعها وتوريدها واستيرادها وتصديرها. وخطتنا أن ننقل طريقة العمل نفسها إلى مجالات طبية أخرى، منها الأجهزة الطبية: أصناف واضحة المواصفات، ومستندات كاملة، ومسؤول واحد عن كل طلب.') }}</p>
+      <a class="btn btn--line" href="{{ link('about.html') }}#vision">{{ t('Our vision and mission', 'رؤيتنا ورسالتنا') }}</a>
+    </div>
+    <div class="split-media">
+      {{ img('img/photo/cartons-group.webp', t('Right Pro boxes in three sizes', 'علب رايت برو بثلاثة مقاسات')) }}
     </div>
   </div>
 </section>

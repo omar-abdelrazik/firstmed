@@ -1,43 +1,102 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead with context %}
-{% block title %}{{ t('Manufacturing | First Medical', 'التصنيع | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('Right Pro adhesive dressings are made in our factory in Tala, Menoufia. Every pouch is printed with its production and expiry dates.', 'يُصنع غيار رايت برو في مصنعنا بتلا في محافظة المنوفية، وعلى كل عبوة تاريخ الإنتاج وتاريخ الانتهاء.') }}{% endblock %}
+{% from 'partials/macros.html' import icon, phead, pagenav, size_cards, facts, spec_table, box_line, add_link with context %}
+{% block title %}{{ t('Manufacturing | 3MA Medical Supplies Group', 'التصنيع | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('The group’s factory in Tala, Menoufia makes and packs the Right Pro range: adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch. Sizes, boxes and cartons for every item.', 'مصنع المجموعة في تلا بالمنوفية يصنع منتجات رايت برو ويعبّئها: الغيار الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق. المقاسات والعلب والكراتين لكل صنف.') }}{% endblock %}
 {% block content %}
 
 {{ phead('photo', t('Manufacturing', 'التصنيع'),
-  t('Right Pro dressings are made in our factory in Tala, Menoufia.', 'يُصنع غيار رايت برو في مصنعنا بمدينة تلا في محافظة المنوفية.'),
-  photo='img/photo/machine-soft.webp', pos='70% 50%') }}
+  t('The group’s factory is in Tala, Menoufia. It started production in 2022, and makes and packs the Right Pro range for wound care and eye care.', 'مصنع المجموعة في تلا بمحافظة المنوفية. بدأ الإنتاج عام 2022، ويصنع منتجات رايت برو للعناية بالجروح والعين ويعبّئها.'),
+  photo='img/photo/machine-soft.webp', pos='70% 50%',
+  crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Manufacturing', 'التصنيع'), '')]) }}
 
-<section class="sec sec--mist" aria-labelledby="film-title">
+{{ pagenav([
+  ('range', t('What the factory makes', 'ما ينتجه المصنع')),
+  ('packing', t('Packing and labels', 'التعبئة والبيانات')),
+  ('quality', t('Documents and visits', 'المستندات والزيارات')),
+  ('private-label', t('Private label', 'التصنيع بعلامتك')),
+]) }}
+
+<section class="sec" id="range" aria-labelledby="range-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="range-title">{{ t('What the factory makes', 'ما ينتجه المصنع') }}</h2>
+      <p>{{ t('Three products in nine items. Each item below shows its box and pouch, the pieces in a box and the boxes in a carton, as they appear in our catalogue.', 'ثلاثة منتجات في تسعة أصناف. لكل صنف هنا علبته وعبوته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج المجموعة.') }}</p>
+    </div>
+
+    {% for p in PRODUCTS if p.made %}
+    <article class="mprod" id="make-{{ p.id }}" aria-labelledby="make-{{ p.id }}-title">
+      <header class="mprod-head">
+        <div>
+          <p class="line-tag">{{ tt(p.line) }}</p>
+          <h3 id="make-{{ p.id }}-title">{{ tt(p.name) }}</h3>
+          <p>{{ tt(p.desc) }}</p>
+        </div>
+        <p class="mprod-badge"><strong>{{ (p.sizes|length) if p.sizes else 1 }}</strong><span>{{ t('sizes', 'مقاسات') if p.sizes else t('size, adult', 'مقاس للكبار') }}</span></p>
+      </header>
+      {% if p.sizes %}
+        {{ size_cards(p) }}
+      {% else %}
+      <div class="mprod-one">
+        <span class="szc-photo" style="--bg:{{ p.bg }}">{{ img(p.img, tt(p.name)) }}</span>
+        <div class="mprod-one-body">
+          {{ spec_table(p.spec) }}
+          <a class="btn btn--line" href="{{ add_link('eye-pad:adult') }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
+        </div>
+      </div>
+      {% endif %}
+      {{ facts(p) }}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec sec--mist" id="packing" aria-labelledby="film-title">
   <div class="wrap split">
     <div class="films">
-      {{ img('img/detail/film-right-pro-crop.webp', t('Printed pouch film for Right Pro adhesive dressings', 'فيلم عبوات غيار رايت برو المطبوع'), 'f1') }}
-      {{ img('img/detail/film-eye-pad.webp', t('Printed pouch film for the adhesive eye patch', 'فيلم عبوات غيار العين اللاصق'), 'f2') }}
+      {{ img('img/detail/film-right-pro-crop.webp', t('Printed pouch film for the Right Pro adhesive dressing', 'فيلم عبوات غيار رايت برو المطبوع'), 'f1') }}
+      {{ img('img/detail/film-eye-pad.webp', t('Printed pouch film for the Right Pro eye patch', 'فيلم عبوات غطاء العين اللاصق'), 'f2') }}
     </div>
     <div class="split-copy">
-      <h2 id="film-title">{{ t('Printed on every pouch', 'على كل عبوة') }}</h2>
-      <p>{{ t('Each pouch carries the product name, its production and expiry dates and "Made in Egypt", in Arabic and English.', 'تحمل كل عبوة اسم المنتج، وتاريخ الإنتاج وتاريخ الانتهاء، وعبارة «صُنع في مصر»، بالعربية والإنجليزية.') }}</p>
+      <h2 id="film-title">{{ t('Packing and labels', 'التعبئة والبيانات') }}</h2>
+      <p>{{ t('Every piece is packed in its own pouch. Each layer of packing carries the information the next person in the chain needs.', 'كل قطعة في عبوة مستقلة، وكل مرحلة من التعبئة تحمل البيانات التي يحتاجها من يتسلمها بعدنا.') }}</p>
+      <ul class="checklist">
+        <li>{{ icon('check') }}<span>{{ t('The pouch: product name, production and expiry dates, and “Made in Egypt”.', 'العبوة: اسم المنتج، وتاريخ الإنتاج وتاريخ الانتهاء، وعبارة «صنع في مصر».') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('The box: name, size and pieces per box, in Arabic and English.', 'العلبة: الاسم والمقاس وعدد القطع، بالعربية والإنجليزية.') }}</span></li>
+        <li>{{ icon('check') }}<span>{{ t('The carton: the number of boxes inside.', 'الكرتونة: عدد العلب بداخلها.') }}</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="visit-title">
+<section class="sec" id="quality" aria-labelledby="quality-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="visit-title">{{ t('See it for yourself', 'شاهد بنفسك') }}</h2></div>
+    <div class="sec-head"><h2 id="quality-title">{{ t('Documents and visits', 'المستندات والزيارات') }}</h2></div>
     <div class="trio trio--tinted">
       <div>
+        <h3>{{ t('Licences and certificates', 'التراخيص والشهادات') }}</h3>
+        <p>{{ t('We meet the requirements and hold the licences and certificates our work needs. Copies are available on request, for tenders and supplier files.', 'نستوفي الشروط والتراخيص والشهادات اللازمة لعملنا، ونسخها متاحة عند الطلب لملفات المناقصات واعتماد الموردين.') }}</p>
+      </div>
+      <div>
         <h3>{{ t('Visit the factory', 'زيارة المصنع') }}</h3>
-        <p>{{ t('Buyers evaluating us as a supplier are welcome to visit. Contact sales to arrange it.', 'نرحب بزيارة المشترين الذين يقيّموننا كمورّد. تواصل مع فريق المبيعات لترتيب الزيارة.') }}</p>
+        <p>{{ t('Hospitals and distributors assessing us as a supplier are welcome to visit. Your area sales manager arranges the date.', 'نرحب بزيارة المستشفيات والموزعين الذين يقيّموننا كمورّد، ويرتب مدير مبيعات منطقتك موعد الزيارة.') }}</p>
       </div>
       <div>
-        <h3>{{ t('Product documents', 'مستندات المنتجات') }}</h3>
-        <p>{{ t('Ask for the documents available for any product.', 'اطلب المستندات المتاحة لأي منتج.') }}</p>
-      </div>
-      <div>
-        <h3>{{ t('Where we are', 'موقعنا') }}</h3>
-        <p>{{ t('Tala, Menoufia, Egypt', 'تلا، محافظة المنوفية، مصر') }}</p>
+        <h3>{{ t('Location', 'الموقع') }}</h3>
+        <p>{{ t('Tala, Menoufia, in the Nile Delta.', 'مدينة تلا، محافظة المنوفية، في دلتا النيل.') }}</p>
         <p><a class="btn btn--line btn--sm" href="{{ C.maps }}" target="_blank" rel="noopener">{{ icon('pin') }} {{ t('Open in Google Maps', 'افتح في خرائط جوجل') }}</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="private-label" aria-labelledby="oem-title">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <h2 id="oem-title">{{ t('Made in our factory, under your brand', 'من مصنعنا، باسم علامتك التجارية') }}</h2>
+        <p>{{ t('Your brand on the pouch and the box, with the pack count your market needs.', 'علامتك التجارية على العبوة والعلبة، وبعدد القطع الذي يحتاجه سوقك.') }}</p>
+      </div>
+      <a class="btn btn--primary" href="{{ link('services/oem.html') }}">{{ t('How private label works', 'طريقة التصنيع بعلامتك') }}</a>
     </div>
   </div>
 </section>

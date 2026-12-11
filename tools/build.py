@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the First Medical website.
+"""Build the 3MA Medical Supplies Group website.
 
-    pip install jinja2 pillow
+    pip install jinja2 pillow segno
     python3 tools/build.py
 
 Writes English pages to the repository root and Arabic pages to /ar/.
@@ -10,8 +10,10 @@ Both languages live side by side in the templates as t("English", "عربي").
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
+import segno
 from jinja2 import Environment, FileSystemLoader, pass_context
 from PIL import Image
 
@@ -30,12 +32,29 @@ PAGES = [
     ("services/enterprises.html", "pages/service-enterprises.html", "services", True),
     ("services/government.html", "pages/service-government.html", "services", True),
     ("services/partners.html", "pages/service-partners.html", "services", True),
+    ("services/supply.html", "pages/service-supply.html", "supply", True),
+    ("services/import.html", "pages/service-import.html", "import", True),
+    ("services/export.html", "pages/service-export.html", "export", True),
     ("services/oem.html", "pages/service-oem.html", "services", True),
     ("faq.html", "pages/faq.html", "faq", True),
     ("contact.html", "pages/contact.html", "contact", True),
 ]
 
 _dims = {}
+MAP = json.loads((ROOT / "tools" / "egypt_map.json").read_text(encoding="utf-8"))
+
+
+def qr(text, label=""):
+    """A QR code as inline SVG (dark modules only), for scanning a WhatsApp link from a desktop screen."""
+    code = segno.make(text, error="m")
+    svg = code.svg_inline(scale=4, border=0, dark="#000", light=None).replace('stroke="#000"', 'stroke="currentColor"')
+    w, h = re.search(r'width="(\d+)" height="(\d+)"', svg).groups()
+    return re.sub(r'<svg width="\d+" height="\d+" class="segno"',
+                  f'<svg viewBox="0 0 {w} {h}" class="qr" role="img" aria-label="{label}"', svg, count=1)
+
+
+def fmt(n):
+    return "{:,}".format(n)
 
 
 def dims(rel):
@@ -71,23 +90,28 @@ def org_jsonld():
     return json.dumps({
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "First Medical",
-        "alternateName": ["1st MED", "فيرست ميديكال"],
+        "name": D.BRAND["name"][0],
+        "alternateName": [D.BRAND["name"][1], "3MA"],
         "url": D.SITE_URL + "/",
-        "logo": D.SITE_URL + "/assets/img/brand/logo.png",
-        "foundingDate": "2022",
-        "slogan": "Making quality accessible.",
+        "logo": D.SITE_URL + "/assets/img/brand/3ma-logo.png",
+        "foundingDate": D.BRAND["founded"],
         "address": {"@type": "PostalAddress", "addressLocality": "Tala", "addressRegion": "Menoufia", "addressCountry": "EG"},
-        "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": D.CONTACT["sales_phone"].replace(" ", "-"),
-                          "email": D.CONTACT["sales_email"], "availableLanguage": ["Arabic", "English"]}],
+        "email": D.EXPORT["email"],
+        "contactPoint": [
+            *({"@type": "ContactPoint", "contactType": "sales", "areaServed": "EG", "name": r["name"][0],
+               "telephone": r["tel"], "availableLanguage": ["Arabic", "English"]} for r in D.REGIONS),
+            {"@type": "ContactPoint", "contactType": "export", "email": D.EXPORT["email"],
+             "telephone": D.EXPORT["lines"][0]["tel"], "availableLanguage": ["Arabic", "English"]},
+        ],
     }, ensure_ascii=False)
 
 
 def build():
     env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=False,
                       trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(t=t, tt=tt, dims=dims, C=D.CONTACT, SERVICES=D.SERVICES, PRODUCTS=D.PRODUCTS,
-                       CATEGORIES=D.CATEGORIES, SIZES=D.RIGHT_PRO_SIZES, PAD_SIZES=D.PAD_SIZES, SITE_URL=D.SITE_URL)
+    env.globals.update(t=t, tt=tt, dims=dims, qr=qr, fmt=fmt, MAP=MAP, ORDER_GROUPS=D.ORDER_GROUPS, CLIENT_GROUPS=D.CLIENT_GROUPS, C=D.CONTACT, B=D.BRAND, SERVICES=D.SERVICES, ACTIVITIES=D.ACTIVITIES,
+                       PRODUCTS=D.PRODUCTS, CATEGORIES=D.CATEGORIES, REGIONS=D.REGIONS, EXPORT=D.EXPORT,
+                       CLIENTS=D.CLIENTS, SITE_URL=D.SITE_URL)
     ver = version()
     written = []
     for lang in ("en", "ar"):

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% from 'partials/macros.html' import icon, phead, pagenav, fam_card, order_form, coverage, ordering with context %}
+{% block title %}{{ t('Supply | 3MA Medical Supplies Group', 'التوريدات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('Medical supplies for hospitals, clinics, pharmacies, distributors and public buyers in every governorate of Egypt. Build your request by item and quantity, and send it to the sales manager for your region.', 'توريد المستلزمات الطبية للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في كل محافظات مصر. حدّد الأصناف والكميات، وأرسل طلبك إلى مدير مبيعات منطقتك.') }}{% endblock %}
+{% block content %}
+
+{{ phead('pack', t('Supply', 'التوريدات'),
+  t('We supply hospitals, clinics, pharmacies, distributors and public buyers in every governorate of Egypt, from our own factory and from what we import.', 'نورّد المستلزمات الطبية للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في كل محافظات مصر، من إنتاج مصنعنا ومما نستورده.'),
+  packs=[
+    {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:70%;inset-inline-end:20%;bottom:50%'},
+    {'src': 'img/products/pad-square-large.webp', 'style': 'width:34%;inset-inline-end:52%;bottom:10%'},
+    {'src': 'img/products/eye-pad-oval.webp', 'style': 'width:22%;inset-inline-end:22%;bottom:14%'},
+  ],
+  crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Supply', 'التوريدات'), '')]) }}
+
+{{ pagenav([
+  ('who', t('Who we supply', 'لمن نورّد')),
+  ('request', t('Request a supply order', 'اطلب توريدة')),
+  ('regions', t('Sales managers', 'مديرو المبيعات')),
+  ('how', t('How supply works', 'خطوات التوريد')),
+  ('range', t('Products', 'المنتجات')),
+]) }}
+
+<section class="sec" id="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="who-title">{{ t('Who we supply', 'لمن نورّد') }}</h2>
+      <p>{{ t('Each buyer orders in its own way. These are the terms we work with for each.', 'لكل جهة طريقتها في الشراء، وهذه طريقة عملنا مع كل منها.') }}</p>
+    </div>
+    <ul class="buyers">
+      <li class="buyer">
+        <span class="act-icon">{{ icon('hospital') }}</span>
+        <h3>{{ t('Private hospitals', 'المستشفيات الخاصة') }}</h3>
+        <p>{{ t('Supply contracts based on your monthly usage, with deliveries on an agreed schedule.', 'عقود توريد على أساس استهلاكك الشهري، وتسليم حسب جدول متفق عليه.') }}</p>
+        <a href="{{ link('services/enterprises.html') }}#hospitals">{{ t('Supply to hospitals', 'التوريد للمستشفيات') }}</a>
+      </li>
+      <li class="buyer">
+        <span class="act-icon">{{ icon('tender') }}</span>
+        <h3>{{ t('Tenders and public hospitals', 'المناقصات والمستشفيات الحكومية') }}</h3>
+        <p>{{ t('We bid with the items and documents the specification asks for, and supply government and military hospitals.', 'نتقدم بالأصناف والمستندات التي تطلبها كراسة الشروط، ونورّد للمستشفيات الحكومية والعسكرية.') }}</p>
+        <a href="{{ link('services/government.html') }}">{{ t('Tenders and public buyers', 'المناقصات والجهات الحكومية') }}</a>
+      </li>
+      <li class="buyer">
+        <span class="act-icon">{{ icon('clinic') }}</span>
+        <h3>{{ t('Clinics and medical centres', 'العيادات والمراكز الطبية') }}</h3>
+        <p>{{ t('Boxes sized for daily use: 20 pieces for most sizes, and 75 for the 6 × 8 cm dressing.', 'علب بأحجام تناسب الاستهلاك اليومي: 20 قطعة لأغلب المقاسات، و75 قطعة لغيار 6 × 8 سم.') }}</p>
+        <a href="{{ link('services/enterprises.html') }}#clinics">{{ t('Supply to clinics', 'التوريد للعيادات') }}</a>
+      </li>
+      <li class="buyer">
+        <span class="act-icon">{{ icon('pharmacy') }}</span>
+        <h3>{{ t('Pharmacies', 'الصيدليات') }}</h3>
+        <p>{{ t('A price list for pharmacies, sent by the sales manager for your region.', 'قائمة أسعار للصيدليات يرسلها لك مدير مبيعات منطقتك.') }}</p>
+        <a href="{{ link('services/enterprises.html') }}#pharmacies">{{ t('Supply to pharmacies', 'التوريد للصيدليات') }}</a>
+      </li>
+      <li class="buyer">
+        <span class="act-icon">{{ icon('boxes') }}</span>
+        <h3>{{ t('Traders and distributors', 'التجار والموزعون') }}</h3>
+        <p>{{ t('The wholesale price list, with discounts on quantity.', 'قائمة أسعار الجملة، مع خصومات على الكميات.') }}</p>
+        <a href="{{ link('services/partners.html') }}">{{ t('Wholesale terms', 'شروط الجملة') }}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--mist" id="request" aria-labelledby="request-title">
+  <div class="wrap order-wrap">
+    <div class="sec-head">
+      <h2 id="request-title">{{ t('Request a supply order', 'اطلب توريدة') }}</h2>
+      <p>{{ t('Choose the items and the quantities, then your region. Your request goes on WhatsApp to the sales manager for that region, who replies with the quotation and the supply terms.', 'اختر الأصناف والكميات، ثم منطقتك. يصل طلبك على واتساب إلى مدير مبيعات المنطقة، ويرد عليك بعرض السعر وشروط التوريد.') }}</p>
+    </div>
+    {{ order_form('supply') }}
+  </div>
+</section>
+
+<section class="sec sec--forest" id="regions" aria-labelledby="coverage-title">
+  {{ coverage() }}
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="how-title">{{ t('How supply works', 'خطوات التوريد') }}</h2></div>
+    {{ ordering() }}
+  </div>
+</section>
+
+<section class="sec sec--mist" id="range" aria-labelledby="range-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <h2 id="range-title">{{ t('What we supply', 'ما نورّده') }}</h2>
+        <p>{{ t('The full range, with sizes and pack counts on each product page. For anything outside it, ask our import team.', 'منتجاتنا كاملة، ولكل منتج مقاساته وأعداد عبواته. ولأي صنف خارجها، اطلبه من خلال الاستيراد.') }}</p>
+      </div>
+      <a class="btn btn--line" href="{{ link('services/import.html') }}#request">{{ t('Ask for another item', 'اطلب صنفًا آخر') }}</a>
+    </div>
+    <div class="fams">
+      {% for p in PRODUCTS %}{{ fam_card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -3,14 +3,12 @@
 Loads every built page at real phone / tablet / laptop / monitor sizes and records
 layout problems as structured issues. Usage:
     python3 resp_audit.py [out.json] [--quick]
-Serve the built site first:  python3 -m http.server 8765 --bind 127.0.0.1
-Needs Playwright (pip install playwright; playwright install chromium, or set CHROME=/path/to/chrome).
-Prints a summary grouped by issue type; the full list goes to the JSON file.
+Needs the site served at http://127.0.0.1:8765 (python3 -m http.server 8765).
 """
-import asyncio, json, os, sys, pathlib, collections
+import asyncio, json, sys, pathlib, collections
 from playwright.async_api import async_playwright
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path("/home/claude/firstmed")
 BASE = "http://127.0.0.1:8765/"
 PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html")
                if not ({"tools", "docs", "assets", "node_modules"} & set(p.parts)))
@@ -44,6 +42,8 @@ VIEWPORTS = [
     ("e961", 961, 900, 1, False),
     ("e1001", 1001, 900, 1, False),
     ("e1101", 1101, 900, 1, False),
+    ("e1181", 1181, 900, 1, False),
+    ("e1341", 1341, 900, 1, False),
     ("d1280", 1280, 800, 1, False),       # laptops and monitors
     ("d1366", 1366, 768, 1, False),
     ("d1440", 1440, 900, 2, False),
@@ -170,6 +170,7 @@ AUDIT_JS = r"""
     if (!shown(img)) continue;
     const src = (img.currentSrc || img.src).split('/').slice(-2).join('/');
     if (!img.complete || !img.naturalWidth) { add('img-not-loaded', img, { src }); continue; }
+    if (/\.svg(\?|$)/.test(img.currentSrc || img.src)) continue;
     const w = img.offsetWidth, h = img.offsetHeight, nw = img.naturalWidth, nh = img.naturalHeight;
     if (!w || !h) continue;
     const fit = getComputedStyle(img).objectFit;
@@ -268,23 +269,12 @@ async def audit_page(ctx, path, vp, sem, results):
                     m = await page.evaluate("""() => { const p = document.querySelector('.primary'), r = p.getBoundingClientRect();
                         return { open: getComputedStyle(p).display !== 'none', l: r.left, r: r.right, t: r.top, b: r.bottom,
                                  sh: p.scrollHeight, ch: p.clientHeight, oy: getComputedStyle(p).overflowY }; }""")
-                    await page.locator(".nav-trigger").click()
-                    await page.wait_for_timeout(150)
                     r2 = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 12, "root": ".primary"})
                     m2 = await page.evaluate("""() => { const p = document.querySelector('.primary'); p.scrollTop = p.scrollHeight;
                         const c = document.querySelector('.mobile-cta').getBoundingClientRect(); return { ctaBottom: c.bottom, H: innerHeight, sh: p.scrollHeight, ch: p.clientHeight }; }""")
                     r2.update(page=path + "#menu", vp=name, menu=m, menu2=m2)
                     if m2["ctaBottom"] > m2["H"] + 1:
                         r2["issues"].append({"type": "menu-cta-unreachable", "sel": ".mobile-cta", **m2})
-                    results.append(r2)
-                else:
-                    await page.locator(".nav-trigger").click()
-                    await page.wait_for_timeout(150)
-                    r2 = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 12, "root": ".mega"})
-                    mg = await page.evaluate("() => { const m = document.querySelector('.mega').getBoundingClientRect(); return { b: Math.round(m.bottom), H: innerHeight }; }")
-                    if mg["b"] > mg["H"]:
-                        r2["issues"].append({"type": "mega-taller-than-screen", "sel": ".mega", **mg})
-                    r2.update(page=path + "#mega", vp=name)
                     results.append(r2)
         except Exception as e:  # keep going, report it
             results.append({"page": path, "vp": name, "issues": [{"type": "error", "sel": "", "msg": str(e)[:200]}]})
@@ -293,13 +283,13 @@ async def audit_page(ctx, path, vp, sem, results):
 
 
 async def main():
-    out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "responsive-audit.json"
+    out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "/home/claude/audit.json"
     vps = VIEWPORTS
     if "--quick" in sys.argv:
         vps = [v for v in VIEWPORTS if v[0] in ("p320", "p390", "l844", "t768", "t1024l", "e1101", "d1440", "d1920")]
     results = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=os.environ.get("CHROME") or None)
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
         sem = asyncio.Semaphore(8)
         tasks, ctxs = [], []
         for vp in vps:

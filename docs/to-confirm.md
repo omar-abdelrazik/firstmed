@@ -4,31 +4,34 @@ The site only states what's known. These items are written carefully or left out
 
 ## Stated on the site (please double-check)
 
-- [ ] Contact details: WhatsApp +20 100 642 7397 (all WhatsApp buttons); phone +20 128 366 3238; sales@1st-medical.com; export@1st-medical.com. Do these mailboxes exist?
-- [ ] When www.1st-medical.com points at the site, change `SITE_URL` in `tools/site_data.py` and rebuild, so link previews and canonical links use the new domain.
-- [ ] Right Pro is presented as First Medical's own product line.
-- [ ] Right Pro sizes and packs: 6 × 8 (75 pcs), 10 × 12, 10 × 18, 10 × 25, 10 × 35 (20 pcs). These come from the cartons.
-- [x] Product range confirmed by Omar (Nov 2026): Right Pro adhesive dressing (5 sizes), dressing pads (10 × 10 cm / 25, 10 × 20 cm / 15, 15 × 25 cm / 10 per pack), eye patch (40 per box, 45 boxes = 1,800 per carton), non-woven rolls 90 cm × 30 m. Gauze swabs removed.
-- [ ] Dressing pads are drawn to scale on the products page (same centimetre as Right Pro). If we learn which pad photo is which size, the chart can swap photos too.
-- [ ] The adhesive eye pad is listed as adult size only.
-- [ ] Factory visits are offered to buyers evaluating us as a supplier.
-- [ ] 2027 target for first exports to the Gulf and Europe.
+- [ ] **Email:** export@3ma.com. Is 3ma.com the group's domain, and does this mailbox receive mail?
+- [ ] **Domain:** when the group's domain points at the site, change `SITE_URL` in `tools/site_data.py` and rebuild.
+- [x] Area sales managers (call and WhatsApp): Cairo and the Canal 010 0642 7397, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 1529 2690.
+- [x] Export department: Egypt +20 100 642 7397, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
+- [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).
+- [ ] The coverage map places a few cities per region for orientation only. It draws no borders between regions.
+- [x] Founded 2021 by partners with more than thirty years in medical supplies; the factory started production in 2022.
+- [ ] Which products are made in the factory: the site says the Right Pro adhesive dressing, the absorbent dressing and the eye patch. The non-woven swab and fabric roll are listed without saying where they come from.
+- [ ] Import: described as items outside our own range, sourced on request, with the manufacturer's and the item's documents checked. Is this how the import side works today?
+- [ ] Export buyers are described as hospitals, medical centres and distributors abroad.
 
-## Owner decisions
+## Clients
 
-- The founding sentence appears on the About page only: «تأسس المصنع عام 2022، على يد شركاء قضوا أكثر من 30 عامًا في صناعة المستلزمات الطبية.»
-- Removed: the manufacturing process steps, the About timeline, "Where we stand today", "How we talk about ourselves", and all lines about the site's own honesty.
-
-## Not claimed anywhere (add only with proof)
-
-- Sterility of any product, and the sterilization method
-- Registrations and certificates: EDA, ISO 13485, ISO 9001, CE, SFDA, GMP
-- Capacity, lines, staff numbers, lead times, MOQ figures
-- Clients, testimonials, countries served
+- [x] Named: المجمع الطبي للقوات المسلحة بالمعادي (Maadi Armed Forces Medical Complex), المركز الطبي العالمي (International Medical Center), شركات الإنتاج الحربي (Military Production companies), أمان. Names checked against official sources (presidency.eg, the Ministry of Military Production).
+- [ ] «أمان»: which organisation exactly? The full name is needed.
+- [ ] Logos: send the official logo files (SVG or a large PNG), with each client's approval, especially the military bodies. They drop into `assets/img/clients/`.
+- [ ] Private hospitals, clinics, pharmacies and distributors are mentioned as groups, under the strip.
 
 ## Images
 
-- The hero still life, the product cut-outs and the machine image are enhanced or illustrative visuals. The site never says the machine shown is ours. If it is, we can say so.
-- The printed pouch films are the owner's WhatsApp photos, straightened and with shadows removed.
-- The 10 × 25 carton is the real carton from the owner's flat-lay photo, straightened and cleaned (no studio shot existed). The carton group shot is composed from the real carton packshots.
-- Not used: `lightboxdemo1-1.jpg` and `shopping.webp`. They look like third-party photos and their rights are unclear.
+- [ ] The non-woven swab and fabric roll photos are small (360 px wide). Larger photos are needed.
+- The hero still life, the product cut-outs and the machine image are enhanced or illustrative visuals. The site never says the machine shown is ours.
+- The printed pouch films are the owner's photos, straightened and cleaned.
+- The catalogue photos (box, pouch and piece for each size) come from the December 2026 price lists.
+
+## Not claimed anywhere (add only with proof)
+
+- Sterility of any product, and shelf life
+- Named registrations and certificates (EDA, ISO 13485, ISO 9001, CE, SFDA, GMP). The site uses one line: we meet the requirements and hold the licences and certificates our work needs; copies on request.
+- Capacity, lines, staff numbers, lead times, MOQ figures
+- Countries exported to, import sources, testimonials

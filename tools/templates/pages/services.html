@@ -1,18 +1,26 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, ordering with context %}
-{% block title %}{{ t('Our services | First Medical', 'خدماتنا | فيرست ميديكال') }}{% endblock %}
-{% block desc %}{{ t('How First Medical supplies hospitals, clinics and pharmacies; government buyers, NGOs and emergency programmes; distributors and export partners; and private-label brands.', 'كيف تورّد فيرست ميديكال للمستشفيات والعيادات والصيدليات، وللجهات الحكومية والمنظمات الأهلية وبرامج الطوارئ، وللموزعين وشركاء التصدير، وللعلامات التجارية الخاصة.') }}{% endblock %}
+{% from 'partials/macros.html' import icon, phead, ordering, activities with context %}
+{% block title %}{{ t('What we do | 3MA Medical Supplies Group', 'أنشطة المجموعة | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block desc %}{{ t('3MA Medical Supplies Group manufactures, supplies, imports and exports medical supplies, for hospitals, clinics, pharmacies, tenders, traders and private-label brands.', 'مجموعة 3MA للمستلزمات الطبية تصنّع وتورّد وتستورد وتصدّر المستلزمات الطبية، للمستشفيات والعيادات والصيدليات والمناقصات والتجار والعلامات التجارية الخاصة.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Our services', 'خدماتنا'),
-  t('We supply healthcare providers, public buyers and trade partners, and we manufacture under your brand.', 'نورّد لمقدّمي الرعاية الصحية والجهات الحكومية والشركاء التجاريين، ونصنّع باسم علامتك التجارية.'),
+{{ phead('pack', t('What we do', 'أنشطة المجموعة'),
+  t('Manufacturing, supply, import and export under one management, each with its own page, contacts and request form.', 'التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، ولكل نشاط صفحته وأرقام التواصل ونموذج الطلب الخاص به.'),
   packs=[
     {'src': 'img/products/right-pro-10x12.webp', 'style': 'width:44%;inset-inline-end:40%;bottom:38%'},
     {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:22%;inset-inline-end:14%;bottom:42%'},
     {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:76%;inset-inline-end:10%;bottom:9%'},
   ]) }}
 
-<section class="sec" aria-label="{{ t('Services', 'الخدمات') }}">
+<section class="sec" aria-labelledby="acts-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="acts-title">{{ t('Four activities', 'أربعة أنشطة') }}</h2></div>
+    {{ activities() }}
+  </div>
+</section>
+
+<section class="sec sec--mist" aria-labelledby="whom-title">
+  <div class="wrap"><div class="sec-head"><h2 id="whom-title">{{ t('Who we supply', 'لمن نورّد') }}</h2></div></div>
   <div class="wrap tiles tiles--2">
     {% set arts = [
       [('img/products/right-pro-10x12.webp', 'width:52%;inset-inline-start:2%;bottom:-6%'), ('img/products/eye-pad-oval.webp', 'width:24%;inset-inline-start:58%;bottom:8%')],
@@ -23,7 +31,7 @@
     {% for g in SERVICES %}
     <a class="tile tile--{{ tones[loop.index0] }}" href="{{ link(g.slug) }}">
       <div>
-        <h2>{{ tt(g.title) }}</h2>
+        <h3>{{ tt(g.title) }}</h3>
         <p>{{ tt(g.lead) }}</p>
         <ul>{% for it in g['items'] %}<li>{{ tt(it.name) }}</li>{% endfor %}</ul>
       </div>
@@ -32,17 +40,17 @@
     {% endfor %}
     <a class="tile tile--mint" href="{{ link('services/oem.html') }}">
       <div>
-        <h2>{{ t('OEM and private label', 'التصنيع بعلامتك التجارية') }}</h2>
-        <p>{{ t('Your brand on dressings made in our factory: pouch, carton and pack count.', 'علامتك التجارية على غيار يُصنع في مصنعنا: العبوة والكرتونة وعدد القطع.') }}</p>
+        <h3>{{ t('Private label', 'التصنيع بعلامتك الخاصة') }}</h3>
+        <p>{{ t('Your brand on products made in our factory: pouch, box and pack count.', 'علامتك التجارية على منتجات من مصنعنا: العبوة والعلبة وعدد القطع.') }}</p>
       </div>
       <div class="tile-art" aria-hidden="true">{{ img('img/detail/film-eye-pad.webp', '', extra=' style="width:58%;inset-inline-start:4%;bottom:-10%;border-radius:10px;transform:rotate(-4deg)"') }}{{ img('img/products/right-pro-10x18.webp', '', extra=' style="width:44%;inset-inline-start:52%;bottom:8%"') }}</div>
     </a>
   </div>
 </section>
 
-<section class="sec sec--mist" aria-labelledby="order-title">
+<section class="sec" aria-labelledby="order-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="order-title">{{ t('How ordering works', 'طريقة الطلب') }}</h2></div>
+    <div class="sec-head"><h2 id="order-title">{{ t('How supply works', 'خطوات التوريد') }}</h2></div>
     {{ ordering() }}
   </div>
 </section>
