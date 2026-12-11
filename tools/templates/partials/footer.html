@@ -3,10 +3,10 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="{{ asset('img/brand/3ma-logo-dark.svg') }}" width="495" height="100" alt="{{ tt(B.name) }}" loading="lazy">
-        <p>{{ t('An Egyptian medical supplies group: manufacturing, supply, import and export, for hospitals, clinics, pharmacies, distributors and public buyers.', 'مجموعة مصرية للمستلزمات الطبية: تصنيع وتوريد واستيراد وتصدير، للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية.') }}</p>
+        <p>{{ t('An Egyptian medical supplies company: manufacturing, supply, import and export, for hospitals, clinics, pharmacies, distributors and public buyers.', 'شركة مصرية للمستلزمات الطبية: تصنيع وتوريد واستيراد وتصدير، للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية.') }}</p>
       </div>
       <div>
-        <h2>{{ t('What we do', 'أنشطة المجموعة') }}</h2>
+        <h2>{{ t('What we do', 'أنشطة 3MA') }}</h2>
         <ul>
           {% for a in ACTIVITIES %}<li><a href="{{ link(a.page) }}">{{ tt(a.name) }}</a></li>{% endfor %}
           <li><a href="{{ link('services/oem.html') }}">{{ t('Private label', 'التصنيع بعلامتك الخاصة') }}</a></li>
@@ -26,13 +26,14 @@
         </ul>
       </div>
       <div>
-        <h2>{{ t('The group', 'المجموعة') }}</h2>
+        <h2>{{ t('3MA', 'عن 3MA') }}</h2>
         <ul>
           <li><a href="{{ link('about.html') }}">{{ t('About us', 'من نحن') }}</a></li>
+          <li><a href="{{ link('index.html') }}#clients">{{ t('Our clients', 'عملاؤنا') }}</a></li>
           <li><a href="{{ link('faq.html') }}">{{ t('FAQ', 'الأسئلة الشائعة') }}</a></li>
           <li><a href="{{ link('contact.html') }}">{{ t('Contact', 'تواصل معنا') }}</a></li>
           <li><a href="{{ link('contact.html') }}#regions">{{ t('Area sales managers', 'مديرو المبيعات في المناطق') }}</a></li>
-          <li><a href="mailto:{{ EXPORT.email }}"><span class="ltr">{{ EXPORT.email }}</span></a></li>
+          <li><a href="mailto:{{ C.email }}"><span class="ltr">{{ C.email }}</span></a></li>
         </ul>
       </div>
     </div>

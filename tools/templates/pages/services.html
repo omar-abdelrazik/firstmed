@@ -1,16 +1,12 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, ordering, activities with context %}
-{% block title %}{{ t('What we do | 3MA Medical Supplies Group', 'أنشطة المجموعة | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
+{% block title %}{{ t('What we do | 3MA Medical Supplies Group', 'أنشطة 3MA | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
 {% block desc %}{{ t('3MA Medical Supplies Group manufactures, supplies, imports and exports medical supplies, for hospitals, clinics, pharmacies, tenders, traders and private-label brands.', 'مجموعة 3MA للمستلزمات الطبية تصنّع وتورّد وتستورد وتصدّر المستلزمات الطبية، للمستشفيات والعيادات والصيدليات والمناقصات والتجار والعلامات التجارية الخاصة.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('What we do', 'أنشطة المجموعة'),
+{{ phead('art', t('What we do', 'أنشطة 3MA'),
   t('Manufacturing, supply, import and export under one management, each with its own page, contacts and request form.', 'التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، ولكل نشاط صفحته وأرقام التواصل ونموذج الطلب الخاص به.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x12.webp', 'style': 'width:44%;inset-inline-end:40%;bottom:38%'},
-    {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:22%;inset-inline-end:14%;bottom:42%'},
-    {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:76%;inset-inline-end:10%;bottom:9%'},
-  ]) }}
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False)) }}
 
 <section class="sec" aria-labelledby="acts-title">
   <div class="wrap">

@@ -40,14 +40,14 @@
 {%- endif -%}
 {%- endmacro %}
 
-{#- Page header. kind: 'photo' (photo on the far side), 'pack' (packshots on green), 'plain' (mint, text only). -#}
-{% macro phead(kind, title, lead='', photo=None, pos='100% 50%', packs=[], crumbs=[]) -%}
+{#- Page header. kind: 'photo' (photo on the far side), 'art' (an image on dark green), 'plain' (mint, text only). -#}
+{% macro phead(kind, title, lead='', photo=None, pos='100% 50%', crumbs=[], art='') -%}
 <section class="phead phead--{{ kind }}">
   <div class="phead-grid">
     {% if kind == 'photo' %}
     <div class="phead-media" style="--pos:{{ pos }}">{{ img(photo, '', lazy=False) }}</div>
-    {% elif kind == 'pack' %}
-    <div class="phead-media"><div class="pack-comp" aria-hidden="true">{% for p in packs %}{{ img(p.src, '', lazy=False, extra=' style="' ~ p.style ~ '"') }}{% endfor %}</div></div>
+    {% elif kind == 'art' %}
+    <div class="phead-media">{{ art }}</div>
     {% endif %}
     <div class="phead-copy">
       {% if crumbs %}<ol class="crumbs">{% for label, href in crumbs %}<li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}</ol>{% endif %}
@@ -137,7 +137,7 @@
     <span class="szc-body">
       <strong class="szc-size">{{ z.w }} × {{ z.h }} {{ cm }}</strong>
       <span class="szc-box">{{ box_line(z.pcs) }}</span>
-      <span class="szc-carton">{{ t('Carton: ' ~ z.carton ~ ' boxes · ' ~ fmt(z.carton * z.pcs) ~ ' pieces', 'الكرتونة: ' ~ z.carton ~ ' علبة · ' ~ fmt(z.carton * z.pcs) ~ ' قطعة') }}</span>
+      <span class="szc-carton">{{ t('Carton: ' ~ z.carton ~ ' boxes', 'الكرتونة: ' ~ z.carton ~ ' علبة') }}<span class="szc-total">{{ t(fmt(z.carton * z.pcs) ~ ' pieces in total', 'بإجمالي ' ~ fmt(z.carton * z.pcs) ~ ' قطعة') }}</span></span>
       <a class="szc-add" href="{{ add_link(p.id ~ ':' ~ z.key) }}">{{ t('Add to request', 'أضف إلى الطلب') }}</a>
     </span>
   </li>
@@ -223,7 +223,7 @@
 {#- Home: the four activities as tabs, each with its photo, what it covers, and its page. -#}
 {% macro act_tabs() -%}
 <div class="atabs" data-tabs>
-  <div class="atabs-list" role="tablist" aria-label="{{ t('What we do', 'أنشطة المجموعة') }}">
+  <div class="atabs-list" role="tablist" aria-label="{{ t('What we do', 'أنشطة 3MA') }}">
     {% for a in ACTIVITIES %}
     <button type="button" role="tab" id="tab-{{ a.id }}" aria-controls="panel-{{ a.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
       {{ icon(a.icon) }}<span>{{ tt(a.name) }}</span>
@@ -233,7 +233,7 @@
   {% for a in ACTIVITIES %}
   <div class="atab" role="tabpanel" id="panel-{{ a.id }}" aria-labelledby="tab-{{ a.id }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
     <div class="atab-media atab-media--{{ a.id }}">
-      {% if a.photo %}{{ img(a.photo, '') }}{% else %}{{ import_art() }}{% endif %}
+      {% if a.photo %}{{ img(a.photo, tt(a.alt) if a.alt else '') }}{% else %}{{ import_art() }}{% endif %}
     </div>
     <div class="atab-copy">
       <h3>{{ tt(a.name) }}</h3>
@@ -292,8 +292,8 @@
       <h3>{{ t('Sales manager, ', 'مدير مبيعات ') }}{{ tt(r.name) }}</h3>
       <p class="mgr-num"><span class="ltr">{{ r.local if lang == 'ar' else r.intl }}</span></p>
       <p class="mgr-acts">
-        <a class="btn btn--sm btn--light" href="tel:{{ r.tel }}">{{ icon('phone') }} {{ t('Call', 'اتصال') }}</a>
-        <a class="btn btn--sm btn--ghost" href="https://wa.me/{{ r.wa }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} {{ t('WhatsApp', 'واتساب') }}</a>
+        <a class="btn btn--sm btn--light" href="tel:{{ r.tel }}" aria-label="{{ t('Call the sales manager, ', 'اتصال بمدير مبيعات ') }}{{ tt(r.name) }}">{{ icon('phone') }} <span class="btn-label">{{ t('Call', 'اتصال') }}</span></a>
+        <a class="btn btn--sm btn--ghost" href="https://wa.me/{{ r.wa }}" target="_blank" rel="noopener" aria-label="{{ t('WhatsApp the sales manager, ', 'واتساب مدير مبيعات ') }}{{ tt(r.name) }}">{{ icon('whatsapp') }} <span class="btn-label">{{ t('WhatsApp', 'واتساب') }}</span></a>
       </p>
     </div>
     {% if qr_codes %}<span class="mgr-qr">{{ qr('https://wa.me/' ~ r.wa, t('QR code: WhatsApp the sales manager for ', 'رمز QR: واتساب مدير مبيعات ') ~ tt(r.name)) }}</span>{% endif %}
@@ -307,7 +307,7 @@
 <div class="wrap coverage">
   <div class="coverage-copy">
     <{{ level }} id="{{ heading_id }}">{{ t('We cover all of Egypt', 'نغطي محافظات الجمهورية كاملة') }}</{{ level }}>
-    <p>{{ t('Every region has its own sales manager, who handles your quotation and delivery with you directly. Call, send a WhatsApp message, or scan the code with your phone.', 'لكل منطقة مدير مبيعات يتولى معك عرض السعر والتسليم مباشرة. اتصل به، أو راسله على واتساب، أو امسح الرمز بكاميرا هاتفك.') }}</p>
+    <p>{{ t('Every region has its own sales manager, who handles your quotation and delivery with you directly. Call or WhatsApp them', 'لكل منطقة مدير مبيعات يتولى معك عرض السعر والتسليم مباشرة. اتصل به أو راسله على واتساب') }}<span class="qr-hint">{{ t(', or scan the code with your phone', '، أو امسح الرمز بكاميرا هاتفك') }}</span>.</p>
     {{ regions() }}
   </div>
   <div class="coverage-map">{{ egypt_map() }}</div>
@@ -324,22 +324,13 @@
       <p class="mgr-role">{{ t('Export department', 'قسم التصدير') }}{% if not x.call %}{{ t(', WhatsApp only', '، واتساب فقط') }}{% endif %}</p>
       <p class="mgr-num"><span class="ltr">{{ x.display }}</span></p>
       <p class="mgr-acts">
-        {% if x.call %}<a class="btn btn--sm btn--light" href="tel:{{ x.tel }}">{{ icon('phone') }} {{ t('Call', 'اتصال') }}</a>{% endif %}
-        <a class="btn btn--sm {{ 'btn--ghost' if x.call else 'btn--light' }}" href="https://wa.me/{{ x.wa }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} {{ t('WhatsApp', 'واتساب') }}</a>
+        {% if x.call %}<a class="btn btn--sm btn--light" href="tel:{{ x.tel }}" aria-label="{{ t('Call the export department, ', 'اتصال بقسم التصدير، ') }}{{ tt(x.country) }}">{{ icon('phone') }} <span class="btn-label">{{ t('Call', 'اتصال') }}</span></a>{% endif %}
+        <a class="btn btn--sm {{ 'btn--ghost' if x.call else 'btn--light' }}" href="https://wa.me/{{ x.wa }}" target="_blank" rel="noopener" aria-label="{{ t('WhatsApp the export department, ', 'واتساب قسم التصدير، ') }}{{ tt(x.country) }}">{{ icon('whatsapp') }} <span class="btn-label">{{ t('WhatsApp', 'واتساب') }}</span></a>
       </p>
     </div>
     <span class="mgr-qr">{{ qr('https://wa.me/' ~ x.wa, t('QR code: WhatsApp the export department in ', 'رمز QR: واتساب قسم التصدير في ') ~ tt(x.country)) }}</span>
   </li>
   {% endfor %}
-  <li class="mgr">
-    <div class="mgr-text">
-      <h3>{{ t('Email', 'البريد الإلكتروني') }}</h3>
-      <p class="mgr-role">{{ t('Export department', 'قسم التصدير') }}</p>
-      <p class="mgr-num"><span class="ltr">{{ EXPORT.email }}</span></p>
-      <p class="mgr-acts"><a class="btn btn--sm btn--light" href="mailto:{{ EXPORT.email }}">{{ icon('mail') }} {{ t('Write to us', 'راسلنا') }}</a></p>
-    </div>
-    <span class="mgr-qr">{{ qr('mailto:' ~ EXPORT.email, t('QR code: email the export department', 'رمز QR: راسل قسم التصدير')) }}</span>
-  </li>
 </ul>
 {%- endmacro %}
 
@@ -359,11 +350,10 @@
 {%- endmacro %}
 
 {#- The request form for supply (mode 'supply', sent to the region's sales manager)
-    and export (mode 'export', sent to the export line or email). Nothing is stored. -#}
+    and export (mode 'export', sent to the chosen export line). Nothing is stored. -#}
 {% macro order_form(mode='supply') -%}
 {% set exp = mode == 'export' %}
 <form class="order" data-order data-mode="{{ mode }}" novalidate
-      data-email="{{ EXPORT.email }}"
       data-heading="{{ t('Export enquiry for 3MA Medical Supplies Group', 'استفسار تصدير إلى مجموعة 3MA للمستلزمات الطبية') if exp else t('Supply request for 3MA Medical Supplies Group', 'طلب توريد إلى مجموعة 3MA للمستلزمات الطبية') }}"
       data-l-items="{{ t('Items', 'الأصناف') }}" data-l-pieces="{{ t('pieces', 'قطعة') }}" data-l-other="{{ t('Other items', 'أصناف أخرى') }}"
       data-sum-empty="{{ t('No items yet. Enter a quantity next to any item.', 'لم تختر أصنافًا بعد. اكتب الكمية أمام أي صنف.') }}"
@@ -399,8 +389,8 @@
                    aria-describedby="{{ rid }}-unit">
             {% if r.carton %}
             <select id="{{ rid }}-unit" data-unit-select aria-label="{{ t('Unit', 'الوحدة') }}">
-              <option value="carton"{% if exp %} selected{% endif %}>{{ t('cartons', 'كرتونة') }}</option>
-              <option value="box"{% if not exp %} selected{% endif %}>{{ t('boxes', 'علبة') }}</option>
+              <option value="carton"{% if not exp %} selected{% endif %}>{{ t('cartons', 'كرتونة') }}</option>
+              <option value="box"{% if exp %} selected{% endif %}>{{ t('boxes', 'علبة') }}</option>
             </select>
             {% else %}<span class="og-unit" id="{{ rid }}-unit">{{ t('packs', 'عبوة') if g.unit == 'pack' else t('rolls', 'ثوب') }}</span>{% endif %}
           </span>
@@ -487,8 +477,6 @@
         <label class="to"><input type="radio" name="to" value="{{ x.wa }}" data-to-name="{{ t('Export department, ', 'قسم التصدير، ') }}{{ tt(x.country) }}">
           <span><strong>{{ tt(x.country) }}</strong><span class="ltr">{{ x.display }}</span>{% if not x.call %}<small>{{ t('WhatsApp only', 'واتساب فقط') }}</small>{% endif %}</span></label>
         {% endfor %}
-        <label class="to"><input type="radio" name="to" value="email" data-to-name="{{ EXPORT.email }}">
-          <span><strong>{{ t('Email', 'البريد الإلكتروني') }}</strong><span class="ltr">{{ EXPORT.email }}</span></span></label>
       {% else %}
         {% for r in REGIONS %}
         <label class="to"><input type="radio" name="to" value="{{ r.wa }}" data-to-name="{{ t('Sales manager, ', 'مدير مبيعات ') }}{{ tt(r.name) }}">

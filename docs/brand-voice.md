@@ -2,7 +2,9 @@
 
 **Headline:** Keeping healthcare supplied. / نؤمّن احتياجات القطاع الصحي من المستلزمات الطبية.
 
-**Who we are, in one line:** An Egyptian medical supplies group that brings manufacturing, supply, import and export under one management. / مجموعة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة.
+**Who we are, in one line:** An Egyptian medical supplies company that brings manufacturing, supply, import and export under one management. / شركة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة.
+
+**Naming (Omar, 11 Dec 2026):** the official name «مجموعة 3MA للمستلزمات الطبية» stays in titles, the hero kicker, the footer and the brand. In running text write «3MA» (أنشطة 3MA، مصنع 3MA بمحافظة المنوفية), and «شركة مصرية للمستلزمات الطبية» when a sentence needs a description. Don't repeat «المجموعة».
 
 ## Where the tone comes from
 
@@ -18,7 +20,7 @@ So: lead with our role in healthcare, then say plainly what we do and for whom, 
 ## Rules for both languages
 
 - **Role first, then scope, then proof.** The headline states our role; the next line states what the group does; everything after it is specific (sizes, packs, regions, numbers, documents).
-- **The group, not the factory.** The factory is one activity among four. Never reduce the story to "a factory that delivers".
+- **The company, not the factory.** The factory is one activity among four. Never reduce the story to "a factory that delivers".
 - **Specific beats impressive.** "Five sizes, 6 × 8 to 10 × 35 cm", not "a wide range". No "leading", "best", "premium", "world-class".
 - **No slogans that preach** ("quality should not be a privilege"), no "from X to Y" taglines, no "one group, …" formulas.
 - **No meta-commentary:** never write about the website, about our own honesty, or about what we "won't claim".

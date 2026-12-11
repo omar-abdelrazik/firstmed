@@ -4,14 +4,16 @@ The site only states what's known. These items are written carefully or left out
 
 ## Stated on the site (please double-check)
 
-- [ ] **Email:** export@3ma.com. Is 3ma.com the group's domain, and does this mailbox receive mail?
+- [ ] **Email:** info@3ma-medical.com, the one address on the site (footer and contact page). Is 3ma-medical.com registered, and does this mailbox receive mail? (There is no separate export email any more.)
 - [ ] **Domain:** when the group's domain points at the site, change `SITE_URL` in `tools/site_data.py` and rebuild.
 - [x] Area sales managers (call and WhatsApp): Cairo and the Canal 010 0642 7397, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 1529 2690.
 - [x] Export department: Egypt +20 100 642 7397, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).
 - [ ] The coverage map places a few cities per region for orientation only. It draws no borders between regions.
 - [x] Founded 2021 by partners with more than thirty years in medical supplies; the factory started production in 2022.
-- [ ] Which products are made in the factory: the site says the Right Pro adhesive dressing, the absorbent dressing and the eye patch. The non-woven swab and fabric roll are listed without saying where they come from.
+- [ ] Which products are made in the factory: the site says the Right Pro adhesive dressing, the absorbent dressing and the eye patch.
+- [ ] **Hidden for now:** the non-woven swab and the non-woven fabric roll (Omar, 11 Dec 2026), until there are better photos. To bring them back, remove their ids from `HIDDEN` in `tools/site_data.py` and rebuild.
+- [ ] Children's eye patch: it is in the latest catalogue. Add it? Box and carton counts needed.
 - [ ] Import: described as items outside our own range, sourced on request, with the manufacturer's and the item's documents checked. Is this how the import side works today?
 - [ ] Export buyers are described as hospitals, medical centres and distributors abroad.
 
@@ -24,8 +26,9 @@ The site only states what's known. These items are written carefully or left out
 
 ## Images
 
-- [ ] The non-woven swab and fabric roll photos are small (360 px wide). Larger photos are needed.
-- The hero still life, the product cut-outs and the machine image are enhanced or illustrative visuals. The site never says the machine shown is ours.
+- [ ] **Production line photo:** the manufacturing page shows the Right Pro boxes for now. Wanted: real photos of the 3MA line and team, or a licensed stock photo (no other company's name or logo). No AI-made factory, and no building with the 3MA logo that isn't ours.
+- [ ] Client logos still to come (see above).
+- The hero still life and the range image are enhanced visuals of our own boxes.
 - The printed pouch films are the owner's photos, straightened and cleaned.
 - The catalogue photos (box, pouch and piece for each size) come from the December 2026 price lists.
 

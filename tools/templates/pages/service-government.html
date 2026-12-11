@@ -1,16 +1,12 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, circle, ordering, supply with context %}
 {% block title %}{{ t('Tenders and public buyers | 3MA Medical Supplies Group', 'المناقصات والجهات الحكومية | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
-{% block desc %}{{ t('Tenders, government and military hospitals, and health programmes: items and documents prepared to each specification, from a group with its own factory in Egypt.', 'المناقصات والمستشفيات الحكومية والعسكرية والبرامج الصحية: أصناف ومستندات وفق كراسة الشروط لكل جهة، من مجموعة لها مصنعها في مصر.') }}{% endblock %}
+{% block desc %}{{ t('Tenders, government and military hospitals, and health programmes: items and documents prepared to each specification, from a company with its own factory in Egypt.', 'المناقصات والمستشفيات الحكومية والعسكرية والبرامج الصحية: أصناف ومستندات وفق كراسة الشروط لكل جهة، من شركة لها مصنعها في مصر.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Tenders and public buyers', 'المناقصات والجهات الحكومية'),
+{{ phead('art', t('Tenders and public buyers', 'المناقصات والجهات الحكومية'),
   t('We bid in tenders and supply government and military hospitals, with the items and documents each buyer requires.', 'نتقدم للمناقصات ونورّد للمستشفيات الحكومية والعسكرية، بالأصناف والمستندات التي تطلبها كل جهة.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:70%;inset-inline-end:16%;bottom:42%'},
-    {'src': 'img/products/pad-rectangular.webp', 'style': 'width:38%;inset-inline-end:46%;bottom:8%'},
-    {'src': 'img/products/pad-square-large.webp', 'style': 'width:32%;inset-inline-end:10%;bottom:8%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Supply', 'التوريدات'), link('services/supply.html')), (t('Tenders and public buyers', 'المناقصات والجهات الحكومية'), None)]) }}
 
 <section class="sec">
@@ -26,7 +22,7 @@
       <div class="row-media">{{ circle('img/products/eye-pad-oval.webp', t('Right Pro eye patch', 'غطاء عين لاصق من رايت برو')) }}</div>
       <div class="row-copy">
         <h2>{{ t('Government and military hospitals', 'المستشفيات الحكومية والعسكرية') }}</h2>
-        <p>{{ t('We supply public and military hospitals under each buyer’s own procurement terms, with the same products, sizes and packing as in our catalogue.', 'نورّد للمستشفيات الحكومية والعسكرية وفق شروط الشراء لدى كل جهة، بالمنتجات والمقاسات وبيانات التعبئة نفسها الموجودة في كتالوج المجموعة.') }}</p>
+        <p>{{ t('We supply public and military hospitals under each buyer’s own procurement terms, with the same products, sizes and packing as in our catalogue.', 'نورّد للمستشفيات الحكومية والعسكرية وفق شروط الشراء لدى كل جهة، بالمنتجات والمقاسات وبيانات التعبئة نفسها الموجودة في كتالوج 3MA.') }}</p>
       </div>
     </div>
     <div class="row" id="programmes">

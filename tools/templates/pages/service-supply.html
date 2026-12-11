@@ -2,15 +2,12 @@
 {% from 'partials/macros.html' import icon, phead, pagenav, fam_card, order_form, coverage, ordering with context %}
 {% block title %}{{ t('Supply | 3MA Medical Supplies Group', 'التوريدات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
 {% block desc %}{{ t('Medical supplies for hospitals, clinics, pharmacies, distributors and public buyers in every governorate of Egypt. Build your request by item and quantity, and send it to the sales manager for your region.', 'توريد المستلزمات الطبية للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في كل محافظات مصر. حدّد الأصناف والكميات، وأرسل طلبك إلى مدير مبيعات منطقتك.') }}{% endblock %}
+{% block mobilebar %}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Supply', 'التوريدات'),
+{{ phead('art', t('Supply', 'التوريدات'),
   t('We supply hospitals, clinics, pharmacies, distributors and public buyers in every governorate of Egypt, from our own factory and from what we import.', 'نورّد المستلزمات الطبية للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في كل محافظات مصر، من إنتاج مصنعنا ومما نستورده.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:70%;inset-inline-end:20%;bottom:50%'},
-    {'src': 'img/products/pad-square-large.webp', 'style': 'width:34%;inset-inline-end:52%;bottom:10%'},
-    {'src': 'img/products/eye-pad-oval.webp', 'style': 'width:22%;inset-inline-end:22%;bottom:14%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Supply', 'التوريدات'), '')]) }}
 
 {{ pagenav([
@@ -55,7 +52,7 @@
       <li class="buyer">
         <span class="act-icon">{{ icon('boxes') }}</span>
         <h3>{{ t('Traders and distributors', 'التجار والموزعون') }}</h3>
-        <p>{{ t('The wholesale price list, with discounts on quantity.', 'قائمة أسعار الجملة، مع خصومات على الكميات.') }}</p>
+        <p>{{ t('The wholesale price list, with discounts on quantity and for cash payment.', 'قائمة أسعار الجملة، مع خصومات على الكميات وخصم على الدفع النقدي.') }}</p>
         <a href="{{ link('services/partners.html') }}">{{ t('Wholesale terms', 'شروط الجملة') }}</a>
       </li>
     </ul>

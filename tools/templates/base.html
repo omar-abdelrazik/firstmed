@@ -54,6 +54,12 @@
 </main>
 {% block cta %}{% include 'partials/cta.html' %}{% endblock %}
 {% include 'partials/footer.html' %}
+{% block mobilebar %}
+<nav class="mbar" aria-label="{{ t('Quick actions', 'إجراءات سريعة') }}">
+  <a class="btn btn--primary" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
+  <a class="btn btn--line" href="https://wa.me/{{ C.wa }}" target="_blank" rel="noopener">{% from 'partials/macros.html' import icon %}{{ icon('whatsapp') }} {{ t('WhatsApp', 'واتساب') }}</a>
+</nav>
+{% endblock %}
 <script src="{{ asset('js/site.js') }}?v={{ version }}" defer></script>
 </body>
 </html>

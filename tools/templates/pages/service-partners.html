@@ -4,13 +4,9 @@
 {% block desc %}{{ t('A wholesale price list with discounts on quantity for traders and distributors in Egypt, an export department for importers abroad, and private label.', 'قائمة أسعار الجملة مع خصومات على الكميات للتجار والموزعين في مصر، وقسم تصدير للمستوردين في الخارج، والتصنيع بعلامتك الخاصة.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Traders and distributors', 'التجار والموزعون'),
+{{ phead('art', t('Traders and distributors', 'التجار والموزعون'),
   t('Distribute our range in Egypt or abroad, or have it made under your brand.', 'وزّع منتجاتنا في مصر أو خارجها، أو اطلب تصنيعها باسم علامتك التجارية.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x18.webp', 'style': 'width:48%;inset-inline-end:36%;bottom:34%'},
-    {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:22%;inset-inline-end:12%;bottom:38%'},
-    {'src': 'img/products/right-pro-10x35.webp', 'style': 'width:74%;inset-inline-end:10%;bottom:8%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Supply', 'التوريدات'), link('services/supply.html')), (t('Traders and distributors', 'التجار والموزعون'), None)]) }}
 
 <section class="sec">
@@ -19,7 +15,7 @@
       <div class="row-media">{{ circle('img/products/right-pro-10x18.webp', t('Right Pro box, 10 × 18 cm', 'علبة رايت برو، مقاس 10 × 18 سم')) }}</div>
       <div class="row-copy">
         <h2>{{ t('Traders and distributors in Egypt', 'التجار والموزعون في مصر') }}</h2>
-        <p>{{ t('The wholesale price list gives the price per box and the number of boxes in each carton, with discounts on quantity. Your area sales manager sends it and quotes your quantity.', 'قائمة أسعار الجملة فيها سعر العلبة وعدد العلب في الكرتونة، وخصومات على الكميات. يرسلها لك مدير مبيعات منطقتك، ويقدّم لك عرض سعر لكميتك.') }}</p>
+        <p>{{ t('The wholesale price list gives the price per box and the number of boxes in each carton, with discounts on quantity and for cash payment. Your area sales manager sends it and quotes your quantity.', 'قائمة أسعار الجملة فيها سعر العلبة وعدد العلب في الكرتونة، مع خصومات على الكميات وخصم على الدفع النقدي. يرسلها لك مدير مبيعات منطقتك، ويقدّم لك عرض سعر لكميتك.') }}</p>
         <a class="btn btn--line" href="{{ link('services/supply.html') }}#regions">{{ t('Sales managers by region', 'مديرو المبيعات في المناطق') }}</a>
       </div>
     </div>

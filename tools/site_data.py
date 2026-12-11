@@ -49,7 +49,6 @@ REGIONS = [
 
 # Export department: no personal name. The UK number is WhatsApp only.
 EXPORT = {
-    "email": "export@3ma.com",
     "lines": [
         {"id": "eg", "country": ("Egypt", "مصر"), "wa": "201006427397", "tel": "+201006427397", "display": "+20 100 642 7397", "call": True},
         {"id": "sa", "country": ("Saudi Arabia", "السعودية"), "wa": "966543162575", "tel": "+966543162575", "display": "+966 54 316 2575", "call": True},
@@ -59,24 +58,24 @@ EXPORT = {
 
 CONTACT = {
     "wa": "201006427397",               # main WhatsApp button (Cairo and the Canal)
-    "export_email": EXPORT["email"],
+    "email": "info@3ma-medical.com",   # the one email address, shown in the footer and on the contact page
     "maps": "https://www.google.com/maps/search/?api=1&query=Tala%2C%20Menoufia%2C%20Egypt",
 }
 
 # ---------------------------------------------------------------- what the group does
 # Each activity has its own page. Tone: say what we do and for whom, plainly, the way the sector says it.
 ACTIVITIES = [
-    {"id": "manufacturing", "page": "manufacturing.html", "icon": "factory", "photo": "img/photo/machine-soft.webp",
+    {"id": "manufacturing", "page": "manufacturing.html", "icon": "factory", "photo": "img/photo/cartons-group.webp", "alt": ("Right Pro boxes in three sizes", "علب رايت برو بثلاثة مقاسات"),
      "name": ("Manufacturing", "التصنيع"),
      "short": ("Right Pro wound care and eye care, made and packed in our factory.",
                "منتجات رايت برو للعناية بالجروح والعين، من إنتاج مصنعنا وتعبئته."),
-     "desc": ("The group's factory makes the Right Pro range and packs every piece in its own pouch, printed with its production and expiry dates.",
-              "يصنع مصنع المجموعة منتجات رايت برو، ويعبّئ كل قطعة في عبوة مستقلة مطبوع عليها تاريخ الإنتاج وتاريخ الانتهاء."),
+     "desc": ("3MA's factory makes the Right Pro range and packs every piece in its own pouch, printed with its production and expiry dates.",
+              "يصنع مصنع 3MA منتجات رايت برو، ويعبّئ كل قطعة في عبوة مستقلة مطبوع عليها تاريخ الإنتاج وتاريخ الانتهاء."),
      "points": [("Adhesive dressing in five sizes", "الغيار الطبي اللاصق بخمسة مقاسات"),
                 ("Absorbent dressing in three sizes", "الغيار عالي الامتصاص بثلاثة مقاسات"),
                 ("Adhesive eye patch", "غطاء العين اللاصق")],
      "cta": ("Inside the factory", "تعرّف على المصنع")},
-    {"id": "supply", "page": "services/supply.html", "icon": "truck", "photo": "img/photo/cartons-group.webp",
+    {"id": "supply", "page": "services/supply.html", "icon": "truck", "photo": "img/hero/range.webp", "alt": ("The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch", "منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين"),
      "name": ("Supply", "التوريدات"),
      "short": ("Hospitals, clinics, pharmacies, distributors and tenders, in every governorate.",
                "للمستشفيات والعيادات والصيدليات والتجار والمناقصات، في كل المحافظات."),
@@ -96,7 +95,7 @@ ACTIVITIES = [
                 ("A written offer: price, lead time and documents", "عرض مكتوب بالسعر والموعد والمستندات"),
                 ("Delivered with the rest of your order", "تسليم مع باقي طلبك")],
      "cta": ("Ask for an item", "اطلب صنفًا للاستيراد"), "cta_href": "services/import.html#request"},
-    {"id": "export", "page": "services/export.html", "icon": "globe", "photo": "img/hero/range.webp",
+    {"id": "export", "page": "services/export.html", "icon": "globe", "photo": "img/hero/still-life.webp",
      "name": ("Export", "التصدير"),
      "short": ("Hospitals, medical centres and distributors abroad, through our export department.",
                "للمستشفيات والمراكز الطبية والموزعين في الخارج، عبر قسم التصدير."),
@@ -142,7 +141,7 @@ SERVICES = [
         "lead": ("A wholesale price list, quantity discounts and private label.", "قائمة أسعار الجملة، وخصومات الكميات، والتصنيع بعلامتك."),
         "items": [
             {"id": "distributors", "name": ("Traders and distributors", "التجار والموزعون"),
-             "desc": ("A wholesale price list, with discounts on quantity.", "قائمة أسعار الجملة، مع خصومات على الكميات.")},
+             "desc": ("A wholesale price list, with discounts on quantity and for cash payment.", "قائمة أسعار الجملة، مع خصومات على الكميات وخصم على الدفع النقدي.")},
             {"id": "importers", "name": ("Importers abroad", "المستوردون في الخارج"), "page": "services/export.html",
              "desc": ("Our products for your market, through the export department.", "منتجاتنا لسوقك، عبر قسم التصدير.")},
             {"id": "oem", "name": ("Private label", "التصنيع بعلامتك الخاصة"), "page": "services/oem.html",
@@ -250,7 +249,7 @@ PRODUCTS = [
         "spec": [
             (("Size", "المقاس"), ("Adult", "للكبار")),
             (("Pieces per box", "عدد القطع في العلبة"), ("40", "40 قطعة")),
-            (("Boxes per carton", "عدد العلب في الكرتونة"), ("45 boxes, 1,800 pieces", "45 علبة، بإجمالي 1800 قطعة")),
+            (("Boxes per carton", "عدد العلب في الكرتونة"), ("45 boxes, 1,800 pieces", "45 علبة، بإجمالي 1,800 قطعة")),
         ],
     },
     {
@@ -279,11 +278,11 @@ PRODUCTS = [
     },
     {
         "id": "fabric-roll", "cat": "nonwoven",
-        "badge": ("90 cm × 30 m", "90 سم × 30 م"), "unit": "roll",
+        "badge": ("1 m wide", "عرض 1 متر"), "unit": "roll",
         "name": ("Non-woven Fabric Roll", "ثوب نون ووفن"),
-        "short": ("90 cm wide, 30 m long", "عرض 90 سم، وطول 30 مترًا"),
-        "desc": ("White non-woven fabric, 90 cm wide and 30 m long.",
-                 "قماش نون ووفن أبيض، بعرض 90 سم وطول 30 مترًا."),
+        "short": ("1 m wide", "بعرض 1 متر"),
+        "desc": ("White non-woven fabric, 1 m wide.",
+                 "قماش نون ووفن أبيض، بعرض 1 متر."),
         "img": "img/products/fabric-roll.webp", "bg": "#FFFFFF",
         "uses": [
             ("Covering examination couches and treatment beds", "فرش أسرّة الكشف وأسرّة العلاج"),
@@ -291,16 +290,20 @@ PRODUCTS = [
             ("Clinics, physiotherapy and beauty centres", "العيادات ومراكز العلاج الطبيعي والتجميل"),
         ],
         "benefits": [
-            ("90 cm wide, enough to cover an examination couch", "عرض 90 سم يكفي لفرش سرير الكشف"),
+            ("1 m wide, enough to cover an examination couch", "عرض 1 متر يكفي لفرش سرير الكشف"),
             ("Cut to the length you need", "تقصّ منه الطول اللي تحتاجه"),
             ("Single use, nothing to wash", "يُستخدم مرة واحدة، فلا يحتاج غسيلًا"),
         ],
         "spec": [
-            (("Width", "العرض"), ("90 cm", "90 سم")),
-            (("Length", "الطول"), ("30 m", "30 مترًا")),
+            (("Width", "العرض"), ("1 m", "1 متر")),
         ],
     },
 ]
+
+# Hidden until there are better photos of them (Omar, 11 Dec 2026). Remove an id to show it again.
+HIDDEN = {"swab", "fabric-roll"}
+PRODUCTS = [p for p in PRODUCTS if p["id"] not in HIDDEN]
+CATEGORIES = [c for c in CATEGORIES if any(p["cat"] == c["id"] for p in PRODUCTS)]
 
 
 def _order_groups():
@@ -315,7 +318,7 @@ def _order_groups():
         elif p["id"] == "swab":
             rows = [{"id": "swab:10x10", "label": ("10 × 10 cm, 4-ply", "10 × 10 سم، 4 طبقات"), "pcs": p["pcs"], "carton": None, "img": p["img"]}]
         else:
-            rows = [{"id": "fabric-roll:90x30", "label": ("90 cm × 30 m", "90 سم × 30 م"), "pcs": None, "carton": None, "img": p["img"]}]
+            rows = [{"id": "fabric-roll:1m", "label": ("1 m wide", "عرض 1 متر"), "pcs": None, "carton": None, "img": p["img"]}]
         groups.append({"product": p, "unit": p["unit"], "rows": rows})
     return groups
 

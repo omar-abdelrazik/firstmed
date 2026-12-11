@@ -4,8 +4,8 @@
 {% block desc %}{{ t('3MA Medical Supplies Group was founded in 2021 by partners with more than thirty years in medical supplies. Who we are, how we work, our vision and mission, and where we are going.', 'تأسست مجموعة 3MA للمستلزمات الطبية عام 2021 على يد شركاء أمضوا أكثر من ثلاثين عامًا في القطاع. من نحن، وكيف نعمل، ورؤيتنا ورسالتنا، وإلى أين نتجه.') }}{% endblock %}
 {% block content %}
 
-{{ phead('photo', t('About 3MA', 'عن مجموعة 3MA'),
-  t('An Egyptian medical supplies group, founded in 2021 by partners with more than thirty years in the sector.', 'مجموعة مصرية للمستلزمات الطبية، أسّسها عام 2021 شركاء أمضوا أكثر من ثلاثين عامًا في القطاع.'),
+{{ phead('photo', t('About 3MA', 'عن 3MA'),
+  t('An Egyptian medical supplies company, founded in 2021 by partners with more than thirty years in the sector.', 'شركة مصرية للمستلزمات الطبية، أسّسها عام 2021 شركاء أمضوا أكثر من ثلاثين عامًا في القطاع.'),
   photo='img/hero/still-life.webp', pos='100% 60%') }}
 
 <section class="sec" aria-labelledby="who-title">
@@ -13,11 +13,11 @@
     <div class="split-copy">
       <h2 id="who-title">{{ t('Who we are', 'من نحن') }}</h2>
       <p>{{ t('3MA Medical Supplies Group manufactures, supplies, imports and exports medical supplies. We serve private and public hospitals, clinics, pharmacies, traders and distributors in every governorate of Egypt, and hospitals, medical centres and distributors abroad.', 'مجموعة 3MA للمستلزمات الطبية تعمل في تصنيع المستلزمات الطبية وتوريدها واستيرادها وتصديرها. نخدم المستشفيات الخاصة والحكومية والعيادات والصيدليات والتجار والموزعين في كل محافظات مصر، والمستشفيات والمراكز الطبية والموزعين في الخارج.') }}</p>
-      <p>{{ t('The group was founded in 2021 by partners with more than thirty years in medical supplies. In 2022 our factory started production, and the Right Pro range for wound care and eye care comes from it.', 'أسّس المجموعة عام 2021 شركاء أمضوا أكثر من ثلاثين عامًا في قطاع المستلزمات الطبية. وفي عام 2022 بدأ مصنع المجموعة الإنتاج، ومنه تخرج منتجات رايت برو للعناية بالجروح والعين.') }}</p>
+      <p>{{ t('3MA was founded in 2021 by partners with more than thirty years in medical supplies. In 2022 our factory in Menoufia started production, and the Right Pro range for wound care and eye care comes from it.', 'تأسست 3MA عام 2021 على يد شركاء أمضوا أكثر من ثلاثين عامًا في قطاع المستلزمات الطبية. وفي عام 2022 بدأ مصنع 3MA بمحافظة المنوفية الإنتاج، ومنه تخرج منتجات رايت برو للعناية بالجروح والعين.') }}</p>
       <p>{{ t('We make what we make well, import what completes our customers’ needs, and reach each customer through a sales manager in their region or through our export department. Every order has one party answering for the item, the documents and the delivery date.', 'نصنع ما نتقن صنعه، ونستورد ما يكمّل احتياجات عملائنا، ونصل إلى كل عميل عبر مدير مبيعات في منطقته أو عبر قسم التصدير. ولكل طلب جهة واحدة مسؤولة عن الصنف والمستندات وموعد التسليم.') }}</p>
     </div>
     <div class="split-media">
-      {{ img('img/photo/cartons-group.webp', t('Right Pro boxes in three sizes', 'علب رايت برو بثلاثة مقاسات')) }}
+      <div class="media-panel">{{ img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين')) }}</div>
     </div>
   </div>
 </section>
@@ -28,11 +28,11 @@
     <ol class="flow flow--years" style="--n:4">
       <li>
         <h3>2021</h3>
-        <p>{{ t('The partners found 3MA Medical Supplies Group, after more than thirty years in the sector.', 'يؤسس الشركاء مجموعة 3MA للمستلزمات الطبية، بعد أكثر من ثلاثين عامًا في القطاع.') }}</p>
+        <p>{{ t('The partners found 3MA, after more than thirty years in the sector.', 'يؤسس الشركاء 3MA، بعد أكثر من ثلاثين عامًا في القطاع.') }}</p>
       </li>
       <li>
         <h3>2022</h3>
-        <p>{{ t('The group’s factory starts production with the Right Pro adhesive dressing.', 'يبدأ مصنع المجموعة الإنتاج، وأول منتجاته غيار رايت برو الطبي اللاصق.') }}</p>
+        <p>{{ t('The 3MA factory in Menoufia starts production with the Right Pro adhesive dressing.', 'يبدأ مصنع 3MA بمحافظة المنوفية الإنتاج، وأول منتجاته غيار رايت برو الطبي اللاصق.') }}</p>
       </li>
       <li>
         <h3>{{ t('Today', 'اليوم') }}</h3>
@@ -100,7 +100,7 @@
 <section class="sec" aria-labelledby="acts-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="acts-title">{{ t('What we do', 'أنشطة المجموعة') }}</h2>
+      <h2 id="acts-title">{{ t('What we do', 'أنشطة 3MA') }}</h2>
       <p>{{ t('Each activity has its own page, with the products, the contacts and the request form that belong to it.', 'لكل نشاط صفحته، وفيها منتجاته وأرقام التواصل ونموذج الطلب الخاص به.') }}</p>
     </div>
     {{ activities() }}

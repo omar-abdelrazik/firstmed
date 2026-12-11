@@ -95,12 +95,12 @@ def org_jsonld():
         "url": D.SITE_URL + "/",
         "logo": D.SITE_URL + "/assets/img/brand/3ma-logo.png",
         "foundingDate": D.BRAND["founded"],
-        "address": {"@type": "PostalAddress", "addressLocality": "Tala", "addressRegion": "Menoufia", "addressCountry": "EG"},
-        "email": D.EXPORT["email"],
+        "address": {"@type": "PostalAddress", "addressRegion": "Menoufia", "addressCountry": "EG"},
+        "email": D.CONTACT["email"],
         "contactPoint": [
             *({"@type": "ContactPoint", "contactType": "sales", "areaServed": "EG", "name": r["name"][0],
                "telephone": r["tel"], "availableLanguage": ["Arabic", "English"]} for r in D.REGIONS),
-            {"@type": "ContactPoint", "contactType": "export", "email": D.EXPORT["email"],
+            {"@type": "ContactPoint", "contactType": "export",
              "telephone": D.EXPORT["lines"][0]["tel"], "availableLanguage": ["Arabic", "English"]},
         ],
     }, ensure_ascii=False)

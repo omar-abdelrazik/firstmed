@@ -13,6 +13,7 @@
         <li><a class="nav-link nav-link--act" href="{{ link(a.page) }}"{% if page_id == a.id %} aria-current="page"{% endif %}>{{ icon(a.icon) }}<span>{{ tt(a.name) }}</span></a></li>
         {% endfor %}
         <li class="nav-gap"><a class="nav-link" href="{{ link('products.html') }}"{% if page_id == 'products' %} aria-current="page"{% endif %}>{{ t('Products', 'المنتجات') }}</a></li>
+        <li><a class="nav-link" href="{{ link('index.html') }}#clients">{{ t('Clients', 'عملاؤنا') }}</a></li>
         <li><a class="nav-link" href="{{ link('about.html') }}"{% if page_id == 'about' %} aria-current="page"{% endif %}>{{ t('About', 'من نحن') }}</a></li>
         <li class="nav-more"><a class="nav-link" href="{{ link('faq.html') }}"{% if page_id == 'faq' %} aria-current="page"{% endif %}>{{ t('FAQ', 'الأسئلة الشائعة') }}</a></li>
         <li class="nav-more"><a class="nav-link" href="{{ link('contact.html') }}"{% if page_id == 'contact' %} aria-current="page"{% endif %}>{{ t('Contact', 'تواصل معنا') }}</a></li>

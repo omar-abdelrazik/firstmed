@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, sizes, fam_card, act_tabs, clients, coverage with context %}
 {% block title %}{{ t('3MA Medical Supplies Group | Manufacturing, supply, import and export', 'مجموعة 3MA للمستلزمات الطبية | تصنيع وتوريد واستيراد وتصدير') }}{% endblock %}
-{% block desc %}{{ t('An Egyptian medical supplies group that brings manufacturing, supply, import and export under one management, serving hospitals, clinics, pharmacies, distributors and public buyers in Egypt and abroad.', 'مجموعة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، وتخدم المستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في مصر وخارجها.') }}{% endblock %}
+{% block desc %}{{ t('An Egyptian medical supplies company that brings manufacturing, supply, import and export under one management, serving hospitals, clinics, pharmacies, distributors and public buyers in Egypt and abroad.', 'شركة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، وتخدم المستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في مصر وخارجها.') }}{% endblock %}
 {% block head %}
 <link rel="preload" as="image" href="{{ asset('img/hero/range.webp') }}">
 <script type="application/ld+json">{{ org_jsonld }}</script>
@@ -21,26 +21,26 @@
     </div>
     <div class="hero-art">
       <img src="{{ asset('img/hero/range.webp') }}" width="2000" height="1154" fetchpriority="high"
-           alt="{{ t('Right Pro boxes: adhesive dressings, absorbent dressings and the eye patch', 'علب رايت برو: الغيار الطبي اللاصق، والغيار عالي الامتصاص، وغطاء العين اللاصق') }}">
+           alt="{{ t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين') }}">
     </div>
   </div>
   <div class="wrap">
-    <ul class="hero-acts" aria-label="{{ t('What we do', 'أنشطة المجموعة') }}">
+    <ul class="hero-acts" aria-label="{{ t('What we do', 'أنشطة 3MA') }}">
       {% for a in ACTIVITIES %}<li><a href="{{ link(a.page) }}">{{ icon(a.icon) }}<span>{{ tt(a.name) }}</span></a></li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="group-title">
+<section class="sec" aria-labelledby="about-title">
   <div class="wrap intro">
     <div class="intro-copy">
-      <h2 class="statement" id="group-title">{{ t('More than thirty years in medical supplies.', 'خبرة تتجاوز ثلاثين عامًا في قطاع المستلزمات الطبية.') }}</h2>
-      <p>{{ t('Our partners have spent more than thirty years in medical supplies. In 2021 they founded 3MA to bring that experience under one management. We make wound care and eye care products in our own factory, import what completes our customers’ needs, supply hospitals, clinics, pharmacies and distributors in every governorate of Egypt, and export abroad.', 'أمضى شركاؤنا أكثر من ثلاثين عامًا في قطاع المستلزمات الطبية، وفي عام 2021 أسّسوا مجموعة 3MA لتجمع هذه الخبرة تحت إدارة واحدة. نصنع في مصنعنا منتجات العناية بالجروح والعين، ونستورد ما يكمّل احتياجات عملائنا، ونورّد إلى المستشفيات والعيادات والصيدليات والتجار في كل محافظات مصر، ونصدّر إلى الخارج.') }}</p>
+      <h2 class="statement" id="about-title">{{ t('More than thirty years in medical supplies.', 'خبرة تتجاوز ثلاثين عامًا في قطاع المستلزمات الطبية.') }}</h2>
+      <p>{{ t('Our partners have spent more than thirty years in medical supplies. In 2021 they founded 3MA to bring that experience under one management. We make wound care and eye care products in our own factory, import what completes our customers’ needs, supply hospitals, clinics, pharmacies and distributors in every governorate of Egypt, and export abroad.', 'أمضى شركاؤنا أكثر من ثلاثين عامًا في قطاع المستلزمات الطبية، وفي عام 2021 أسّسوا 3MA لتجمع هذه الخبرة تحت إدارة واحدة. نصنع في مصنعنا منتجات العناية بالجروح والعين، ونستورد ما يكمّل احتياجات عملائنا، ونورّد إلى المستشفيات والعيادات والصيدليات والتجار في كل محافظات مصر، ونصدّر إلى الخارج.') }}</p>
       <p>{{ t('Our customers deal with one party that answers for the item, the quantity and the delivery date.', 'يتعامل عملاؤنا مع جهة واحدة مسؤولة عن الصنف والكمية وموعد التسليم.') }}</p>
-      <a class="btn btn--line" href="{{ link('about.html') }}">{{ t('About the group', 'عن المجموعة') }}</a>
+      <a class="btn btn--line" href="{{ link('about.html') }}">{{ t('About 3MA', 'عن 3MA') }}</a>
     </div>
     <dl class="facts-list">
-      <div><dt>2021</dt><dd>{{ t('The group was founded', 'تأسيس المجموعة') }}</dd></div>
+      <div><dt>2021</dt><dd>{{ t('3MA was founded', 'تأسيس 3MA') }}</dd></div>
       <div><dt>{{ t('30+ years', '+30 عامًا') }}</dt><dd>{{ t("Our partners' experience in medical supplies", 'خبرة الشركاء في قطاع المستلزمات الطبية') }}</dd></div>
       <div><dt>{{ t('4 activities', '4 أنشطة') }}</dt><dd>{{ t('Manufacturing, supply, import and export', 'التصنيع والتوريد والاستيراد والتصدير') }}</dd></div>
       <div><dt>{{ t('All of Egypt', 'كل المحافظات') }}</dt><dd>{{ t('Sales coverage nationwide, with a sales manager for each region', 'تغطية مبيعات على مستوى الجمهورية، ومدير مبيعات لكل منطقة') }}</dd></div>
@@ -51,7 +51,7 @@
 <section class="sec sec--mist" aria-labelledby="acts-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="acts-title">{{ t('What we do', 'أنشطة المجموعة') }}</h2>
+      <h2 id="acts-title">{{ t('What we do', 'أنشطة 3MA') }}</h2>
       <p>{{ t('Four activities that work as one system. What we make and what we import feeds one supply network across Egypt, and our export department takes it to markets abroad.', 'أربعة أنشطة تعمل كمنظومة واحدة. ما نصنعه وما نستورده يدخل شبكة توريد واحدة تغطي مصر، ويصل عبر قسم التصدير إلى الأسواق الخارجية.') }}</p>
     </div>
     {{ act_tabs() }}
@@ -63,7 +63,7 @@
     <div class="sec-head sec-head--row">
       <div>
         <h2 id="range-title">{{ t('Our products', 'منتجاتنا') }}</h2>
-        <p>{{ t('Every item is listed with its sizes, pieces per box and boxes per carton, as in our catalogue.', 'لكل صنف مقاساته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج المجموعة.') }}</p>
+        <p>{{ t('Every item is listed with its sizes, pieces per box and boxes per carton, as in our catalogue.', 'لكل صنف مقاساته، وعدد القطع في العلبة، وعدد العلب في الكرتونة، كما في كتالوج 3MA.') }}</p>
       </div>
       <a class="btn btn--line" href="{{ link('products.html') }}">{{ t('All products', 'كل المنتجات') }}</a>
     </div>
@@ -87,7 +87,7 @@
   {{ coverage() }}
 </section>
 
-<section class="sec sec--mist sec--clients" aria-labelledby="clients-title">
+<section class="sec sec--mist sec--clients" id="clients" aria-labelledby="clients-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="clients-title">{{ t('Some of our clients', 'من عملائنا') }}</h2></div>
   </div>
@@ -126,7 +126,7 @@
   <div class="wrap split split--media-end">
     <div class="split-copy">
       <h2 class="statement" id="next-title">{{ t('Growing into wider areas of healthcare.', 'نتوسع نحو مجالات طبية أوسع.') }}</h2>
-      <p>{{ t('The group began with medical supplies, and today makes, supplies, imports and exports them. Our plan is to take the same way of working into other areas of healthcare, medical devices among them: clearly specified products, complete documents, and one person responsible for each order.', 'بدأت المجموعة بالمستلزمات الطبية، وتعمل اليوم في تصنيعها وتوريدها واستيرادها وتصديرها. وخطتنا أن ننقل طريقة العمل نفسها إلى مجالات طبية أخرى، منها الأجهزة الطبية: أصناف واضحة المواصفات، ومستندات كاملة، ومسؤول واحد عن كل طلب.') }}</p>
+      <p>{{ t('3MA began with medical supplies, and today makes, supplies, imports and exports them. Our plan is to take the same way of working into other areas of healthcare, medical devices among them: clearly specified products, complete documents, and one person responsible for each order.', 'بدأت 3MA بالمستلزمات الطبية، وتعمل اليوم في تصنيعها وتوريدها واستيرادها وتصديرها. وخطتنا أن ننقل طريقة العمل نفسها إلى مجالات طبية أخرى، منها الأجهزة الطبية: أصناف واضحة المواصفات، ومستندات كاملة، ومسؤول واحد عن كل طلب.') }}</p>
       <a class="btn btn--line" href="{{ link('about.html') }}#vision">{{ t('Our vision and mission', 'رؤيتنا ورسالتنا') }}</a>
     </div>
     <div class="split-media">

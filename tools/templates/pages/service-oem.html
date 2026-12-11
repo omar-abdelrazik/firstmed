@@ -4,12 +4,9 @@
 {% block desc %}{{ t('Products made in our factory in Egypt under your brand: your pouch, your box and your pack count, with minimums, documents and dates agreed in writing.', 'منتجات من مصنعنا في مصر باسم علامتك التجارية: عبوتك وعلبتك وعدد القطع الذي تريده، مع الاتفاق كتابةً على الحد الأدنى والمستندات والمواعيد.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Private label', 'التصنيع بعلامتك الخاصة'),
+{{ phead('art', t('Private label', 'التصنيع بعلامتك الخاصة'),
   t('Products made in our factory, in your pouch and your box, with the pack count your market needs.', 'منتجات من مصنعنا، في عبوتك وعلبتك، وبعدد القطع الذي يحتاجه سوقك.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x12.webp', 'style': 'width:46%;inset-inline-end:34%;bottom:14%'},
-    {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:24%;inset-inline-end:10%;bottom:12%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Manufacturing', 'التصنيع'), link('manufacturing.html')), (t('Private label', 'التصنيع بعلامتك الخاصة'), None)]) }}
 
 <section class="sec" aria-labelledby="custom-title">

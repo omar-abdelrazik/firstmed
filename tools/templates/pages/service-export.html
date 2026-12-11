@@ -1,16 +1,13 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, pagenav, export_lines, order_form, steps with context %}
 {% block title %}{{ t('Export | 3MA Medical Supplies Group', 'التصدير | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
-{% block desc %}{{ t('3MA exports Right Pro wound care and eye care products, made in Egypt, to hospitals, medical centres and distributors abroad. Export department lines in Egypt, Saudi Arabia and the United Kingdom, packing data for every carton, and an enquiry form.', 'تصدّر مجموعة 3MA منتجات رايت برو للعناية بالجروح والعين، صنع في مصر، إلى المستشفيات والمراكز الطبية والموزعين في الخارج. أرقام قسم التصدير في مصر والسعودية والمملكة المتحدة، وبيانات التعبئة لكل كرتونة، ونموذج استفسار.') }}{% endblock %}
+{% block desc %}{{ t('3MA exports Right Pro wound care and eye care products, made in Egypt, to hospitals, medical centres and distributors abroad. Export department lines in Egypt, Saudi Arabia and the United Kingdom, packing data for every carton, and an enquiry form.', 'تصدّر 3MA منتجات رايت برو للعناية بالجروح والعين، صنع في مصر، إلى المستشفيات والمراكز الطبية والموزعين في الخارج. أرقام قسم التصدير في مصر والسعودية والمملكة المتحدة، وبيانات التعبئة لكل كرتونة، ونموذج استفسار.') }}{% endblock %}
+{% block mobilebar %}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Export', 'التصدير'),
+{{ phead('art', t('Export', 'التصدير'),
   t('We export our factory’s products to hospitals, medical centres and distributors outside Egypt, through an export department with lines in Egypt, Saudi Arabia and the United Kingdom.', 'نصدّر منتجات مصنعنا إلى المستشفيات والمراكز الطبية والموزعين خارج مصر، عبر قسم تصدير بأرقام في مصر والسعودية والمملكة المتحدة.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x25.webp', 'style': 'width:70%;inset-inline-end:16%;bottom:42%'},
-    {'src': 'img/products/pad-rectangular.webp', 'style': 'width:38%;inset-inline-end:46%;bottom:8%'},
-    {'src': 'img/products/eye-pad-oval.webp', 'style': 'width:22%;inset-inline-end:14%;bottom:10%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Home', 'الرئيسية'), link('index.html')), (t('Export', 'التصدير'), '')]) }}
 
 {{ pagenav([
@@ -29,7 +26,7 @@
       <h2 id="offer-title">{{ t('What an importer gets', 'ما يحصل عليه المستورد') }}</h2>
       <p>{{ t('Everything you need to register, price and ship the products in your market is available before you order.', 'كل ما تحتاجه لتسجيل المنتجات وتسعيرها وشحنها إلى سوقك متاح قبل أن تطلب.') }}</p>
       <ul class="checklist">
-        <li>{{ icon('check') }}<span><strong>{{ t('Made in Egypt.', 'صنع في مصر.') }}</strong> {{ t('Right Pro products from the group’s own factory.', 'منتجات رايت برو من مصنع المجموعة.') }}</span></li>
+        <li>{{ icon('check') }}<span><strong>{{ t('Made in Egypt.', 'صنع في مصر.') }}</strong> {{ t('Right Pro products from 3MA’s own factory.', 'منتجات رايت برو من مصنع 3MA.') }}</span></li>
         <li>{{ icon('check') }}<span><strong>{{ t('Arabic and English labelling.', 'بيانات العبوة بالعربية والإنجليزية.') }}</strong> {{ t('Name, size and pieces per box on every box.', 'الاسم والمقاس وعدد القطع على كل علبة.') }}</span></li>
         <li>{{ icon('check') }}<span><strong>{{ t('Full packing data.', 'بيانات التعبئة كاملة.') }}</strong> {{ t('Pieces per box and boxes per carton for every item, to plan a shipment.', 'عدد القطع في العلبة والعلب في الكرتونة لكل صنف، لحساب الشحنة.') }}</span></li>
         <li>{{ icon('check') }}<span><strong>{{ t('Export documents.', 'مستندات التصدير.') }}</strong> {{ t('We meet the requirements and hold the licences and certificates needed for export. Copies are available on request.', 'نستوفي الشروط والتراخيص والشهادات اللازمة للتصدير، ونسخها متاحة عند الطلب.') }}</span></li>
@@ -77,7 +74,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="contacts-title">{{ t('Export department', 'قسم التصدير') }}</h2>
-      <p>{{ t('Call, send a WhatsApp message, or scan a code with your phone. The UK line takes WhatsApp only.', 'اتصل، أو راسلنا على واتساب، أو امسح الرمز بكاميرا هاتفك. رقم المملكة المتحدة للواتساب فقط.') }}</p>
+      <p>{{ t('Call or WhatsApp us', 'اتصل بنا أو راسلنا على واتساب') }}<span class="qr-hint">{{ t(', or scan a code with your phone', '، أو امسح الرمز بكاميرا هاتفك') }}</span>. {{ t('The UK line takes WhatsApp only.', 'رقم المملكة المتحدة للواتساب فقط.') }}</p>
     </div>
     {{ export_lines() }}
   </div>
@@ -87,7 +84,7 @@
   <div class="wrap order-wrap">
     <div class="sec-head">
       <h2 id="enquiry-title">{{ t('Send an export enquiry', 'أرسل استفسار تصدير') }}</h2>
-      <p>{{ t('Choose the items and quantities in cartons, then the export line or the email address. You will receive a quotation with the price, lead time and documents.', 'اختر الأصناف والكميات بالكرتونة، ثم رقم قسم التصدير أو البريد الإلكتروني. ويصلك عرض بالسعر وموعد الشحن والمستندات.') }}</p>
+      <p>{{ t('Choose the items and quantities, in boxes or cartons, then the export line. You will receive a quotation with the price, lead time and documents.', 'اختر الأصناف والكميات بالعلبة أو بالكرتونة، ثم رقم قسم التصدير. ويصلك عرض بالسعر وموعد الشحن والمستندات.') }}</p>
     </div>
     {{ order_form('export') }}
   </div>
@@ -97,7 +94,7 @@
   <div class="wrap">
     <div class="sec-head"><h2 id="xsteps-title">{{ t('How export orders work', 'خطوات طلب التصدير') }}</h2></div>
     {{ steps([
-      (t('Send your enquiry', 'أرسل استفسارك'), t('Items, quantities in cartons, and the destination country and port.', 'الأصناف، والكميات بالكرتونة، ودولة وميناء الوصول.')),
+      (t('Send your enquiry', 'أرسل استفسارك'), t('Items and quantities, and the destination country and port.', 'الأصناف والكميات، ودولة وميناء الوصول.')),
       (t('Receive the quotation', 'استلم عرض السعر'), t('Price, lead time and the documents for your market, in writing.', 'السعر وموعد الشحن والمستندات اللازمة لسوقك، مكتوبة.')),
       (t('Confirm and ship', 'أكّد واشحن'), t('We prepare the cartons and ship as agreed in the quotation.', 'نجهّز الكراتين ونشحنها كما ورد في عرض السعر.')),
     ]) }}

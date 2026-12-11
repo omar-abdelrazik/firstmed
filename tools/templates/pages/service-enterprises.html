@@ -4,12 +4,9 @@
 {% block desc %}{{ t('Supply contracts for private hospitals, boxes that suit clinics, and a price list for pharmacies through your area sales manager.', 'عقود توريد للمستشفيات الخاصة، وعلب تناسب العيادات، وقائمة أسعار للصيدليات من مدير مبيعات منطقتك.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Hospitals, clinics and pharmacies', 'المستشفيات والعيادات والصيدليات'),
+{{ phead('art', t('Hospitals, clinics and pharmacies', 'المستشفيات والعيادات والصيدليات'),
   t('Supply contracts for hospitals, boxes sized for clinics, and a pharmacy price list, in every governorate.', 'عقود توريد للمستشفيات، وعلب بأحجام تناسب العيادات، وقائمة أسعار للصيدليات، في كل المحافظات.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x12.webp', 'style': 'width:50%;inset-inline-end:30%;bottom:16%'},
-    {'src': 'img/products/eye-pad-oval.webp', 'style': 'width:20%;inset-inline-end:10%;bottom:12%'},
-  ],
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False),
   crumbs=[(t('Supply', 'التوريدات'), link('services/supply.html')), (t('Hospitals, clinics and pharmacies', 'المستشفيات والعيادات والصيدليات'), None)]) }}
 
 <section class="sec">
@@ -18,7 +15,7 @@
       <div class="row-media">{{ circle('img/products/right-pro-10x35.webp', t('Right Pro box, 10 × 35 cm', 'علبة رايت برو، مقاس 10 × 35 سم')) }}</div>
       <div class="row-copy">
         <h2>{{ t('Hospitals', 'المستشفيات') }}</h2>
-        <p>{{ t('Adhesive dressings in five sizes for post-operative wounds and ward care, absorbent dressings in three sizes, the eye patch, and non-woven swabs and fabric. Share your monthly usage, and we quote a supply contract against it, with deliveries on an agreed schedule.', 'غيار لاصق بخمسة مقاسات لجروح ما بعد العمليات والأقسام، وغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين، وسواب وثوب النون ووفن. شاركنا استهلاكك الشهري، ونقدّم لك عقد توريد على أساسه، بتسليم حسب جدول متفق عليه.') }}</p>
+        <p>{{ t('Adhesive dressings in five sizes for post-operative wounds and ward care, absorbent dressings in three sizes and the eye patch. Share your monthly usage, and we quote a supply contract against it, with deliveries on an agreed schedule.', 'غيار لاصق بخمسة مقاسات لجروح ما بعد العمليات والأقسام، وغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين. شاركنا استهلاكك الشهري، ونقدّم لك عقد توريد على أساسه، بتسليم حسب جدول متفق عليه.') }}</p>
       </div>
     </div>
     <div class="row" id="clinics">
@@ -42,7 +39,7 @@
 <section class="sec sec--mist" aria-labelledby="supply-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="supply-title">{{ t('What we supply', 'ما نورّده') }}</h2></div>
-    {{ supply(['right-pro', 'pads', 'eye-pad', 'swab']) }}
+    {{ supply(['right-pro', 'pads', 'eye-pad']) }}
   </div>
 </section>
 

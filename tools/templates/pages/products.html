@@ -1,16 +1,12 @@
 {% extends 'base.html' %}
 {% from 'partials/macros.html' import icon, phead, sizes, facts, spec_table, add_link with context %}
 {% block title %}{{ t('Products | 3MA Medical Supplies Group', 'المنتجات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
-{% block desc %}{{ t('The 3MA range: Right Pro adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch, plus non-woven swabs and non-woven fabric. Sizes, pieces per box and boxes per carton for every item.', 'منتجات مجموعة 3MA: غيار رايت برو الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق، ومعها سواب وثوب النون ووفن. المقاسات وعدد القطع في العلبة وعدد العلب في الكرتونة لكل صنف.') }}{% endblock %}
+{% block desc %}{{ t('The 3MA range: Right Pro adhesive dressings in five sizes, absorbent dressings in three sizes and the adhesive eye patch. Sizes, pieces per box and boxes per carton for every item.', 'منتجات 3MA: غيار رايت برو الطبي اللاصق بخمسة مقاسات، والغيار عالي الامتصاص بثلاثة مقاسات، وغطاء العين اللاصق. المقاسات وعدد القطع في العلبة وعدد العلب في الكرتونة لكل صنف.') }}{% endblock %}
 {% block content %}
 
-{{ phead('pack', t('Products', 'المنتجات'),
-  t('Wound care, eye care and non-woven supplies. Every item with its sizes, its box and pouch, and its packing, as in our catalogue.', 'منتجات العناية بالجروح والعين والنون ووفن. لكل صنف مقاساته، وعلبته وعبوته، وبيانات تعبئته، كما في كتالوج المجموعة.'),
-  packs=[
-    {'src': 'img/products/right-pro-10x18.webp', 'style': 'width:52%;inset-inline-end:34%;bottom:36%'},
-    {'src': 'img/products/right-pro-6x8.webp', 'style': 'width:23%;inset-inline-end:10%;bottom:40%'},
-    {'src': 'img/products/right-pro-10x35.webp', 'style': 'width:78%;inset-inline-end:8%;bottom:9%'},
-  ]) }}
+{{ phead('art', t('Products', 'المنتجات'),
+  t('Wound care and eye care. Every item with its sizes, its box and pouch, and its packing, as in our catalogue.', 'منتجات العناية بالجروح والعين. لكل صنف مقاساته، وعلبته وعبوته، وبيانات تعبئته، كما في كتالوج 3MA.'),
+  art=img('img/hero/range.webp', t('The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch', 'منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين'), lazy=False)) }}
 
 <nav class="subnav" aria-label="{{ t('Product categories', 'فئات المنتجات') }}">
   <div class="wrap">
@@ -51,7 +47,7 @@
         <h3 id="{{ p.id }}-name">{{ tt(p.name) }}</h3>
         <p>{{ tt(p.desc) }}</p>
         {{ spec_table(p.spec) }}{{ facts(p) }}
-        <a class="btn btn--line" href="{{ add_link(p.id ~ (':adult' if p.id == 'eye-pad' else ':10x10' if p.id == 'swab' else ':90x30')) }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
+        <a class="btn btn--line" href="{{ add_link(p.id ~ ':adult') }}">{{ t('Add to a supply request', 'أضف إلى طلب توريد') }}</a>
       </div>
     </article>
     {% endfor %}
