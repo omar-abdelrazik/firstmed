@@ -519,6 +519,8 @@ button { font: inherit; }
 .atab-media img { width: 100%; height: 100%; object-fit: cover; }
 .atab-media--supply { background: radial-gradient(90% 80% at 60% 40%, #0F3B2D 0%, var(--night) 70%); }
 .atab-media--supply img { object-fit: contain; padding: 6% 4%; }
+/* the product spreads are photographed on the catalogue's mint floor */
+.atab-media--manufacturing, .atab-media--export { background: #E2F1E7; }
 .atab-media--manufacturing svg, .atab-media--import svg { display: block; width: 100%; height: 100%; }
 .atab-media--import { display: grid; place-items: center; padding: 5%; color: var(--mint-strong); }
 .atab-copy { display: grid; gap: 16px; justify-items: start; }
