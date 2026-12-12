@@ -125,6 +125,10 @@
     var lines = $$("[data-line]", form), msg = form.querySelector("[data-form-msg]");
     var sumText = form.querySelector("[data-sum-text]"), sendBtn = form.querySelector("[data-send]");
     var sep = AR ? "، " : ", ";
+    /* on a phone the products start folded, except the first: a short list to open, not thirteen rows */
+    var groups = $$("[data-og]", form);
+    function openRow(row) { var g = row && row.closest("[data-og]"); if (g) g.open = true; }
+    if (window.matchMedia("(max-width: 640px)").matches) groups.forEach(function (g, i) { if (i) g.open = false; });
 
     function read() {
       var out = [];
@@ -143,6 +147,10 @@
       var items = read(), total = 0;
       lines.forEach(function (row) { row.classList.remove("is-on"); });
       items.forEach(function (it) { it.row.classList.add("is-on"); if (it.pieces) total += it.pieces; });
+      groups.forEach(function (g) {
+        var n = $$("[data-line].is-on", g).length, c = g.querySelector("[data-og-count]");
+        if (c) { c.hidden = !n; c.querySelector("b").textContent = num(n); }
+      });
       if (!items.length) { sumText.textContent = form.getAttribute("data-sum-empty"); return; }
       sumText.textContent = count(items.length, "item") + (total ? (AR ? "، بإجمالي " : ", ") + count(total, "piece") + (AR ? "" : " in total") : "");
     }
@@ -172,6 +180,7 @@
       var name = form.querySelector("[data-required]");
       if (!read().length && !form.querySelector("[data-other]").value.trim()) {
         msg.textContent = form.getAttribute("data-err-items");
+        openRow(lines[0]);
         lines[0].querySelector("[data-qty]").focus();
         return false;
       }
@@ -224,6 +233,7 @@
       if (!row) return;
       var q = row.querySelector("[data-qty]");
       if (!q.value) q.value = "1";
+      openRow(row);
       added = added || row;
     });
     summary();

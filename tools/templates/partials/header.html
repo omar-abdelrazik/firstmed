@@ -10,7 +10,7 @@
     <nav class="primary" id="site-nav" aria-label="{{ t('Main', 'القائمة الرئيسية') }}" data-nav>
       <ul class="nav-list">
         {% for a in ACTIVITIES %}
-        <li><a class="nav-link nav-link--act" href="{{ link(a.page) }}"{% if page_id == a.id %} aria-current="page"{% endif %}>{{ icon(a.icon) }}<span>{{ tt(a.name) }}</span></a></li>
+        <li><a class="nav-link nav-link--act" href="{{ link(a.page) }}"{% if page_id == a.id %} aria-current="page"{% endif %}>{{ tt(a.name) }}</a></li>
         {% endfor %}
         <li class="nav-gap"><a class="nav-link" href="{{ link('products.html') }}"{% if page_id == 'products' %} aria-current="page"{% endif %}>{{ t('Products', 'المنتجات') }}</a></li>
         <li><a class="nav-link" href="{{ link('index.html') }}#clients">{{ t('Clients', 'عملاؤنا') }}</a></li>
@@ -28,7 +28,7 @@
       <a class="lang-link" href="{{ alt_link }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ 'English' if lang == 'ar' else 'العربية' }}"><span class="lang-full">{{ 'English' if lang == 'ar' else 'العربية' }}</span><span class="lang-short" aria-hidden="true">{{ 'EN' if lang == 'ar' else 'عربي' }}</span></a>
       <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ t('Dark mode', 'الوضع الداكن') }}">{{ icon('sun') }}{{ icon('moon') }}</button>
       <a class="btn btn--primary btn--sm header-cta" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
-      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="{{ t('Menu', 'القائمة') }}">{{ icon('menu') }}</button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="{{ t('Menu', 'القائمة') }}">{{ icon('menu') }}{{ icon('close') }}</button>
     </div>
   </div>
 </header>

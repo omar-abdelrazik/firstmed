@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, pagenav, export_lines, order_form, steps with context %}
+{% from 'partials/macros.html' import icon, phead, pagenav, export_lines, order_form, steps, box_line, carton_line with context %}
 {% block title %}{{ t('Export | 3MA Medical Supplies Group', 'التصدير | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
 {% block desc %}{{ t('3MA exports Right Pro wound care and eye care products and non-woven swabs and fabric, made in Egypt, to hospitals, medical centres and distributors abroad. Export department lines in Egypt, Saudi Arabia and the United Kingdom, packing data for every carton, and an enquiry form.', 'تصدّر 3MA منتجات رايت برو للعناية بالجروح والعين، وسواب وثوب النون ووفن، صنع في مصر، إلى المستشفيات والمراكز الطبية والموزعين في الخارج. أرقام قسم التصدير في مصر والسعودية والمملكة المتحدة، وبيانات التعبئة لكل كرتونة، ونموذج استفسار.') }}{% endblock %}
 {% block mobilebar %}{% endblock %}
@@ -67,6 +67,21 @@
         {% endfor %}
       </table>
     </div>
+    <ul class="xl">
+      {% for g in ORDER_GROUPS if g.product.made %}
+      <li class="xl-group">
+        <div class="xl-head">{{ img(g.product.img, '', extra=' style="--bg:' ~ g.product.bg ~ '"') }}<div>{% if g.product.line %}<span class="line-tag">{{ tt(g.product.line) }}</span>{% endif %}<strong>{{ tt(g.product.name) }}</strong></div></div>
+        <ul class="xl-rows">
+          {% for r in g.rows %}
+          <li>
+            <span class="xl-size">{{ tt(r.label) }}</span>
+            <span class="xl-pack">{% if r.pcs %}{% if g.unit == 'pack' %}{{ t('Pack of ' ~ r.pcs, 'عبوة ' ~ r.pcs ~ ' قطعة') }}{% else %}{{ box_line(r.pcs) }}{% endif %}{% elif g.unit == 'roll' %}{{ t('By the bolt', 'بالثوب') }}{% endif %}<br>{% if r.carton and r.pcs %}{{ carton_line(r.carton, r.pcs) }}{% else %}{{ t('Carton: on request', 'الكرتونة: حسب الطلب') }}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 

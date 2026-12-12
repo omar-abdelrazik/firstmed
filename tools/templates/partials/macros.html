@@ -6,7 +6,9 @@
 {%- elif name == 'moon' -%}
 <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
 {%- elif name == 'menu' -%}
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+{%- elif name == 'close' -%}
+<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 {%- elif name == 'whatsapp' -%}
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
 {%- elif name == 'check' -%}
@@ -137,7 +139,7 @@
     <p class="rp-pack"><span data-bind="pack">{{ box_line(first.pcs) }}</span><br><span data-bind="carton">{{ carton_line(first.carton, first.pcs) }}</span></p>
     {% if catalog %}{{ facts(p) }}{{ spec_table(p.spec) }}{% endif %}
     <div class="actions">
-      <a class="btn btn--primary" data-quote-link href="{{ add_link(p.id ~ ':' ~ start) }}">{{ t('Add this size to a supply request', 'أضف هذا المقاس إلى طلب توريد') }}</a>
+      <a class="btn btn--primary" data-quote-link href="{{ add_link(p.id ~ ':' ~ start) }}">{{ t('Add size to request', 'أضف المقاس إلى الطلب') }}</a>
       {% if not catalog %}<a class="btn btn--ghost" href="{{ link('products.html') }}#{{ p.id }}">{{ t('Full details', 'التفاصيل كاملة') }}</a>{% endif %}
     </div>
   </div>
@@ -293,7 +295,7 @@
 {%- endmacro %}
 {% macro client(c) -%}
 <li class="client{{ ' client--logo' if c.logo }}">
-  {% if c.logo %}{{ img(c.logo, tt(c.name) if c.wordmark else '', 'client-logo') }}{% if not c.wordmark %}<span>{{ tt(c.name) }}</span>{% endif %}
+  {% if c.logo %}<span class="client-mark">{{ img(c.logo, '', 'client-logo') }}</span><span class="client-name">{{ tt(c.name) }}</span>
   {% else %}{% if c.icon %}{{ icon(c.icon) }}{% endif %}<span>{{ tt(c.name) }}</span>{% endif %}
 </li>
 {%- endmacro %}
@@ -394,16 +396,19 @@
       data-copied="{{ t('Request copied. Paste it into WhatsApp or an email.', 'تم نسخ الطلب. الصقه في واتساب أو في بريد إلكتروني.') }}">
 
   <fieldset class="order-step">
-    <legend><span class="order-n">1</span>{{ t('Items and quantities', 'الأصناف والكميات') }}</legend>
+    <legend class="visually-hidden">{{ t('Items and quantities', 'الأصناف والكميات') }}</legend>
+    <p class="order-title" aria-hidden="true"><span class="order-n">1</span>{{ t('Items and quantities', 'الأصناف والكميات') }}</p>
     <p class="order-hint">{{ t('Enter a quantity next to each item you need, in boxes or cartons.', 'اكتب الكمية أمام كل صنف تحتاجه، بالعلبة أو بالكرتونة.') }}</p>
     <div class="order-items">
     {% for g in ORDER_GROUPS %}
     {% set p = g.product %}
-    <div class="og">
-      <div class="og-head">
+    <details class="og" open data-og>
+      <summary class="og-head">
         <span class="og-photo" style="--bg:{{ p.bg }}">{{ img(p.img, '') }}</span>
-        <span class="og-title">{% if p.line %}<span class="line-tag">{{ tt(p.line) }}</span>{% endif %}<strong>{{ tt(p.name) }}</strong></span>
-      </div>
+        <span class="og-title">{% if p.line %}<span class="line-tag">{{ tt(p.line) }}</span>{% endif %}<strong>{{ tt(p.name) }}</strong>{% if p.badge %}<span class="og-meta">{{ tt(p.badge) }}</span>{% endif %}</span>
+        <span class="og-count" data-og-count hidden>{{ icon('check') }}<b></b></span>
+        {{ icon('chevron') }}
+      </summary>
       <div class="og-rows">
         {% for r in g.rows %}
         {% set rid = 'q-' ~ mode ~ '-' ~ r.id|replace(':', '-') %}
@@ -428,7 +433,7 @@
         </div>
         {% endfor %}
       </div>
-    </div>
+    </details>
     {% endfor %}
     <div class="field">
       <label for="{{ mode }}-other">{{ t('Anything not in the list', 'أصناف غير موجودة في القائمة') }} <small>{{ t('name, specification and quantity', 'الاسم والمواصفة والكمية') }}</small></label>
@@ -442,7 +447,8 @@
   </fieldset>
 
   <fieldset class="order-step">
-    <legend><span class="order-n">2</span>{{ t('Your details', 'بيانات الجهة') }}</legend>
+    <legend class="visually-hidden">{{ t('Your details', 'بيانات الجهة') }}</legend>
+    <p class="order-title" aria-hidden="true"><span class="order-n">2</span>{{ t('Your details', 'بيانات الجهة') }}</p>
     <div class="form-row">
       <div class="field">
         <label for="{{ mode }}-type">{{ t('You are', 'نوع الجهة') }}</label>
@@ -501,7 +507,8 @@
   </fieldset>
 
   <fieldset class="order-step">
-    <legend><span class="order-n">3</span>{{ t('Send it to', 'يصل الطلب إلى') }}</legend>
+    <legend class="visually-hidden">{{ t('Send it to', 'يصل الطلب إلى') }}</legend>
+    <p class="order-title" aria-hidden="true"><span class="order-n">3</span>{{ t('Send it to', 'يصل الطلب إلى') }}</p>
     <div class="to-list">
       {% if exp %}
         {% for x in EXPORT.lines %}
@@ -521,7 +528,7 @@
   <div class="actions">
     <button class="btn btn--primary" type="submit" data-send
             data-label-wa="{{ t('Send on WhatsApp', 'أرسل على واتساب') }}" data-label-email="{{ t('Send by email', 'أرسل بالبريد الإلكتروني') }}">{{ icon('whatsapp') }} <span>{{ t('Send on WhatsApp', 'أرسل على واتساب') }}</span></button>
-    <button class="btn btn--line" type="button" data-copy>{{ icon('copy') }} {{ t('Copy the request', 'انسخ نص الطلب') }}</button>
+    <button class="btn btn--line" type="button" data-copy>{{ icon('copy') }} {{ t('Copy request', 'انسخ نص الطلب') }}</button>
   </div>
   <p class="form-note">{{ t('WhatsApp opens with your request written out, addressed to the line you chose. This website stores nothing you type.', 'يفتح واتساب برسالة مكتوب فيها طلبك، موجهة إلى الرقم الذي اخترته. ولا يحفظ هذا الموقع أي بيانات تكتبها.') }}</p>
 </form>

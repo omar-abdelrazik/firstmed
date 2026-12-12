@@ -157,7 +157,7 @@ SERVICES = [
 # Use a client's logo only with that client's approval, especially government and military bodies.
 CLIENTS = [
     {"name": ("Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"), "logo": "img/clients/maadi.webp", "icon": "hospital"},
-    {"name": ("International Medical Center (IMC)", "المركز الطبي العالمي"), "logo": "img/clients/imc.webp", "icon": "hospital"},
+    {"name": ("International Medical Center", "المركز الطبي العالمي"), "logo": "img/clients/imc.webp", "icon": "hospital"},
     {"name": ("Military Production hospitals", "مستشفيات الإنتاج الحربي"), "logo": "img/clients/military-production.webp", "icon": "factory"},
     {"name": ("Aman", "أمان"), "logo": "img/clients/aman.webp", "wordmark": True, "icon": "clinic"},
 ]
