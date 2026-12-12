@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, sizes, fam_card, act_tabs, clients, coverage with context %}
+{% from 'partials/macros.html' import icon, sizes, fam_cards, act_tabs, clients, coverage with context %}
 {% block title %}{{ t('3MA Medical Supplies Group | Manufacturing, supply, import and export', 'مجموعة 3MA للمستلزمات الطبية | تصنيع وتوريد واستيراد وتصدير') }}{% endblock %}
 {% block desc %}{{ t('An Egyptian medical supplies company that brings manufacturing, supply, import and export under one management, serving hospitals, clinics, pharmacies, distributors and public buyers in Egypt and abroad.', 'شركة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة، وتخدم المستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في مصر وخارجها.') }}{% endblock %}
 {% block head %}
@@ -63,7 +63,7 @@
       <a class="btn btn--line" href="{{ link('products.html') }}">{{ t('All products', 'كل المنتجات') }}</a>
     </div>
     <div class="fams">
-      {% for p in PRODUCTS %}{{ fam_card(p) }}{% endfor %}
+      {% for p in PRODUCTS %}{{ fam_cards(p) }}{% endfor %}
     </div>
   </div>
 </section>

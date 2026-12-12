@@ -55,9 +55,9 @@
 {% block cta %}{% include 'partials/cta.html' %}{% endblock %}
 {% include 'partials/footer.html' %}
 {% block mobilebar %}
-<nav class="mbar" aria-label="{{ t('Quick actions', 'إجراءات سريعة') }}">
-  <a class="btn btn--primary" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
-  <a class="btn btn--line" href="https://wa.me/{{ C.wa }}" target="_blank" rel="noopener">{% from 'partials/macros.html' import icon %}{{ icon('whatsapp') }} {{ t('WhatsApp', 'واتساب') }}</a>
+<nav class="dock is-off" aria-label="{{ t('Quick actions', 'إجراءات سريعة') }}" data-dock>
+  <a class="dock-cta" href="{{ link('services/supply.html') }}#request">{{ t('Request a quote', 'اطلب توريدة') }}</a>
+  <a class="dock-wa" href="https://wa.me/{{ C.wa }}" target="_blank" rel="noopener" aria-label="{{ t('WhatsApp', 'واتساب') }}">{% from 'partials/macros.html' import icon %}{{ icon('whatsapp') }}</a>
 </nav>
 {% endblock %}
 <script src="{{ asset('js/site.js') }}?v={{ version }}" defer></script>

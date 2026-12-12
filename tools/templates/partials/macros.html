@@ -192,13 +192,27 @@
 </a>
 {%- endmacro %}
 
+{#- Products sold in more than one size (the eye patch: adult and child) get one card per size. -#}
+{% macro fam_cards(p, heading='h3') -%}
+{% if p.variants %}{% for v in p.variants %}
+<a class="fam" href="{{ link('products.html') }}#{{ p.id }}">
+  <span class="fam-photo" style="--bg:{{ p.bg }}">{{ img(v.img, '') }}<span class="fam-badge">{{ tt(v.label) }}</span></span>
+  <span class="fam-body">
+    {% if p.line %}<span class="line-tag">{{ tt(p.line) }}</span>{% endif %}
+    <{{ heading }} class="fam-name">{{ tt(p.name) }}</{{ heading }}>
+    <span class="fam-note">{{ t('Box of ' ~ v.pcs ~ ', carton of ' ~ v.carton ~ ' boxes', 'علبة ' ~ v.pcs ~ ' قطعة، وكرتونة ' ~ v.carton ~ ' علبة') }}</span>
+  </span>
+</a>
+{% endfor %}{% else %}{{ fam_card(p, heading) }}{% endif %}
+{%- endmacro %}
+
 {% macro circle(src, alt='') -%}
 <div class="stage-circle">{{ img(src, alt) }}</div>
 {%- endmacro %}
 
 {% macro supply(ids) -%}
 <div class="fams">
-  {% for p in PRODUCTS if p.id in ids %}{{ fam_card(p) }}{% endfor %}
+  {% for p in PRODUCTS if p.id in ids %}{{ fam_cards(p) }}{% endfor %}
 </div>
 {%- endmacro %}
 
@@ -409,7 +423,7 @@
               <option value="carton" selected>{{ t('cartons', 'كرتونة') }}</option>
               <option value="box">{{ t('boxes', 'علبة') }}</option>
             </select>
-            {% else %}<span class="og-unit" id="{{ rid }}-unit">{{ t('packs', 'عبوة') if g.unit == 'pack' else t('rolls', 'ثوب') }}</span>{% endif %}
+            {% else %}<span class="og-unit" id="{{ rid }}-unit">{{ t('packs', 'عبوة') if g.unit == 'pack' else t('bolts', 'ثوب') }}</span>{% endif %}
           </span>
         </div>
         {% endfor %}

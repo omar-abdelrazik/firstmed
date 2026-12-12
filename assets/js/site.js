@@ -110,7 +110,7 @@
     roll: ["ثوب واحد", "ثوبان", "أثواب", "ثوبًا"]
   } : {
     item: ["item", "items"], piece: ["piece", "pieces"], carton: ["carton", "cartons"],
-    box: ["box", "boxes"], pack: ["pack", "packs"], roll: ["roll", "rolls"]
+    box: ["box", "boxes"], pack: ["pack", "packs"], roll: ["bolt", "bolts"]
   };
   function count(n, kind) {
     var w = WORDS[kind];
@@ -256,4 +256,40 @@
 
   /* ---------- footer year */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  /* ---------- phones: the header steps aside while reading down and comes back on the way up
+     (a partially persistent header); the quick-actions dock shows once the page's own buttons
+     have scrolled away, and steps aside for forms, the contact band, the footer and the keyboard. */
+  var phone = window.matchMedia("(max-width: 860px)");
+  var dock = d.querySelector("[data-dock]");
+  var lastY = window.pageYOffset, ticking = false, near = [];
+  function onScroll() {
+    ticking = false;
+    var y = window.pageYOffset, dy = y - lastY;
+    if (!phone.matches || d.body.classList.contains("menu-open") || y < 90) d.body.classList.remove("hdr-hide");
+    else if (dy > 6) d.body.classList.add("hdr-hide");
+    else if (dy < -6) d.body.classList.remove("hdr-hide");
+    if (Math.abs(dy) > 6 || y < 90) lastY = y;
+    if (dock) dock.classList.toggle("is-off", y < 260 || near.length > 0);
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  if (dock && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var i = near.indexOf(e.target);
+        if (e.isIntersecting && i < 0) near.push(e.target);
+        if (!e.isIntersecting && i > -1) near.splice(i, 1);
+      });
+      onScroll();
+    });
+    $$(".hero .actions, form, .cta-band, .site-footer").forEach(function (el) { io.observe(el); });
+  }
+  if (dock) {
+    d.addEventListener("focusin", function (e) {
+      if (e.target.matches && e.target.matches("input, select, textarea")) dock.classList.add("is-typing");
+    });
+    d.addEventListener("focusout", function () { dock.classList.remove("is-typing"); });
+  }
+  onScroll();
 })();

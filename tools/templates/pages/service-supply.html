@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'partials/macros.html' import icon, phead, pagenav, fam_card, order_form, coverage, ordering with context %}
+{% from 'partials/macros.html' import icon, phead, pagenav, fam_cards, order_form, coverage, ordering with context %}
 {% block title %}{{ t('Supply | 3MA Medical Supplies Group', 'التوريدات | مجموعة 3MA للمستلزمات الطبية') }}{% endblock %}
 {% block desc %}{{ t('Medical supplies for hospitals, clinics, pharmacies, distributors and public buyers in every governorate of Egypt. Build your request by item and quantity, and send it to the sales manager for your region.', 'توريد المستلزمات الطبية للمستشفيات والعيادات والصيدليات والتجار وجهات الشراء الحكومية في كل محافظات مصر. حدّد الأصناف والكميات، وأرسل طلبك إلى مدير مبيعات منطقتك.') }}{% endblock %}
 {% block mobilebar %}{% endblock %}
@@ -90,7 +90,7 @@
       <a class="btn btn--line" href="{{ link('services/import.html') }}#request">{{ t('Ask for another item', 'اطلب صنفًا آخر') }}</a>
     </div>
     <div class="fams">
-      {% for p in PRODUCTS %}{{ fam_card(p) }}{% endfor %}
+      {% for p in PRODUCTS %}{{ fam_cards(p) }}{% endfor %}
     </div>
   </div>
 </section>
