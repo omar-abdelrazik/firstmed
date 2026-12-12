@@ -69,6 +69,8 @@
 
 {#- Box and carton lines for one size, as printed on the carton labels. -#}
 {% macro box_line(pcs) -%}{{ t('Box of ' ~ pcs, 'علبة ' ~ pcs ~ (' قطع' if 3 <= pcs <= 10 else ' قطعة')) }}{%- endmacro %}
+{% macro pcs_n(n) -%}{{ t(fmt(n) ~ ' pieces', fmt(n) ~ (' قطع' if 3 <= n <= 10 else ' قطعة')) }}{%- endmacro %}
+{% macro carton_n(carton, pcs) -%}{{ t(carton ~ ' boxes, ' ~ fmt(carton * pcs) ~ ' pieces in total', carton ~ ' علبة، بإجمالي ' ~ fmt(carton * pcs) ~ ' قطعة') }}{%- endmacro %}
 {% macro carton_line(carton, pcs) -%}{{ t('Carton of ' ~ carton ~ ' boxes, ' ~ fmt(carton * pcs) ~ ' pieces', 'الكرتونة ' ~ carton ~ ' علبة، بإجمالي ' ~ fmt(carton * pcs) ~ ' قطعة') }}{%- endmacro %}
 
 {#- One card per variant (the eye patch: adult and child), like the size cards. -#}
@@ -112,7 +114,8 @@
     <button type="button" class="dressing{{ ' dressing--pad' if kind == 'pad' }}" style="--w:{{ z.w }};--h:{{ z.h }}" aria-pressed="{{ 'true' if z.key == start else 'false' }}"
             aria-label="{{ size }}{{ t(', ', '، ') }}{{ box_line(z.pcs) }}"
             data-key="{{ z.key }}" data-src="{{ asset(z.set) }}" data-w="{{ wh[0] }}" data-h="{{ wh[1] }}" data-alt="{{ photo_alt ~ size }}"
-            data-size="{{ size }}" data-pack="{{ box_line(z.pcs) }}" data-carton="{{ carton_line(z.carton, z.pcs) }}">
+            data-size="{{ size }}" data-pack="{{ box_line(z.pcs) }}" data-carton="{{ carton_line(z.carton, z.pcs) }}"
+            data-boxn="{{ pcs_n(z.pcs) }}" data-cartonn="{{ carton_n(z.carton, z.pcs) }}">
       {% if kind == 'rp' %}{% set b = 14 if z.w == 6 else 24 %}
       <svg viewBox="0 0 {{ z.w * 10 }} {{ z.h * 10 }}" aria-hidden="true" focusable="false">
         <rect class="d-edge" width="{{ z.w * 10 }}" height="{{ z.h * 10 }}" rx="8" fill="url(#fm-nonwoven)"/>
@@ -132,16 +135,22 @@
       <p class="line-tag">{{ tt(p.line) }}</p>
       <h3 id="{{ p.id }}-title">{{ tt(p.name) }}</h3>
       <p>{{ tt(p.desc) }}</p>
+      <table class="spec spec--size"><tbody>
+        <tr><th scope="row">{{ t('Size', 'المقاس') }}</th><td data-bind="size">{{ first.w }} × {{ first.h }} {{ cm }}</td></tr>
+        <tr><th scope="row">{{ t('Box', 'العلبة') }}</th><td data-bind="boxn">{{ pcs_n(first.pcs) }}</td></tr>
+        <tr><th scope="row">{{ t('Carton', 'الكرتونة') }}</th><td data-bind="cartonn">{{ carton_n(first.carton, first.pcs) }}</td></tr>
+      </tbody></table>
+      {{ facts(p) }}{{ spec_table(p.spec) }}
+      <a class="btn btn--line" data-quote-link href="{{ add_link(p.id ~ ':' ~ start) }}">{{ t('Add size to request', 'أضف المقاس إلى الطلب') }}</a>
     {% else %}
       <div class="rp-photo" style="--bg:{{ p.bg }}">{{ img(first.set, photo_alt ~ first.w ~ ' × ' ~ first.h ~ ' ' ~ cm, extra=' data-variant-img') }}</div>
+      <p class="rp-size"><span data-bind="size">{{ first.w }} × {{ first.h }} {{ cm }}</span></p>
+      <p class="rp-pack"><span data-bind="pack">{{ box_line(first.pcs) }}</span><br><span data-bind="carton">{{ carton_line(first.carton, first.pcs) }}</span></p>
+      <div class="actions">
+        <a class="btn btn--primary" data-quote-link href="{{ add_link(p.id ~ ':' ~ start) }}">{{ t('Add size to request', 'أضف المقاس إلى الطلب') }}</a>
+        <a class="btn btn--ghost" href="{{ link('products.html') }}#{{ p.id }}">{{ t('Full details', 'التفاصيل كاملة') }}</a>
+      </div>
     {% endif %}
-    <p class="rp-size"><span data-bind="size">{{ first.w }} × {{ first.h }} {{ cm }}</span></p>
-    <p class="rp-pack"><span data-bind="pack">{{ box_line(first.pcs) }}</span><br><span data-bind="carton">{{ carton_line(first.carton, first.pcs) }}</span></p>
-    {% if catalog %}{{ facts(p) }}{{ spec_table(p.spec) }}{% endif %}
-    <div class="actions">
-      <a class="btn btn--primary" data-quote-link href="{{ add_link(p.id ~ ':' ~ start) }}">{{ t('Add size to request', 'أضف المقاس إلى الطلب') }}</a>
-      {% if not catalog %}<a class="btn btn--ghost" href="{{ link('products.html') }}#{{ p.id }}">{{ t('Full details', 'التفاصيل كاملة') }}</a>{% endif %}
-    </div>
   </div>
 </div>
 {%- endmacro %}

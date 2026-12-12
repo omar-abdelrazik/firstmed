@@ -86,7 +86,8 @@ ACTIVITIES = [
                 ("Price lists for pharmacies and for wholesale", "قوائم أسعار للصيدليات وللجملة"),
                 ("Tender documents to the specification", "مستندات المناقصات وفق كراسة الشروط")],
      "cta": ("Request a supply order", "اطلب توريدة"), "cta_href": "services/supply.html#request"},
-    {"id": "import", "page": "services/import.html", "icon": "import",
+    {"id": "import", "page": "services/import.html", "icon": "import", "photo": "img/photo/import-routes.webp",
+     "alt": ("Routes from several parts of the world converging on Egypt, over a satellite image of the Earth at night", "خطوط من مناطق مختلفة من العالم تتجمع في مصر، على صورة فضائية للأرض ليلًا"),
      "name": ("Import", "الاستيراد"),
      "short": ("Medical supplies outside our production range, imported on request.",
                "مستلزمات طبية من خارج نطاق إنتاجنا، نستوردها حسب الطلب."),
@@ -264,7 +265,7 @@ PRODUCTS = [
         "short": ("10 × 10 cm, 4-ply, pack of 100", "10 × 10 سم، 4 طبقات، عبوة 100 قطعة"),
         "desc": ("Non-woven swabs, 10 × 10 cm, four layers, without X-ray thread.",
                  "سواب من النون ووفن، مقاس 10 × 10 سم، 4 طبقات، بدون مظهر."),
-        "img": "img/products/swab.webp", "bg": "#FFFFFF",
+        "img": "img/products/swab.webp", "bg": "#E4ECE8",
         "uses": [
             ("Cleaning and covering wounds during dressing changes", "تنظيف الجروح وتغطيتها أثناء تغيير الغيار"),
             ("Clinics, emergency rooms and wards", "العيادات والطوارئ والأقسام"),
@@ -288,7 +289,7 @@ PRODUCTS = [
         "short": ("1 m wide", "بعرض 1 متر"),
         "desc": ("White non-woven fabric, 1 m wide.",
                  "قماش نون ووفن أبيض، بعرض 1 متر."),
-        "img": "img/products/fabric-roll.webp", "bg": "#FFFFFF",
+        "img": "img/products/fabric-roll.webp", "bg": "#E4ECE8",
         "uses": [
             ("Covering examination couches and treatment beds", "فرش أسرّة الكشف وأسرّة العلاج"),
             ("Making single-use sheets and covers", "تصنيع الملايات والأغطية التي تُستخدم مرة واحدة"),

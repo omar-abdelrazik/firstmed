@@ -546,6 +546,9 @@ button { font: inherit; }
 @media (max-width: 360px) { .atabs-list button { font-size: .8125rem; } }
 .imp-art { display: block; width: 100%; height: auto; }
 .imp-stage { padding: 5%; border-radius: var(--r-lg); background: var(--forest); color: var(--mint-strong); }
+.imp-stage--photo { padding: 0; overflow: hidden; aspect-ratio: 3 / 2; background: #04140F; }
+.imp-stage--photo img { width: 100%; height: 100%; object-fit: cover; }
+.atab-media--import:has(> img) { padding: 0; }
 
 /* ---------------------------------------------------------------- coverage: the map and one manager per region */
 .coverage { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -747,6 +750,12 @@ button { font: inherit; }
 .cat-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
 .cat-head p { color: var(--ink-2); }
 .cat-more { display: block; margin-block-start: clamp(56px, 7vw, 96px); }
+.cat .item + .item { margin-block-start: clamp(14px, 2vw, 24px); }
+/* the two dressings: the same card as every other product, with the chart and the photo on a green stage */
+.item--rp { padding: clamp(14px, 2.2vw, 28px); }
+.item--rp .rp-stage, .item--rp .rp-stage:only-child { margin-inline: 0; border-radius: var(--r); }
+.item--rp .rp-info { align-self: center; }
+.spec--size td { font-weight: 600; }
 .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); background: var(--mist); }
 .item .stage-circle { max-width: 280px; margin-inline: auto; background: var(--paper); }
 .item h3 { font-size: 1.5rem; }
@@ -1240,4 +1249,87 @@ button { font: inherit; }
   .marquee { padding-inline: var(--gutter); }
   .marquee-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .client { width: auto; }
+}
+
+/* ================================================================ the sizes chart on a phone
+   The chart and its photo are the best picture of the range, so on a phone the whole of it
+   (bars, ruler, photo, size and box) fits one screen: 1 cm is drawn at 4.6px instead of 5.6px. */
+@media (max-width: 640px) {
+  .rp { gap: 16px; }
+  .rp-chart { justify-content: center; padding-block-start: 14px; }
+  .rp-chart > * { --cm: min(4.6px, calc((100cqw - 48px) / 54)); --lab: 30px; }
+  .dressing { gap: 8px; }
+  .dressing[aria-pressed="true"] svg, .dressing[aria-pressed="true"] > img { transform: translateY(-6px); }
+  .rp-info .rp-photo, .rp-stage .rp-photo { width: 100%; max-width: 300px; margin: 0 auto; }
+  .rp-info .rp-photo { margin-block-end: 4px; }
+  .rp-stage { gap: 12px; padding: 12px 12px 16px; }
+  .item--rp { padding: 10px 10px 22px; }
+  .item--rp .rp-info { gap: 12px; padding-inline: 6px; }
+  .spec--size { margin-block-start: 2px; }
+}
+
+/* ================================================================ calm type and quiet details
+   Less weight on the eye, on every screen: 16px reading text on computers and 15px on phones
+   (the usual default, 10% smaller on small screens), leads in the secondary ink, smaller headings,
+   lists in small columns, and small thin icons. Product photos on white take their tile's tint. */
+body { font-size: 1rem; }
+:root[lang="ar"] body { line-height: 1.8; }
+.sec-head p, .split-copy p, .intro-copy p, .coverage-copy > p, .atab-copy > p, .cta-band p, .phead-lead, .hero-lead { font-size: 1.0625rem; }
+.sec-head h2, .coverage-copy h2, .cta-band h2, .cat-head h2 { font-size: clamp(1.75rem, 2.9vw, 2.35rem); }
+.checklist li { font-size: 1rem; }
+.checklist svg { width: 18px; height: 18px; stroke-width: 2.2; }
+
+/* uses and benefits: two small panels side by side, each with its own heading */
+.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; justify-items: stretch; align-items: stretch; }
+.facts > div { min-width: 0; padding: 16px 16px 14px; border-radius: 16px; background: var(--mist); text-align: start; }
+.item .facts > div, .sec--mist .facts > div { background: var(--paper); }
+.facts h4 { margin: 0 0 10px; padding-block-end: 10px; border-block-end: 1px solid var(--line); font: 600 .9375rem/1.4 var(--font-display); color: var(--link); }
+.facts .checklist { width: auto; margin: 0; gap: 8px; text-align: start; }
+.facts .checklist li { grid-template-columns: 15px minmax(0, 1fr); gap: 8px; font-size: .9rem; line-height: 1.6; }
+.facts .checklist svg { width: 15px; height: 15px; margin-block-start: 4px; }
+
+/* white product photos (swab, fabric) melt into their tile */
+img[src*="/products/swab"], img[src*="/products/fabric-roll"] { mix-blend-mode: multiply; }
+
+@media (max-width: 640px) {
+  body { font-size: .9375rem; }
+  :root[lang="ar"] body { line-height: 1.75; }
+
+  /* headings: smaller, so the page reads as calm blocks */
+  :root[lang="ar"] .hero h1 { font-size: 1.65rem; line-height: 1.5; }
+  .hero h1 { font-size: 1.85rem; }
+  .phead h1 { font-size: 1.5rem; }
+  .sec-head h2, .coverage-copy h2, .statement, .split-copy h2, .cta-band h2, .atab-copy h3, .rp--catalog .rp-info h3,
+  .cat-head h2, .row-copy h2, .panel h2, .mprod-head h3 { font-size: 1.3rem; }
+  .item h3, .tile h2, .tile h3 { font-size: 1.15rem; }
+  .act h3, .buyer h3, .route strong, .trio h3, .flow h3, .pillar h3, .direct h3, .fam-name { font-size: 1rem; }
+  .rp-size { font-size: 1.3rem; }
+
+  /* reading text: 15px, leads and card text 14px in the secondary ink */
+  .hero-lead, .phead-lead, .sec-head p, .split-copy p, .intro-copy p, .cta-band p, .coverage-copy > p, .atab-copy > p,
+  .row-copy p, .panel p, .cat-head p, .mprod-head > div > p:not(.line-tag), .item-body > p, .rp--catalog .rp-info > p { font-size: .9rem; line-height: 1.8; }
+  .act p, .buyer p, .route > span:last-child, .trio p, .flow p, .tile p, .pillar p, .pillar li, .vm-card p { font-size: .875rem; }
+  .vm-card p { font-size: 1rem; line-height: 1.8; }
+  .checklist li { font-size: .9rem; }
+  .checklist svg { width: 16px; height: 16px; margin-block-start: 5px; }
+  .faq summary { font-size: .975rem; padding: 16px 18px; }
+  .faq .answer { font-size: .9rem; padding: 0 18px 18px; }
+  .spec th, .spec td { font-size: .875rem; }
+  .site-footer { font-size: .875rem; }
+
+  /* lists side by side on a phone too, smaller */
+  .facts { gap: 8px; }
+  .facts > div { padding: 12px 10px 10px; border-radius: 14px; }
+  .facts h4 { margin-block-end: 8px; padding-block-end: 8px; font-size: .8125rem; text-align: center; }
+  .facts .checklist { gap: 7px; }
+  .facts .checklist li { grid-template-columns: 13px minmax(0, 1fr); gap: 6px; font-size: .78rem; line-height: 1.6; }
+  .facts .checklist svg { width: 13px; height: 13px; margin-block-start: 3px; }
+
+  /* small, light icons and round buttons */
+  .mgr-acts .btn { width: 42px; min-height: 42px; }
+  .mgr-acts .btn svg, .ccard-acts .btn svg { width: 18px; height: 18px; }
+  .dock-wa svg { width: 20px; height: 20px; }
+
+  /* text that repeats what is right next to it stays on computers only */
+  .cta-band p, .footer-brand p { display: none; }
 }

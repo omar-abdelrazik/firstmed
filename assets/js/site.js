@@ -271,7 +271,7 @@
      have scrolled away, and steps aside for forms, the contact band, the footer and the keyboard. */
   var phone = window.matchMedia("(max-width: 860px)");
   var dock = d.querySelector("[data-dock]");
-  var lastY = window.pageYOffset, ticking = false, near = [];
+  var lastY = window.pageYOffset, ticking = false, near = [], band = [];
   function onScroll() {
     ticking = false;
     var y = window.pageYOffset, dy = y - lastY;
@@ -279,7 +279,7 @@
     else if (dy > 6) d.body.classList.add("hdr-hide");
     else if (dy < -6) d.body.classList.remove("hdr-hide");
     if (Math.abs(dy) > 6 || y < 90) lastY = y;
-    if (dock) dock.classList.toggle("is-off", y < 260 || near.length > 0);
+    if (dock) dock.classList.toggle("is-off", y < 260 || near.length > 0 || band.length > 0 || d.body.classList.contains("hdr-hide"));
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
@@ -294,6 +294,19 @@
       onScroll();
     });
     $$(".hero .actions, form, .cta-band, .site-footer").forEach(function (el) { io.observe(el); });
+    /* the bottom strip of the screen, where the dock sits: any button of the page inside it hides the dock */
+    var targets = $$("main .btn, main .szc-add, main .dressing"), bio = null;
+    var watchBand = function () {
+      if (bio) bio.disconnect();
+      band.length = 0;
+      bio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { var i = band.indexOf(e.target); if (e.isIntersecting && i < 0) band.push(e.target); if (!e.isIntersecting && i > -1) band.splice(i, 1); });
+        onScroll();
+      }, { rootMargin: "-" + Math.max(0, window.innerHeight - 130) + "px 0px 0px 0px" });
+      targets.forEach(function (el) { bio.observe(el); });
+    };
+    watchBand();
+    window.addEventListener("resize", function () { clearTimeout(watchBand.t); watchBand.t = setTimeout(watchBand, 200); });
   }
   if (dock) {
     d.addEventListener("focusin", function (e) {
