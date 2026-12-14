@@ -23,7 +23,7 @@ BRAND = {
 
 
 def _num(local):
-    """Egyptian mobile in local form ('010 0642 7397') -> (wa digits, tel link, display)."""
+    """Egyptian mobile in local form ('015 0042 2050') -> (wa digits, tel link, display)."""
     digits = local.replace(" ", "")
     intl = "20" + digits[1:]
     return {"wa": intl, "tel": "+" + intl, "local": local, "intl": f"+20 {digits[1:4]} {digits[4:7]} {digits[7:]}"}
@@ -32,7 +32,7 @@ def _num(local):
 # One area sales manager per region; each number takes calls and WhatsApp. Together they cover every governorate.
 # Cities place the region on the coverage map (approximate centres, for orientation only).
 REGIONS = [
-    {"id": "cairo", "map": ("Cairo and Canal", "القاهرة والقناة"), "name": ("Cairo and the Canal", "القاهرة والقناة"), **_num("010 0642 7397"),
+    {"id": "cairo", "map": ("Cairo and Canal", "القاهرة والقناة"), "name": ("Cairo and the Canal", "القاهرة والقناة"), **_num("015 0042 2050"),
      "cities": [{"name": ("Cairo", "القاهرة"), "lon": 31.24, "lat": 30.04}, {"name": ("Ismailia", "الإسماعيلية"), "lon": 32.27, "lat": 30.60},
                 {"name": ("Suez", "السويس"), "lon": 32.55, "lat": 29.97}, {"name": ("Port Said", "بورسعيد"), "lon": 32.30, "lat": 31.26}]},
     {"id": "delta", "map": ("Delta", "الدلتا"), "name": ("Delta (Lower Egypt)", "الدلتا (بحري)"), **_num("010 2133 5335"),
@@ -40,7 +40,7 @@ REGIONS = [
                 {"name": ("Shebin El Kom", "شبين الكوم"), "lon": 31.01, "lat": 30.56}, {"name": ("Kafr El Sheikh", "كفر الشيخ"), "lon": 30.94, "lat": 31.11}]},
     {"id": "alex", "map": ("Alexandria", "الإسكندرية"), "name": ("Alexandria and West Delta", "الإسكندرية وغرب الدلتا"), **_num("010 0121 1436"),
      "cities": [{"name": ("Alexandria", "الإسكندرية"), "lon": 29.92, "lat": 31.20}, {"name": ("Damanhour", "دمنهور"), "lon": 30.47, "lat": 31.03}]},
-    {"id": "upper", "map": ("Upper Egypt", "الصعيد"), "name": ("Upper Egypt", "الصعيد (قبلي)"), **_num("010 1529 2690"),
+    {"id": "upper", "map": ("Upper Egypt", "الصعيد"), "name": ("Upper Egypt", "الصعيد (قبلي)"), **_num("010 6880 8340"),
      "cities": [{"name": ("Beni Suef", "بني سويف"), "lon": 31.10, "lat": 29.07}, {"name": ("Minya", "المنيا"), "lon": 30.74, "lat": 28.11},
                 {"name": ("Asyut", "أسيوط"), "lon": 31.18, "lat": 27.18}, {"name": ("Sohag", "سوهاج"), "lon": 31.69, "lat": 26.56},
                 {"name": ("Qena", "قنا"), "lon": 32.72, "lat": 26.16}, {"name": ("Luxor", "الأقصر"), "lon": 32.64, "lat": 25.69},
@@ -50,14 +50,14 @@ REGIONS = [
 # Export department: no personal name. The UK number is WhatsApp only.
 EXPORT = {
     "lines": [
-        {"id": "eg", "country": ("Egypt", "مصر"), "wa": "201006427397", "tel": "+201006427397", "display": "+20 100 642 7397", "call": True},
+        {"id": "eg", "country": ("Egypt", "مصر"), "wa": "201500422050", "tel": "+201500422050", "display": "+20 150 042 2050", "call": True},
         {"id": "sa", "country": ("Saudi Arabia", "السعودية"), "wa": "966543162575", "tel": "+966543162575", "display": "+966 54 316 2575", "call": True},
         {"id": "uk", "country": ("United Kingdom", "المملكة المتحدة"), "wa": "447395330705", "tel": "+447395330705", "display": "+44 7395 330705", "call": False},
     ],
 }
 
 CONTACT = {
-    "wa": "201006427397",               # main WhatsApp button (Cairo and the Canal)
+    "wa": "201500422050",               # main WhatsApp button (Cairo and the Canal)
     "email": "info@3ma-medical.com",   # the one email address, shown in the footer and on the contact page
     "maps": "https://www.google.com/maps/search/?api=1&query=Tala%2C%20Menoufia%2C%20Egypt",
 }

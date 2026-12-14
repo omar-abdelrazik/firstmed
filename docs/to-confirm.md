@@ -6,8 +6,8 @@ The site only states what's known. These items are written carefully or left out
 
 - [ ] **Email:** info@3ma-medical.com, the one address on the site (footer and contact page). Is 3ma-medical.com registered, and does this mailbox receive mail? (There is no separate export email any more.)
 - [ ] **Domain:** the site now answers at 3ma-medical.vercel.app (Vercel project renamed to 3ma-medical, 11 Dec 2026). 3ma-medical.com is available on Vercel; once bought and attached, change `SITE_URL` in `tools/site_data.py` to it and rebuild.
-- [x] Area sales managers (call and WhatsApp): Cairo and the Canal 010 0642 7397, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 1529 2690.
-- [x] Export department: Egypt +20 100 642 7397, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
+- [x] Area sales managers (call and WhatsApp): Cairo and the Canal 015 0042 2050, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 6880 8340.
+- [x] Export department: Egypt +20 150 042 2050, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).
 - [ ] The coverage map places a few cities per region for orientation only. It draws no borders between regions.
 - [x] Founded 2021 by partners with more than thirty years in medical supplies; the factory started production in 2022.
