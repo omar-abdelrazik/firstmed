@@ -161,6 +161,7 @@ CLIENTS = [
     {"name": ("International Medical Center", "المركز الطبي العالمي"), "logo": "img/clients/imc.webp", "icon": "hospital"},
     {"name": ("Military Production hospitals", "مستشفيات الإنتاج الحربي"), "logo": "img/clients/military-production.webp", "icon": "factory"},
     {"name": ("Aman", "أمان"), "logo": "img/clients/aman.webp", "wordmark": True, "icon": "clinic"},
+    {"name": ("Egypt Assistance", "إيجيبت أسيستنس"), "logo": "img/clients/egypt-assistance.webp", "wordmark": True, "icon": "clinic"},
 ]
 CLIENT_GROUPS = ("Private hospitals, clinics, pharmacies and distributors in governorates across Egypt.",
                  "إلى جانب مستشفيات خاصة وعيادات وصيدليات وتجار في محافظات مصر المختلفة.")
