@@ -17,8 +17,14 @@ export function Header({ lang, brand, acts, wa }: { lang: Lang; brand: string; a
   const menuBtn = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
-  /* the initial theme is set by the inline script in <head>, before the first paint */
-  useEffect(() => setDark(document.documentElement.getAttribute("data-theme") === "dark"), []);
+  /* The saved theme is applied by the inline script in <head>, before the first paint. A page drawn in the
+     browser (the 404 page) never runs that script, so apply it here too. */
+  useEffect(() => {
+    let saved = "light";
+    try { saved = localStorage.getItem("fm-theme") || "light"; } catch {}
+    document.documentElement.setAttribute("data-theme", saved);
+    setDark(saved === "dark");
+  }, []);
   const toggleTheme = () => {
     const next = dark ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
