@@ -56,7 +56,7 @@ export const organizationJsonLd = () => ({
   logo: SITE_URL + "/assets/img/brand/3ma-logo.png",
   foundingDate: BRAND.founded,
   address: { "@type": "PostalAddress", addressRegion: "Menoufia", addressCountry: "EG" },
-  email: CONTACT.email,
+  ...(CONTACT.email ? { email: CONTACT.email } : {}),
   contactPoint: [
     ...REGIONS.map((r) => ({
       "@type": "ContactPoint", contactType: "sales", areaServed: "EG", name: r.name[0],

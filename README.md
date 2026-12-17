@@ -61,7 +61,7 @@ Layout ranges in `app/styles/site.css`: phones up to 599 px, tablets 600 to 1100
 
 ## Publish
 
-The live site is deployed from `main` (Vercel) at https://3mamedical.com (the domain's DNS is on Cloudflare, pointing at Vercel). Pushing to `main` updates it; any other branch gets a preview address. 3ma-medical.vercel.app and firstmed.vercel.app serve the same site.
+The live site is deployed from `main` (Vercel) at https://3mamedical.com (the domain's DNS is on Cloudflare, pointing at Vercel). Pushing to `main` updates it; any other branch gets a preview address. The earlier addresses, 3ma-medical.vercel.app and firstmed.vercel.app, redirect every page to 3mamedical.com (`OLD_HOSTS` in `next.config.ts`), so links printed in catalogues keep working.
 Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `lib/data.ts`: `https://3mamedical.com`.
 
 ## Content rules (they apply to every edit)

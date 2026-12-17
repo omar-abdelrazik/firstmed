@@ -151,11 +151,13 @@ export const EXPORT: { lines: ExportLine[] } = {
   ]
 };
 
-export const CONTACT = {
-  "wa": "201500422050",
-  "email": "info@3ma-medical.com",
-  "maps": "https://www.google.com/maps/search/?api=1&query=Tala%2C%20Menoufia%2C%20Egypt"
-} as const;
+export const CONTACT: { wa: string; email: string | null; maps: string } = {
+  wa: "201500422050",
+  /** No email on the site until the group's mailbox on 3mamedical.com exists (Omar, 17 Dec 2026).
+   *  Set it here and it shows again in the footer, on the contact page and in the structured data. */
+  email: null,
+  maps: "https://www.google.com/maps/search/?api=1&query=Tala%2C%20Menoufia%2C%20Egypt",
+};
 
 /** What the group does. Each activity has its own page. Say what we do and for whom, plainly. */
 export const ACTIVITIES: Activity[] = [

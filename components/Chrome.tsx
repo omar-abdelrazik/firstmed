@@ -87,7 +87,7 @@ function Footer({ lang }: { lang: Lang }) {
               <li><Link href={link("faq")}>{t("FAQ", "الأسئلة الشائعة")}</Link></li>
               <li><Link href={link("contact")}>{t("Contact", "تواصل معنا")}</Link></li>
               <li><Link href={link("contact#regions")}>{t("Area sales managers", "مديرو المبيعات في المناطق")}</Link></li>
-              <li><a href={`mailto:${CONTACT.email}`}><span className="ltr">{CONTACT.email}</span></a></li>
+              {CONTACT.email && <li><a href={`mailto:${CONTACT.email}`}><span className="ltr">{CONTACT.email}</span></a></li>}
             </ul>
           </div>
         </div>

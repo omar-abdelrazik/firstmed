@@ -46,10 +46,12 @@ export default function Contact({ lang }: { lang: Lang }) {
               <h3>{t("WhatsApp", "واتساب")}</h3>
               <a href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t("Start a chat", "ابدأ محادثة")}</a>
             </div>
-            <div>
-              <h3>{t("Email", "البريد الإلكتروني")}</h3>
-              <a href={`mailto:${CONTACT.email}`}><Icon name="mail" /> <span className="ltr">{CONTACT.email}</span></a>
-            </div>
+            {CONTACT.email && (
+              <div>
+                <h3>{t("Email", "البريد الإلكتروني")}</h3>
+                <a href={`mailto:${CONTACT.email}`}><Icon name="mail" /> <span className="ltr">{CONTACT.email}</span></a>
+              </div>
+            )}
             <div>
               <h3>{t("Factory", "المصنع")}</h3>
               <a href={CONTACT.maps} target="_blank" rel="noopener"><Icon name="pin" /> {t("Menoufia, Egypt", "محافظة المنوفية، مصر")}</a>

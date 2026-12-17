@@ -723,11 +723,11 @@ button { font: inherit; }
 .route strong { font: 600 1.25rem/1.35 var(--font-display); }
 .route > span:last-child { color: var(--ink-2); }
 @media (max-width: 860px) { .routes { grid-template-columns: 1fr; } }
-.direct--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.direct--row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .direct--row > div { background: var(--paper); border: 1px solid var(--line); }
 .direct h3 { font-size: 1.05rem; }
 .direct a svg { width: 18px; height: 18px; flex: none; margin-inline-end: 8px; }
-@media (max-width: 760px) { .direct--row { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .direct--row { grid-auto-flow: row; grid-template-columns: 1fr; } }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- contact cards (regions, export) */
