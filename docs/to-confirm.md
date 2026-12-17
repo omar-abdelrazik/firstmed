@@ -5,7 +5,7 @@ The site only states what's known. These items are written carefully or left out
 ## Stated on the site (please double-check)
 
 - [ ] **Email:** info@3ma-medical.com, the one address on the site (footer and contact page). Is 3ma-medical.com registered, and does this mailbox receive mail? (There is no separate export email any more.)
-- [ ] **Domain:** the site now answers at 3ma-medical.vercel.app (Vercel project renamed to 3ma-medical, 11 Dec 2026). 3ma-medical.com is available on Vercel; once bought and attached, change `SITE_URL` in `tools/site_data.py` to it and rebuild.
+- [ ] **Domain:** the site now answers at 3ma-medical.vercel.app (Vercel project renamed to 3ma-medical, 11 Dec 2026). 3ma-medical.com is available on Vercel; once bought and attached, change `SITE_URL` in `lib/data.ts` to it.
 - [x] Area sales managers (call and WhatsApp): Cairo and the Canal 015 0042 2050, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 6880 8340.
 - [x] Export department: Egypt +20 150 042 2050, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).
@@ -14,7 +14,7 @@ The site only states what's known. These items are written carefully or left out
 - [x] Made in the factory (Omar, 11 Dec 2026): the Right Pro adhesive dressing, absorbent dressing and eye patch, and the non-woven swab and fabric roll.
 - [ ] Eye patch for children (Omar, 11 Dec 2026): shown with 40 pieces per box and 45 boxes per carton, as in the December price lists. Confirm. Its picture is made from the adult photo (box and pouch say «Child», the patch drawn smaller) until there is a photo of the child box.
 - [ ] Swab and fabric bolt: boxes per carton are not known, so the export table says «حسب الطلب».
-- [ ] The non-woven swab and fabric roll stay on the site as products, but are kept out of the range images (Omar, 11 Dec 2026). Their photos are small (360 px); better photos are wanted. `HIDDEN` in `tools/site_data.py` can hide a product everywhere if ever needed.
+- [ ] The non-woven swab and fabric roll stay on the site as products, but are kept out of the range images (Omar, 11 Dec 2026). Their photos are small (360 px); better photos are wanted. Removing a product from `PRODUCTS` in `lib/data.ts` hides it everywhere if ever needed.
 - [ ] Import: described as items outside our own range, sourced on request, with the manufacturer's and the item's documents checked. Is this how the import side works today?
 - [ ] Export buyers are described as hospitals, medical centres and distributors abroad.
 

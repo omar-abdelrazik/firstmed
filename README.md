@@ -1,63 +1,68 @@
 # 3MA Medical Supplies Group website
 
-Bilingual static website for 3MA Medical Supplies Group (مجموعة 3MA للمستلزمات الطبية), an Egyptian medical supplies group: manufacturing, supply, import and export.
-Arabic pages live at the root (the site opens in Arabic) and English pages under `/en/`. Old `/ar/…` links redirect to the root (see `vercel.json`). Each language is written for its own reader, not translated. The site opens in the light theme; a visitor's own switch to dark is remembered.
+Bilingual website for 3MA Medical Supplies Group (مجموعة 3MA للمستلزمات الطبية), an Egyptian medical supplies group: manufacturing, supply, import and export.
+Built with Next.js (App Router, TypeScript). Arabic pages live at the root (the site opens in Arabic) and English pages under `/en`. Each language is written for its own reader, not translated. The site opens in the light theme; a visitor's own switch to dark is remembered.
 
 ## Pages
 
-| Page | What it is for |
+| Address (Arabic; English adds `/en`) | What it is for |
 |---|---|
-| `index.html` | The group: what it does, its products, coverage of Egypt, clients, direction. |
-| `manufacturing.html` | The factory and every item it makes, by size, box and carton (as in the catalogue). |
-| `services/supply.html` | Who we supply, the supply request form (routed to the sales manager for the chosen region), the coverage map. |
-| `services/import.html` | Importing items outside our range, and the import request form. |
-| `services/export.html` | The export range with packing data, the export department lines, and the export enquiry form. |
-| `products.html` | The full range, with the to-scale size charts. |
-| `services/enterprises.html`, `government.html`, `partners.html`, `oem.html` | Supply terms by buyer, and private label. |
-| `about.html`, `faq.html`, `contact.html` | The group, answers, and every contact route. |
+| `/` | The group: what it does, its products, coverage of Egypt, clients, direction. |
+| `/manufacturing` | The factory and every item it makes, by size, box and carton (as in the catalogue). |
+| `/services/supply` | Who we supply, the supply request form (routed to the sales manager for the chosen region), the coverage map. |
+| `/services/import` | Importing items outside our range, and the import request form. |
+| `/services/export` | The export range with packing data, the export department lines, and the export enquiry form. |
+| `/products` | The full range, with the to-scale size charts. |
+| `/services/enterprises`, `/services/government`, `/services/partners`, `/services/oem` | Supply terms by buyer, and private label. |
+| `/about`, `/faq`, `/contact`, `/services` | The group, answers, every contact route, and the four activities. |
+
+Addresses of the old static site (`/products.html`, `/en/services/supply.html`, `/ar/…`) redirect permanently to these (see `next.config.ts`). Unknown addresses get a 404 page in the right language.
 
 ## What's where
 
 | Path | What it is |
 |---|---|
-| `index.html`, `services/…`, `en/…` | Generated pages. **Don't edit by hand**: change the templates and rebuild. |
-| `tools/templates/` | Page templates. Both languages sit side by side: `t("English", "عربي")`. |
-| `tools/site_data.py` | Activities, products, sizes and packing, regions and numbers, export lines, clients (English/Arabic pairs). |
-| `tools/build.py` | The generator. Also writes `sitemap.xml` and `robots.txt`, and draws the QR codes. |
-| `tools/make_map.py`, `tools/egypt_map.json` | The coverage map of Egypt (Natural Earth outline) and the region cities placed on it. |
-| `assets/css/site.css` | Design system: colours from the logo, Alexandria + IBM Plex type, light/dark themes, RTL through logical properties. |
-| `assets/js/site.js` | Theme, menu, activity tabs, size switcher, the coverage map highlight, and the request forms (they compose a WhatsApp message or an email and store nothing). |
-| `assets/img/` | Brand, hero, catalogue product photos and cut-outs. Client logos go in `assets/img/clients/`. |
+| `lib/data.ts` | Activities, products, sizes and packing, regions and numbers, export lines, clients. Every visible string is a pair: `[English, Arabic]`. |
+| `lib/pages.ts` | The list of pages, which menu item each lights up, and which pages have no contact band or phone dock. |
+| `views/` | One file per page: its content in both languages, side by side as `t("English", "عربي")`, and its title and description. |
+| `app/(ar)/…`, `app/(en)/en/…` | The routes. Each is a few lines that render a view in one language. Each language has its own root layout (`<html lang dir>`). |
+| `components/` | Header, footer, contact band and dock (`Chrome.tsx`), product cards, the size charts, the activity tabs, the coverage map and sales managers, and the request forms (they compose a WhatsApp message and store nothing). |
+| `app/styles/site.css` | Design system: colours from the logo, Alexandria + IBM Plex type, light/dark themes, RTL through logical properties. |
+| `public/assets/img/` | Brand, hero, catalogue product photos and cut-outs. Client logos go in `public/assets/img/clients/`. |
+| `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts` | Titles, canonical links, hreflang, link previews, structured data, the sitemap and robots.txt. |
+| `scripts/make_map.py`, `lib/egypt-map.json`, `lib/map.ts` | The coverage map of Egypt (Natural Earth outline and the Nile). Region cities come from `lib/data.ts`. |
 | `docs/brand-voice.md` | How we write in English and Arabic. |
 | `docs/to-confirm.md` | Facts the owners still need to confirm before anything new is claimed. |
 
-## Edit and rebuild
+## Edit and preview
 
 ```bash
-pip install jinja2 pillow segno
-python3 tools/build.py
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # what Vercel runs; also measures every image (npm run images)
 ```
 
-Commit the generated pages together with the template change.
-
-- **A client logo:** put the file in `assets/img/clients/` and set `"logo": "img/clients/<file>"` on that client in `CLIENTS` (`tools/site_data.py`). Only with the client's approval.
-- **A region or a number:** edit `REGIONS` or `EXPORT` in `tools/site_data.py`. The cards, the QR codes and the request forms all follow. If you add a region, add its cities too and re-run `tools/make_map.py`.
+- **Text on a page:** edit its file in `views/`. Both languages sit side by side.
+- **A product, size or packing figure:** edit `PRODUCTS` in `lib/data.ts`. The cards, size charts, export table and request forms all follow.
+- **A client logo:** put the file in `public/assets/img/clients/` and set `"logo": "img/clients/<file>"` on that client in `CLIENTS` (`lib/data.ts`). Only with the client's approval.
+- **A region or a number:** edit `REGIONS` or `EXPORT` in `lib/data.ts`. The cards, the QR codes and the request forms all follow. A new region also needs its cities and a label position on the map (`LABELS` in `components/Coverage.tsx`).
+- **A new image:** put it under `public/assets/img/`; its width and height are measured at the next build.
 
 ## Check every screen size
 
-After a layout change, serve the site and run the audit. It loads every page at phone, landscape-phone, tablet, laptop and monitor sizes (280 to 2560 px wide) and reports overflow, clipped or colliding text, tap targets under 24 px, small type, stretched or blurry images, headlines below the first screen, and whether the menus fit.
+After a layout change, build and run the site, then run the audit. It loads every page at phone, landscape-phone, tablet, laptop and monitor sizes (280 to 2560 px wide) and reports overflow, clipped or colliding text, tap targets under 24 px, small type, stretched or blurry images, headlines below the first screen, and whether the menus fit.
 
 ```
-python3 -m http.server 8765 --bind 127.0.0.1 &
-python3 tools/responsive_audit.py            # add --quick for 8 sizes only
+npm run build && npm start &
+python3 scripts/responsive_audit.py            # add --quick for 8 sizes only
 ```
 
-Layout ranges in `assets/css/site.css`: phones up to 599 px, tablets 600 to 1100 px, the menu button shows up to 1340 px (the full menu needs the width), phones held sideways are caught by `(orientation: landscape) and (max-height: 500px)`, and monitors from 1800 px get a wider page and slightly larger type.
+Layout ranges in `app/styles/site.css`: phones up to 599 px, tablets 600 to 1100 px, the menu button shows up to 1340 px (the full menu needs the width), phones held sideways are caught by `(orientation: landscape) and (max-height: 500px)`, and monitors from 1800 px get a wider page and slightly larger type.
 
 ## Publish
 
-The live site is deployed from `main` (Vercel). Pushing to `main` updates it.
-Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `tools/site_data.py`, currently `https://3ma-medical.vercel.app` (the old firstmed.vercel.app still serves the site). Change it to `https://3ma-medical.com` once that domain is registered and serves the site, then rebuild.
+The live site is deployed from `main` (Vercel). Pushing to `main` updates it; any other branch gets a preview address.
+Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `lib/data.ts`, currently `https://3ma-medical.vercel.app` (the old firstmed.vercel.app still serves the site). Change it to `https://3ma-medical.com` once that domain is registered and serves the site.
 
 ## Content rules (they apply to every edit)
 

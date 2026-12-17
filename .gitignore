@@ -1,2 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.env*
 __pycache__/
 responsive-audit.json
