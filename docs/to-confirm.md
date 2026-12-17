@@ -4,8 +4,8 @@ The site only states what's known. These items are written carefully or left out
 
 ## Stated on the site (please double-check)
 
-- [ ] **Email:** info@3ma-medical.com, the one address on the site (footer and contact page). Is 3ma-medical.com registered, and does this mailbox receive mail? (There is no separate export email any more.)
-- [ ] **Domain:** the site now answers at 3ma-medical.vercel.app (Vercel project renamed to 3ma-medical, 11 Dec 2026). 3ma-medical.com is available on Vercel; once bought and attached, change `SITE_URL` in `lib/data.ts` to it.
+- [ ] **Email:** info@3ma-medical.com, the one address on the site (footer and contact page). 3ma-medical.com (with the hyphen) is not registered (checked 17 Dec 2026), so mail to it cannot arrive: switch to an address on 3mamedical.com once that mailbox exists. (There is no separate export email any more.)
+- [x] **Domain:** the site's own domain is 3mamedical.com (attached on Vercel, 17 Dec 2026); `SITE_URL` in `lib/data.ts` uses it. 3ma-medical.vercel.app still serves the site.
 - [x] Area sales managers (call and WhatsApp): Cairo and the Canal 015 0042 2050, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 6880 8340.
 - [x] Export department: Egypt +20 150 042 2050, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).

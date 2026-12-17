@@ -45,9 +45,8 @@ export interface Product {
   uses?: L[]; benefits?: L[]; spec?: (readonly [L, L])[];
 }
 
-/** The address the site is served from. Link previews (WhatsApp, LinkedIn) load the logo from here,
- *  so switch it to the group's own domain once that domain points at the site. */
-export const SITE_URL = "https://3ma-medical.vercel.app";
+/** The site's own domain. Canonical links, hreflang, the sitemap and link previews (WhatsApp, LinkedIn) use it. */
+export const SITE_URL = "https://3mamedical.com";
 
 export const BRAND = {
   "name": ["3MA Medical Supplies Group", "مجموعة 3MA للمستلزمات الطبية"],
