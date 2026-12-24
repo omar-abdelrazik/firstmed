@@ -1,36 +1,20 @@
 import type { NextConfig } from "next";
-import { SITE_URL } from "./lib/data";
-import { PAGES } from "./lib/pages";
+import WIDTHS from "./lib/image-widths.json";
 
-/** The site's earlier addresses on Vercel: every visitor, with the same path, goes to the group's own domain. */
-const OLD_HOSTS = ["3ma-medical.vercel.app", "firstmed.vercel.app"];
-
-/** Addresses of the old static site (".html", and Arabic under /ar), sent to the same page here. */
-const oldAddresses = PAGES.flatMap(({ path }) => {
-  const file = (path === "" ? "index" : path === "services" ? "services/index" : path) + ".html";
-  return [
-    { source: `/${file}`, destination: `/${path}`, permanent: true },
-    { source: `/en/${file}`, destination: path ? `/en/${path}` : "/en", permanent: true },
-  ];
-});
-
+/**
+ * The site is exported as plain files (out/) and served by Cloudflare: nothing runs on a server.
+ * Old addresses are redirected by out/_redirects, and out/404.html and out/en/404.html answer unknown ones
+ * (both made by scripts/finish-export.mjs).
+ */
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      ...OLD_HOSTS.map((host) => ({
-        source: "/:path*", has: [{ type: "host" as const, value: host }], destination: `${SITE_URL}/:path*`, permanent: true,
-      })),
-      { source: "/ar", destination: "/", permanent: true },
-      { source: "/ar/:path*", destination: "/:path*", permanent: true },
-      ...oldAddresses,
-    ];
-  },
+  output: "export",
   images: {
-    /* small set of widths and a long cache: few image transformations, phones still get small files */
-    deviceSizes: [640, 828, 1200, 1920],
-    imageSizes: [128, 256, 384],
-    qualities: [85],
-    minimumCacheTTL: 2678400,
+    /* photos are resized at build time (scripts/pictures.mjs), so phones still get small files */
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    deviceSizes: WIDTHS.devices,
+    imageSizes: WIDTHS.images,
+    qualities: [WIDTHS.quality],
   },
   poweredByHeader: false,
 };

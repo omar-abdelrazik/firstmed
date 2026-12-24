@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "3ma-medical.vercel.app" }], "destination": "https://3mamedical.com/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "firstmed.vercel.app" }], "destination": "https://3mamedical.com/:path*", "permanent": true }
+  ]
 }

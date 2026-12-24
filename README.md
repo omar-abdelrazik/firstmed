@@ -16,7 +16,7 @@ Built with Next.js (App Router, TypeScript). Arabic pages live at the root (the 
 | `/services/enterprises`, `/services/government`, `/services/partners`, `/services/oem` | Supply terms by buyer, and private label. |
 | `/about`, `/faq`, `/contact`, `/services` | The group, answers, every contact route, and the four activities. |
 
-Addresses of the old static site (`/products.html`, `/en/services/supply.html`, `/ar/…`) redirect permanently to these (see `next.config.ts`). Unknown addresses get a 404 page in the right language.
+Addresses of the old static site (`/products.html`, `/en/services/supply.html`, `/ar/…`) redirect permanently to these. Unknown addresses get a 404 page in the right language. Both are written into `out/` by `scripts/finish-export.mjs`.
 
 ## What's where
 
@@ -39,14 +39,15 @@ Addresses of the old static site (`/products.html`, `/en/services/supply.html`, 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # what Vercel runs; also measures every image (npm run images)
+npm run build      # exports the whole site as files in out/ (also measures every image and makes its small copies)
+npm run preview    # serves out/ the way Cloudflare does, at http://localhost:8787
 ```
 
 - **Text on a page:** edit its file in `views/`. Both languages sit side by side.
 - **A product, size or packing figure:** edit `PRODUCTS` in `lib/data.ts`. The cards, size charts, export table and request forms all follow.
 - **A client logo:** put the file in `public/assets/img/clients/` and set `"logo": "img/clients/<file>"` on that client in `CLIENTS` (`lib/data.ts`). Only with the client's approval.
 - **A region or a number:** edit `REGIONS` or `EXPORT` in `lib/data.ts`. The cards, the QR codes and the request forms all follow. A new region also needs its cities and a label position on the map (`LABELS` in `components/Coverage.tsx`).
-- **A new image:** put it under `public/assets/img/`; its width and height are measured at the next build.
+- **A new image:** put it under `public/assets/img/`; its width and height are measured, and its small copies for phones made, at the next build.
 
 ## Check every screen size
 
@@ -61,7 +62,10 @@ Layout ranges in `app/styles/site.css`: phones up to 599 px, tablets 600 to 1100
 
 ## Publish
 
-The live site is deployed from `main` (Vercel) at https://3mamedical.com (the domain's DNS is on Cloudflare, pointing at Vercel). Pushing to `main` updates it; any other branch gets a preview address. The earlier addresses, 3ma-medical.vercel.app and firstmed.vercel.app, redirect every page to 3mamedical.com (`OLD_HOSTS` in `next.config.ts`), so links printed in catalogues keep working.
+The live site is https://3mamedical.com, on Cloudflare (Worker `3ma-medical`, settings in `wrangler.jsonc`). It is plain files: no code runs on a server, so there is nothing to patch or restart.
+Cloudflare builds it from this repository: pushing to `main` runs `npm run build` and then `npx wrangler deploy`; any other branch gets a preview address.
+
+The site moved from Vercel on 24 Dec 2026, because Vercel's free plan is for personal, non-commercial use. The Vercel project stays only for the two earlier addresses, 3ma-medical.vercel.app and firstmed.vercel.app: `vercel.json` sends every page there to the same page on 3mamedical.com, so links printed in catalogues keep working. Do not delete that project.
 Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `lib/data.ts`: `https://3mamedical.com`.
 
 ## Content rules (they apply to every edit)

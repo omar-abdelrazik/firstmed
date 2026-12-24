@@ -5,6 +5,7 @@ import { i18n, type Lang } from "@/lib/i18n";
 
 export const notFoundMeta = (lang: Lang): Metadata => ({
   title: i18n(lang).t("Page not found | 3MA Medical Supplies Group", "الصفحة غير موجودة | مجموعة 3MA للمستلزمات الطبية"),
+  robots: { index: false },
 });
 
 /** An address that is not on the site: say so, and offer the way back. */
