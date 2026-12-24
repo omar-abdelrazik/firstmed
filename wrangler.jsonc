@@ -10,6 +10,6 @@
   },
   // the group's domain: every address on it is answered from here, whatever its DNS record points to
   "routes": [{ "pattern": "3mamedical.com/*", "zone_name": "3mamedical.com" }],
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": true
 }

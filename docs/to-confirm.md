@@ -5,7 +5,7 @@ The site only states what's known. These items are written carefully or left out
 ## Stated on the site (please double-check)
 
 - [ ] **Email:** none on the site for now (Omar, 17 Dec 2026). The old info@3ma-medical.com was on a domain that is not registered, so mail to it could not arrive. Once the group's mailbox on 3mamedical.com exists, set `email` in `CONTACT` (`lib/data.ts`): it shows again in the footer, on the contact page and in the structured data.
-- [x] **Domain:** the site's own domain is 3mamedical.com (attached on Vercel, 17 Dec 2026); `SITE_URL` in `lib/data.ts` uses it. 3ma-medical.vercel.app and firstmed.vercel.app redirect to it.
+- [x] **Domain:** the site's own domain is 3mamedical.com (served by Cloudflare since 24 Dec 2026); `SITE_URL` in `lib/data.ts` uses it. 3ma-medical.vercel.app and firstmed.vercel.app redirect to it.
 - [x] Area sales managers (call and WhatsApp): Cairo and the Canal 015 0042 2050, Delta 010 2133 5335, Alexandria and West Delta 010 0121 1436, Upper Egypt 010 6880 8340.
 - [x] Export department: Egypt +20 150 042 2050, Saudi Arabia +966 54 316 2575, United Kingdom +44 7395 330705 (WhatsApp only).
 - [x] Coverage: "all of Egypt / every governorate", through the four regions (Omar, 11 Dec 2026).

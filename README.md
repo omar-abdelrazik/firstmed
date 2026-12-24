@@ -65,6 +65,8 @@ Layout ranges in `app/styles/site.css`: phones up to 599 px, tablets 600 to 1100
 The live site is https://3mamedical.com, on Cloudflare (Worker `3ma-medical`, settings in `wrangler.jsonc`). It is plain files: no code runs on a server, so there is nothing to patch or restart.
 Cloudflare builds it from this repository: pushing to `main` runs `npm run build` and then `npx wrangler deploy`; any other branch gets a preview address.
 
+The domain is on Cloudflare too. The route `3mamedical.com/*` in `wrangler.jsonc` answers every address on it, so its DNS record (proxied) still names Vercel but nothing is asked there. Switching that record to "DNS only" would send visitors back to the copy on Vercel.
+
 The site moved from Vercel on 24 Dec 2026, because Vercel's free plan is for personal, non-commercial use. The Vercel project stays only for the two earlier addresses, 3ma-medical.vercel.app and firstmed.vercel.app: `vercel.json` sends every page there to the same page on 3mamedical.com, so links printed in catalogues keep working. Do not delete that project.
 Canonical links, hreflang, the sitemap and the link-preview image use `SITE_URL` in `lib/data.ts`: `https://3mamedical.com`.
 
