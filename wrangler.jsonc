@@ -8,6 +8,8 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // the group's domain. Publishing points it here by itself, DNS record included
+  "routes": [{ "pattern": "3mamedical.com", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true
 }
