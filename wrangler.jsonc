@@ -1,13 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // 3mamedical.com on Cloudflare: the files in out/, no code running on a server.
+  // 3mamedical.com on Cloudflare: the files in out/, and one small program (worker/) that takes the orders sent from the forms.
   "name": "3ma-medical",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // the factory's system, reached privately: it offers this Worker one thing, handing in an order
+  "services": [{ "binding": "ERP", "service": "3ma-erp", "entrypoint": "Website" }],
+  "observability": { "enabled": true },
   // the group's domain: every address on it is answered from here, whatever its DNS record points to
   "routes": [{ "pattern": "3mamedical.com/*", "zone_name": "3mamedical.com" }],
   "workers_dev": false,

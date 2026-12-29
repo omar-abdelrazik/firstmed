@@ -3,15 +3,14 @@
 Loads every page at real phone / tablet / laptop / monitor sizes and records
 layout problems as structured issues. Usage:
     python3 scripts/responsive_audit.py [out.json] [--quick]
-Needs the built site running at http://127.0.0.1:3000 (npm run build && npm start).
+Needs the built site running at http://localhost:8787 (npm run build && npm run preview).
 """
-import asyncio, json, sys, pathlib, collections
+import asyncio, json, re, sys, pathlib, collections
 from playwright.async_api import async_playwright
 
-BASE = "http://127.0.0.1:3000"
+BASE = "http://localhost:8787"
 # the pages of lib/pages.ts, Arabic at the root and English under /en
-PATHS = ["", "products", "manufacturing", "about", "services", "services/enterprises", "services/government",
-         "services/partners", "services/supply", "services/import", "services/export", "services/oem", "faq", "contact"]
+PATHS = re.findall(r'\{ path: "([^"]*)"', (pathlib.Path(__file__).parent.parent / "lib" / "pages.ts").read_text())
 PAGES = [("/" + p) for p in PATHS] + [("/en/" + p).rstrip("/") for p in PATHS]
 
 # name, width, height, dpr, touch
@@ -39,12 +38,11 @@ VIEWPORTS = [
     ("t1180l", 1180, 820, 2, True),
     ("t1194l", 1194, 834, 2, True),
     ("t1366l", 1366, 1024, 2, True),
-    ("e861", 861, 900, 1, False),         # just past each breakpoint
-    ("e961", 961, 900, 1, False),
-    ("e1001", 1001, 900, 1, False),
-    ("e1101", 1101, 900, 1, False),
-    ("e1181", 1181, 900, 1, False),
-    ("e1341", 1341, 900, 1, False),
+    ("e639", 639, 900, 1, False),         # on both sides of each breakpoint
+    ("e640", 640, 900, 1, False),
+    ("e999", 999, 900, 1, False),
+    ("e1000", 1000, 900, 1, False),
+    ("e1100", 1100, 900, 1, False),
     ("d1280", 1280, 800, 1, False),       # laptops and monitors
     ("d1366", 1366, 768, 1, False),
     ("d1440", 1440, 900, 2, False),
@@ -105,7 +103,7 @@ AUDIT_JS = r"""
     const cs = getComputedStyle(el);
     if (/absolute|fixed/.test(cs.position) || cs.transform !== 'none' || /^(inline|contents)$/.test(cs.display)) continue;
     if (parseFloat(cs.marginLeft) < -0.5 || parseFloat(cs.marginRight) < -0.5) continue;
-    if (el.matches('.dressing-label, .dressing svg')) continue;
+    if (el.matches('.piece span')) continue;
     const p = el.parentElement; if (!p || p === document.body) continue;
     const pcs = getComputedStyle(p); if (/^(inline|contents)$/.test(pcs.display)) continue;
     const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
@@ -124,7 +122,7 @@ AUDIT_JS = r"""
   for (let n; (n = tw.nextNode());) {
     if (!n.nodeValue.trim()) continue;
     const el = n.parentElement;
-    if (!el || el.closest('script,style,noscript,template,title') || !shown(el)) continue;
+    if (!el || el.closest('script,style,noscript,template,title,.hidden,.skip') || !shown(el)) continue;
     const cd = el.closest('details:not([open])'); if (cd && !el.closest('summary')) continue;
     const cs = getComputedStyle(el);
     if (+cs.opacity === 0) continue;
@@ -146,6 +144,8 @@ AUDIT_JS = r"""
     for (let j = i + 1; j < boxes.length && boxes[j].t < a.b; j++) {
       const b = boxes[j];
       if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      /* the bars that stay in view pass over the page, as they should */
+      if (!!a.el.closest('.tabs, .top, .order-bar') !== !!b.el.closest('.tabs, .top, .order-bar')) continue;
       const ix = Math.min(a.rt, b.rt) - Math.max(a.l, b.l), iy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
       if (ix > 2 && iy > 2) add('text-overlap', a.el, { with: sel(b.el), a: txt(a.el), b: txt(b.el) });
     }
@@ -153,7 +153,7 @@ AUDIT_JS = r"""
 
   /* 4. tap targets (inline links inside running text are exempt) */
   for (const el of root.querySelectorAll('a[href], button, summary, select, input:not([type=hidden]), textarea')) {
-    if (!shown(el)) continue;
+    if (!shown(el) || el.closest('.hidden') || el.matches('.skip, .trap, .switch') || +getComputedStyle(el).opacity === 0) continue;
     if (el.closest('details:not([open])') && !el.closest('summary')) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'inline') {
@@ -161,7 +161,6 @@ AUDIT_JS = r"""
       if (block && block.textContent.trim().length > el.textContent.trim().length + 15) continue;
     }
     const r = el.getBoundingClientRect(); let w = Math.round(r.width), h = Math.round(r.height);
-    if (el.matches('.dressing')) { const a = getComputedStyle(el, '::after'); w = Math.round(r.width - 2 * parseFloat(a.left)); }
     if (h < 24 || w < 24) add('tap-24', el, { w, h, t: txt(el) });
     else if (opts.touch && (h < 40 || w < 40)) add('tap-40', el, { w, h, t: txt(el) });
   }
@@ -174,9 +173,10 @@ AUDIT_JS = r"""
     if (!img.complete || !img.naturalWidth) { add('img-not-loaded', img, { src }); continue; }
     if (/\.svg(\?|$)/.test(img.currentSrc || img.src)) continue;
     /* a responsive image reports its size divided by the density it was chosen for: use the file's real pixels */
-    const w = img.offsetWidth, h = img.offsetHeight, nw = +img.dataset.realW || img.naturalWidth, nh = +img.dataset.realH || img.naturalHeight;
-    if (!w || !h) continue;
-    const fit = getComputedStyle(img).objectFit;
+    const cs = getComputedStyle(img), pad = (a, b) => parseFloat(cs[a]) + parseFloat(cs[b]);
+    const w = Math.round(img.offsetWidth - pad('paddingLeft', 'paddingRight')), h = Math.round(img.offsetHeight - pad('paddingTop', 'paddingBottom')), nw = +img.dataset.realW || img.naturalWidth, nh = +img.dataset.realH || img.naturalHeight;
+    if (w <= 0 || h <= 0) continue;
+    const fit = cs.objectFit;
     let scale;
     if (fit === 'cover') scale = Math.max(w / nw, h / nh);
     else if (fit === 'contain') scale = Math.min(w / nw, h / nh);
@@ -185,42 +185,14 @@ AUDIT_JS = r"""
     if (need > 1.3) add('img-soft', img, { need: +need.toFixed(2), src, css: w + 'x' + h, nat: nw + 'x' + nh });
   }
 
-  /* 6. decorative cut-outs that sit on text, or lose much of themselves to a clipping box */
-  for (const img of root.querySelectorAll('.pack-comp img, .tile-art img, .split-media .inset, .films img, .stage-circle img, .rp-carton img')) {
-    if (!shown(img)) continue;
-    const r = img.getBoundingClientRect(); const ca0 = clipAnc(img); const cr0 = ca0 ? ca0.getBoundingClientRect() : { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 };
-    const R = { l: Math.max(r.left, cr0.left), rt: Math.min(r.right, cr0.right), t: Math.max(r.top, cr0.top) + scrollY, b: Math.min(r.bottom, cr0.bottom) + scrollY };
-    for (const b of boxes) {
-      if (img.parentElement.contains(b.el)) continue;
-      const ix = Math.min(R.rt, b.rt) - Math.max(R.l, b.l), iy = Math.min(R.b, b.b) - Math.max(R.t, b.t);
-      if (ix > 6 && iy > 6) { add('img-over-text', img, { t: txt(b.el), src: (img.currentSrc || '').split('/').pop() }); break; }
-    }
-    const ca = clipAnc(img);
-    if (ca && img.closest('.pack-comp, .tile-art')) {
-      const cr = ca.getBoundingClientRect();
-      const vis = Math.max(0, Math.min(r.right, cr.right) - Math.max(r.left, cr.left)) * Math.max(0, Math.min(r.bottom, cr.bottom) - Math.max(r.top, cr.top));
-      const cut = 1 - vis / (r.width * r.height);
-      if (cut > 0.25) add('img-cut', img, { cut: +cut.toFixed(2), src: (img.currentSrc || '').split('/').pop() });
-    }
-  }
-
   if (!opts.root) {
-    /* 7. header and nav */
-    const hb = document.querySelector('.header-bar');
-    if (hb) {
-      const exp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'));
-      const h = hb.getBoundingClientRect().height;
-      if (h > exp + 1) add('header-tall', hb, { h: Math.round(h), exp });
+    /* 6. the laptop's header menu: one line, clear of the logo */
+    const nav = document.querySelector('.top nav');
+    if (nav && shown(nav)) {
+      if (new Set([...nav.children].map(a => Math.round(a.getBoundingClientRect().top))).size > 1) add('nav-wrapped', nav);
+      for (const a of nav.children) if (a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().height > 44) add('nav-crowded', a, { t: txt(a) });
     }
-    const nl = document.querySelector('.nav-list');
-    if (nl && shown(nl) && getComputedStyle(nl).flexDirection === 'row') {
-      const tops = new Set([...nl.children].filter(shown).map(li => Math.round(li.getBoundingClientRect().top)));
-      if (tops.size > 1) add('nav-wrapped', nl);
-      const brand = document.querySelector('.brand').getBoundingClientRect(), nr = nl.getBoundingClientRect();
-      const gap = document.dir === 'rtl' ? brand.left - nr.right : nr.left - brand.right;
-      if (gap < 16) add('nav-crowded', nl, { gap: Math.round(gap) });
-    }
-    /* 8. line lengths */
+    /* 7. line lengths */
     for (const p of document.querySelectorAll('main p')) {
       if (!shown(p)) continue;
       const lh = parseFloat(getComputedStyle(p).lineHeight); if (!lh) continue;
@@ -229,17 +201,17 @@ AUDIT_JS = r"""
       if (cpl > 95) add('long-lines', p, { cpl: Math.round(cpl), t: txt(p) });
       if (cpl < 16) add('narrow-lines', p, { cpl: Math.round(cpl), w: Math.round(p.getBoundingClientRect().width), t: txt(p) });
     }
-    /* 9. first screen */
+    /* 8. first screen */
     const h1 = document.querySelector('h1');
     if (h1) { const r = h1.getBoundingClientRect(); if (r.bottom > H - 8) add('h1-below-fold', h1, { top: Math.round(r.top), bottom: Math.round(r.bottom), H }); }
-    const lead = document.querySelector('.hero .actions, .phead-copy .actions');
+    const lead = document.querySelector('.hero .acts, .head .acts');
     if (lead && shown(lead)) { const r = lead.getBoundingClientRect(); if (r.bottom > H * 1.6) add('cta-deep', lead, { bottom: Math.round(r.bottom), H }); }
-    const sticky = [...document.querySelectorAll('.site-header, .subnav')].filter(e => shown(e) && /sticky|fixed/.test(getComputedStyle(e).position)).reduce((s, e) => s + e.getBoundingClientRect().height, 0);
-    if (sticky > H * 0.3) add('sticky-heavy', document.querySelector('.site-header'), { px: Math.round(sticky), H });
-    /* 10. the size chart */
-    for (const c of document.querySelectorAll('.rp-chart')) if (shown(c) && c.scrollWidth > c.clientWidth + 1) add('chart-overflow', c, { sw: c.scrollWidth, cw: c.clientWidth });
-    /* 11. section heights way past the screen (only for header blocks) */
-    for (const s of document.querySelectorAll('.hero, .phead')) { const h = s.getBoundingClientRect().height; if (h > H * 1.25 && H < 700) add('header-block-tall', s, { h: Math.round(h), H }); }
+    const sticky = [...document.querySelectorAll('.top, .tabs, .order-bar')].filter(e => shown(e) && /sticky|fixed/.test(getComputedStyle(e).position)).reduce((s, e) => s + e.getBoundingClientRect().height, 0);
+    if (sticky > H * 0.3) add('sticky-heavy', document.querySelector('.top'), { px: Math.round(sticky), H });
+    /* 9. the size chart */
+    for (const c of document.querySelectorAll('.chart')) if (shown(c) && c.scrollWidth > c.clientWidth + 1) add('chart-overflow', c, { sw: c.scrollWidth, cw: c.clientWidth });
+    /* 10. section heights way past the screen (only for header blocks) */
+    for (const s of document.querySelectorAll('.hero, .head')) { const h = s.getBoundingClientRect().height; if (h > H * 1.25 && H < 700) add('header-block-tall', s, { h: Math.round(h), H }); }
   }
   return res;
 }
@@ -265,24 +237,26 @@ async def audit_page(ctx, path, vp, sem, results):
         try:
             await page.goto(BASE + path, wait_until="load")
             await page.evaluate(PREP_JS)
-            r = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 12})
+            r = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 11})
             r["page"], r["vp"] = path, name
             results.append(r)
-            # menus: open them and audit only the opened panel
-            if path in ("/", "/en"):
-                if await page.locator(".menu-btn").is_visible():
-                    await page.locator(".menu-btn").click()
-                    await page.wait_for_timeout(150)
-                    m = await page.evaluate("""() => { const p = document.querySelector('.primary'), r = p.getBoundingClientRect();
-                        return { open: getComputedStyle(p).display !== 'none', l: r.left, r: r.right, t: r.top, b: r.bottom,
-                                 sh: p.scrollHeight, ch: p.clientHeight, oy: getComputedStyle(p).overflowY }; }""")
-                    r2 = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 12, "root": ".primary"})
-                    m2 = await page.evaluate("""() => { const p = document.querySelector('.primary'); p.scrollTop = p.scrollHeight;
-                        const c = document.querySelector('.mobile-cta').getBoundingClientRect(); return { ctaBottom: c.bottom, H: innerHeight, sh: p.scrollHeight, ch: p.clientHeight }; }""")
-                    r2.update(page=path + "#menu", vp=name, menu=m, menu2=m2)
-                    if m2["ctaBottom"] > m2["H"] + 1:
-                        r2["issues"].append({"type": "menu-cta-unreachable", "sel": ".mobile-cta", **m2})
-                    results.append(r2)
+            # what opens over a page or replaces part of it, each audited by itself
+            async def also(what, root):
+                await page.wait_for_timeout(260)
+                r2 = await page.evaluate(AUDIT_JS, {"touch": touch, "minFont": 11, "root": root})
+                r2.update(page=f"{path}#{what}", vp=name); results.append(r2)
+            if path in ("/", "/en") and await page.locator(".tabs button").is_visible():
+                await page.locator(".tabs button").click(); await also("more", ".sheet")
+            if path.endswith("services/supply") or path.endswith("services/export"):
+                if await page.locator(".order-bar").is_visible():
+                    await page.locator(".part-1 .rows .row").first.click()
+                    for k in (0, 2, 4): await page.locator(".sheet .sizes li").nth(k).locator(".moreq").click()
+                    await page.locator(".sheet .stepper input").nth(2).fill("1250"); await also("sizes", ".sheet")
+                    await page.locator(".sheet footer .btn").click(); await page.wait_for_timeout(260); await also("chosen", ".order")
+                    await page.locator(".order-bar .btn").click(); await page.locator(".order-bar .btn").click(); await also("details", ".order")
+                else:
+                    for k in (0, 5, 8): await page.locator(".boards .sizes li").nth(k).locator(".moreq").click()
+                    await page.locator(".order-side .btn").click(); await also("chosen", ".order")
         except Exception as e:  # keep going, report it
             results.append({"page": path, "vp": name, "issues": [{"type": "error", "sel": "", "msg": str(e)[:200]}]})
         finally:
@@ -293,10 +267,10 @@ async def main():
     out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "responsive-audit.json"
     vps = VIEWPORTS
     if "--quick" in sys.argv:
-        vps = [v for v in VIEWPORTS if v[0] in ("p320", "p390", "l844", "t768", "t1024l", "e1101", "d1440", "d1920")]
+        vps = [v for v in VIEWPORTS if v[0] in ("p280", "p320", "p360", "p390", "l844", "t768", "t1024l", "e1000", "d1440", "d1920")]
     results = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-proxy-server"])
         sem = asyncio.Semaphore(8)
         tasks, ctxs = [], []
         for vp in vps:

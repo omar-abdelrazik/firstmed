@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
+import { Head } from "@/components/blocks";
 import { i18n, type Lang } from "@/lib/i18n";
 
 export const notFoundMeta = (lang: Lang): Metadata => ({
@@ -12,18 +12,8 @@ export const notFoundMeta = (lang: Lang): Metadata => ({
 export default function NotFound({ lang }: { lang: Lang }) {
   const { t, link } = i18n(lang);
   return (
-    <>
-      <PageHead kind="plain" title={t("Page not found", "الصفحة غير موجودة")}
-        lead={t("This address is not on our site. It may have changed, or the page was removed.", "هذا العنوان غير موجود على موقعنا. ربما تغيّر أو حُذفت الصفحة.")} />
-      <section className="sec">
-        <div className="wrap">
-          <div className="actions">
-            <Link className="btn btn--primary" href={link("")}>{t("Home page", "الصفحة الرئيسية")}</Link>
-            <Link className="btn btn--line" href={link("products")}>{t("Products", "المنتجات")}</Link>
-            <Link className="btn btn--line" href={link("contact")}>{t("Contact us", "تواصل معنا")}</Link>
-          </div>
-        </div>
-      </section>
-    </>
+    <Head title={t("Page not found", "الصفحة غير موجودة")} lead={t("This address is not on our site. It may have changed, or the page was removed.", "هذا العنوان غير موجود على موقعنا. ربما تغيّر أو حُذفت الصفحة.")}>
+      <div className="acts"><Link className="btn main" href={link("")}>{t("Home page", "الصفحة الرئيسية")}</Link><Link className="btn" href={link("products")}>{t("Products", "المنتجات")}</Link></div>
+    </Head>
   );
 }

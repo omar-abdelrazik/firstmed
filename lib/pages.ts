@@ -1,28 +1,39 @@
 /** Every page of the site, in both languages: Arabic at /<path>, English at /en/<path>. */
 export const PAGES = [
-  { path: "", nav: "home" },
-  { path: "products", nav: "products" },
-  { path: "manufacturing", nav: "manufacturing" },
-  { path: "about", nav: "about" },
-  { path: "services", nav: "services" },
-  { path: "services/enterprises", nav: "services" },
-  { path: "services/government", nav: "services" },
-  { path: "services/partners", nav: "services" },
-  { path: "services/supply", nav: "supply" },
-  { path: "services/import", nav: "import" },
-  { path: "services/export", nav: "export" },
-  { path: "services/oem", nav: "services" },
-  { path: "faq", nav: "faq" },
-  { path: "contact", nav: "contact" },
+  { path: "" },
+  { path: "products" },
+  { path: "products/right-pro" },
+  { path: "products/pads" },
+  { path: "products/eye-pad" },
+  { path: "products/swab" },
+  { path: "products/fabric-roll" },
+  { path: "manufacturing" },
+  { path: "about" },
+  { path: "services" },
+  { path: "supply" },
+  { path: "hospitals" },
+  { path: "clinics" },
+  { path: "pharmacies" },
+  { path: "tenders" },
+  { path: "traders" },
+  { path: "services/supply" },
+  { path: "services/import" },
+  { path: "services/export" },
+  { path: "services/oem" },
+  { path: "faq" },
+  { path: "contact" },
+  { path: "privacy" },
+] as const;
+
+/** Pages that moved, and where they are now. finish-export.mjs writes the redirects. */
+export const MOVED = [
+  { from: "services/enterprises", to: "supply" },
+  { from: "services/government", to: "tenders" },
+  { from: "services/partners", to: "traders" },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]["path"];
+export const isPage = (path: string): boolean => PAGES.some((p) => p.path === path);
 
-/** Which menu item a page lights up. */
-export const navOf = (path: string): string | undefined => PAGES.find((p) => p.path === path)?.nav;
-
-/** The contact page is itself the contact band, so it has none. */
-export const hasCtaBand = (path: string) => path !== "contact";
-
-/** Pages built around a request form keep their own buttons in view: no quick-actions dock. */
-export const hasDock = (path: string) => path !== "services/supply" && path !== "services/export";
+/** Pages built around the order form have the order's own bar at the bottom of a phone, so the tabs step aside. */
+export const hasTabs = (path: string): boolean => path !== "services/supply" && path !== "services/export";

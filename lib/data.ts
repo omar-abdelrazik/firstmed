@@ -29,18 +29,28 @@ export interface Activity {
   page: string; icon: IconName; photo?: string; alt?: L;
   name: L; short: L; desc: L; points: L[]; cta: L; cta_href?: string;
 }
-export interface ServiceItem { id: string; name: L; desc: L; page?: string }
-export interface ServiceGroup { slug: string; title: L; lead: L; items: ServiceItem[] }
-export interface Client { name: L; logo?: string; wordmark?: boolean; icon?: IconName }
-export interface Category { id: string; name: L; desc: L }
+export interface Buyer {
+  id: string; as: string; icon: IconName; name: L; title: L; lead: L; about: L; photo: string; alt: L;
+  /** they buy from a price list of their own, so the page offers it beside the order */
+  prices?: boolean;
+  /** they try samples before they buy, so the page asks them for that */
+  samples?: boolean;
+  steps: Way;
+  points: { id?: string; name: L; text: L; more?: { name: L; path: string } }[];
+}
+/** The ways from a first request to a delivery, in STEPS. */
+export type Way = "order" | "small" | "trader" | "hospital" | "export";
+export interface Client { name: L; logo: string; wordmark?: boolean }
 export interface Size { key: string; w: number; h: number; pcs: number; carton: number; set: string }
-export interface Variant { key: string; label: L; pcs: number; carton: number; img: string }
+export interface Variant { key: string; label: L; pcs: number; carton: number; img: string; cut: string }
 export interface Product {
   id: string; cat: string; line?: L; made?: boolean; badge?: L;
   unit: "box" | "pack" | "roll";
   name: L; short: L; desc: L; img: string; bg: string;
-  /** the photo is on a white background: it melts into its tinted tile */
-  white?: boolean;
+  /** the same photo lifted off its background, for the tiles and the home page */
+  cut: string;
+  /** there is no other photo: the lifted one is shown whole wherever the product appears */
+  whole?: boolean;
   sizes?: Size[]; variants?: Variant[]; pcs?: number; carton?: number;
   uses?: L[]; benefits?: L[]; spec?: (readonly [L, L])[];
 }
@@ -151,13 +161,26 @@ export const EXPORT: { lines: ExportLine[] } = {
   ]
 };
 
-export const CONTACT: { wa: string; email: string | null; maps: string } = {
+export const CONTACT: { wa: string; email: string | null; address: L; register: L } = {
   wa: "201500422050",
   /** No email on the site until the group's mailbox on 3mamedical.com exists (Omar, 17 Dec 2026).
    *  Set it here and it shows again in the footer, on the contact page and in the structured data. */
   email: null,
-  maps: "https://www.google.com/maps/search/?api=1&query=Tala%2C%20Menoufia%2C%20Egypt",
+  /** The city is enough: no street address on the site. */
+  address: ["6th of October City, Giza, Egypt", "مدينة 6\u00A0أكتوبر، الجيزة"],
+  /** From 3MA's commercial register: the number and the office that keeps it. */
+  register: ["Commercial Register no. 42989, 6th of October Investment Office", "سجل تجاري رقم 42989، مكتب استثمار 6\u00A0أكتوبر"],
 };
+
+/** What the factory holds, each with the mark of the body behind it.
+ *  Nothing goes in here until the owners hold it. `h` is how tall the mark stands on a phone, so that a wide one and a round one look the same size. */
+export const LICENCES: { id: string; logo: string; h: number; text: [L, L] }[] = [
+  { id: "eda", logo: "img/licences/eda.webp", h: 84, text: [["Licensed factory", "مصنع مرخص"], ["Egyptian Drug Authority", "هيئة الدواء المصرية"]] },
+  { id: "iso", logo: "img/licences/iso.webp", h: 76, text: [["ISO 13485 certificate", "شهادة ISO 13485"], ["Quality of medical devices", "جودة المستلزمات الطبية"]] },
+  { id: "ida", logo: "img/licences/ida.webp", h: 58, text: [["Industrial register", "السجل الصناعي"], ["Industrial Development Authority", "هيئة التنمية الصناعية"]] },
+  { id: "goeic", logo: "img/licences/goeic.webp", h: 80, text: [["Exporters’ register", "سجل المصدرين"], ["Export and Import Control", "الرقابة على الصادرات والواردات"]] },
+  { id: "fei", logo: "img/licences/fei.webp", h: 78, text: [["Chamber membership", "عضوية الغرفة الصناعية"], ["Federation of Egyptian Industries", "اتحاد الصناعات المصرية"]] },
+];
 
 /** What the group does. Each activity has its own page. Say what we do and for whom, plainly. */
 export const ACTIVITIES: Activity[] = [
@@ -180,8 +203,8 @@ export const ACTIVITIES: Activity[] = [
   },
   {
     "id": "supply",
-    "page": "services/supply",
-    "icon": "truck",
+    "page": "supply",
+    "icon": "supply",
     "photo": "img/hero/range.webp",
     "alt": ["The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch", "منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين"],
     "name": ["Supply", "التوريدات"],
@@ -192,7 +215,7 @@ export const ACTIVITIES: Activity[] = [
       ["Price lists for pharmacies and for wholesale", "قوائم أسعار للصيدليات وللجملة"],
       ["Tender documents to the specification", "مستندات المناقصات وفق كراسة الشروط"]
     ],
-    "cta": ["Request a supply order", "اطلب توريدة"],
+    "cta": ["Request a quote", "اطلب عرض سعر"],
     "cta_href": "services/supply#request"
   },
   {
@@ -231,74 +254,101 @@ export const ACTIVITIES: Activity[] = [
   }
 ];
 
-/** Who we supply. */
-export const SERVICES: ServiceGroup[] = [
+const SEND: [L, L] = [["Send your request", "أرسل الطلب"], ["Your organisation, phone number and governorate.", "باسم جهتك ورقم هاتفك ومحافظتك."]];
+const OFFER: [L, L] = [["Receive the quotation", "استلم عرض السعر"], ["Your region’s sales manager calls you with it.", "يتواصل معك مدير مبيعات منطقتك بالأسعار."]];
+const RECEIVE: [L, L] = [["Receive your order", "استلم طلبك"], ["Once you approve the quotation, in any governorate.", "بعد موافقتك على العرض، في أي محافظة."]];
+/** From the first request to the delivery, as suppliers who sell this way write it: choose, send, receive the offer, receive the goods.
+ *  A hospital goes another way: samples for its technical committee first, then the quantities and the contract. */
+export const STEPS: Record<Way, [L, L][]> = {
+  order: [[["Choose the items", "اختر الأصناف"], ["By the carton, by the box, or a sample to try first.", "بالكرتونة أو بالعلبة، أو عينة للتجربة أولًا."]], SEND, OFFER, RECEIVE],
+  small: [[["Choose the items", "اختر الأصناف"], ["Start with one box to try, or order by the carton.", "ابدأ بعلبة واحدة للتجربة، أو بالكرتونة."]], SEND, OFFER, RECEIVE],
+  trader: [[["Choose the items and quantities", "اختر الأصناف والكميات"], ["By the carton, or a sample of each first.", "بالكرتونة، أو عينة من كل صنف أولًا."]], SEND, OFFER, RECEIVE],
+  hospital: [
+    [["Ask for a sample of each size", "اطلب عينة من كل مقاس"], ["And write the quantities you need, so that we can work out the price.", "واكتب الكميات التي تحتاجها، لنحسب لك السعر."]],
+    [["Receive the samples and the quotation", "استلم العينات وعرض السعر"], ["With copies of our licences and certificates.", "ومعهما نسخ التراخيص والشهادات."]],
+    [["Examine them", "افحصها مع اللجنة الفنية"], ["With your technical committee, and the wards that will use them.", "وجرّبها في الأقسام التي ستستخدمها."]],
+    [["Agree the supply with us", "اتفق معنا على التوريد"], ["The quantities, the delivery dates and the contract.", "الكميات ومواعيد التسليم والتعاقد."]],
+  ],
+  export: [
+    [["Choose the items and quantities", "اختر الأصناف والكميات"], ["And the country they go to.", "والدولة التي ستصل إليها."]],
+    [["Receive the quotation", "استلم عرض السعر"], ["In writing: the price, the lead time and the documents for your market.", "مكتوبًا، وفيه السعر وموعد الشحن والمستندات اللازمة لسوقك."]],
+    [["Confirm the order", "أكّد الطلب"], ["Once you approve the quotation.", "بعد موافقتك على العرض."]],
+    [["We ship the cartons", "نشحن الكراتين"], ["As agreed in the quotation.", "كما ورد في عرض السعر."]],
+  ],
+};
+
+/** The kinds of buyers we supply. Each has a page with a short address of its own (3mamedical.com/pharmacies), so that an advert can open on it.
+ *  `as` is the answer the order form starts with when it is opened from that page. */
+export const BUYERS: Buyer[] = [
   {
-    "slug": "services/enterprises",
-    "title": ["Hospitals, clinics and pharmacies", "المستشفيات والعيادات والصيدليات"],
-    "lead": ["Supply contracts, everyday boxes and a pharmacy price list.", "عقود توريد، وعلب للاستهلاك اليومي، وقائمة أسعار للصيدليات."],
-    "items": [
-      {
-        "id": "hospitals",
-        "name": ["Hospitals", "المستشفيات"],
-        "desc": ["Supply contracts based on your monthly usage.", "عقود توريد على أساس استهلاكك الشهري."]
-      },
-      {
-        "id": "clinics",
-        "name": ["Clinics and medical centres", "العيادات والمراكز الطبية"],
-        "desc": ["Boxes of 20 pieces, and 75 for the 6 × 8 cm size.", "علب 20 قطعة، و75 قطعة لمقاس 6 × 8 سم."]
-      },
-      {
-        "id": "pharmacies",
-        "name": ["Pharmacies", "الصيدليات"],
-        "desc": ["A pharmacy price list from your area sales manager.", "قائمة أسعار للصيدليات من مدير مبيعات منطقتك."]
-      }
+    "id": "hospitals", "as": "hospital", "icon": "hospital", "samples": true, "steps": "hospital",
+    "name": ["Private hospitals", "المستشفيات الخاصة"],
+    "title": ["Supplies for private hospitals", "نورّد للمستشفيات الخاصة"],
+    "lead": ["A supply contract built on your monthly usage, delivered on an agreed schedule.", "عقد توريد على أساس استهلاكك الشهري، بتسليم حسب جدول متفق عليه."],
+    "about": ["Wound dressings, eye patches and non-woven items for private hospitals in every governorate of Egypt: a supply contract built on your monthly usage, delivered on an agreed schedule.", "غيارات الجروح وأغطية العين والنون ووفن للمستشفيات الخاصة في كل محافظات مصر: عقد توريد على أساس استهلاكك الشهري، بتسليم حسب جدول متفق عليه."],
+    "photo": "img/cut/right-pro-10x35.webp",
+    "alt": ["The 10 × 35 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 10 × 35 سم مع علبته وعبوته"],
+    "points": [
+      { "name": ["A supply contract", "عقد توريد"], "text": ["Share your monthly usage, and we quote against it.", "شاركنا استهلاكك الشهري، ونقدّم لك العرض على أساسه."] },
+      { "name": ["For theatres and wards", "للعمليات والأقسام"], "text": ["Adhesive dressings in five sizes, absorbent dressings in three, and the eye patch.", "غيار لاصق بخمسة مقاسات، وغيار عالي الامتصاص بثلاثة، وغطاء العين."] },
+      { "name": ["Your supplier file", "ملف المورد"], "text": ["Copies of our licences and certificates on request, and you are welcome to visit the factory.", "نسخ التراخيص والشهادات عند الطلب، ونرحب بزيارتك للمصنع."] }
     ]
   },
   {
-    "slug": "services/government",
-    "title": ["Tenders and public buyers", "المناقصات والجهات الحكومية"],
-    "lead": ["Government and military hospitals, tenders and health programmes.", "المستشفيات الحكومية والعسكرية، والمناقصات، والبرامج الصحية."],
-    "items": [
-      {
-        "id": "tenders",
-        "name": ["Tenders", "المناقصات"],
-        "desc": ["Items and documents prepared to the tender specification.", "الأصناف والمستندات وفق كراسة الشروط."]
-      },
-      {
-        "id": "public-hospitals",
-        "name": ["Government and military hospitals", "المستشفيات الحكومية والعسكرية"],
-        "desc": ["Supply under each buyer's own procurement terms.", "التوريد وفق شروط الشراء لدى كل جهة."]
-      },
-      {
-        "id": "programmes",
-        "name": ["Health and relief programmes", "البرامج الصحية والإغاثية"],
-        "desc": ["Quantities and delivery dates planned with the programme team.", "كميات ومواعيد تسليم نخططها مع فريق البرنامج."]
-      }
+    "id": "clinics", "as": "clinic", "icon": "clinic", "steps": "small",
+    "name": ["Clinics and medical centres", "العيادات والمراكز الطبية"],
+    "title": ["Supplies for clinics and medical centres", "نورّد للعيادات والمراكز الطبية"],
+    "lead": ["By the box, in quantities that suit daily use.", "بالعلبة، وبكميات تناسب الاستهلاك اليومي."],
+    "about": ["Dressings, swabs and non-woven fabric for clinics and medical centres in every governorate of Egypt, by the box, in quantities that suit daily use.", "غيارات وسواب وثوب نون ووفن للعيادات والمراكز الطبية في كل محافظات مصر، بالعلبة وبكميات تناسب الاستهلاك اليومي."],
+    "photo": "img/cut/right-pro-6x8.webp",
+    "alt": ["The 6 × 8 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 6 × 8 سم مع علبته وعبوته"],
+    "points": [
+      { "name": ["Boxes that suit a clinic", "علب تناسب العيادة"], "text": ["Adhesive dressings in boxes of 20, or 75 for the 6 × 8 cm size.", "الغيار اللاصق في علب 20 قطعة، أو 75 قطعة لمقاس 6 × 8 سم."] },
+      { "name": ["For the examination room", "لغرفة الكشف"], "text": ["Dressings for minor wounds, swabs for cleaning, and non-woven fabric for the couch.", "غيار للجروح البسيطة، وسواب للتنظيف، وثوب نون ووفن لفرش السرير."] },
+      { "name": ["Someone in your region", "متابعة من منطقتك"], "text": ["Your region’s sales manager handles the quotation and the delivery.", "مدير مبيعات منطقتك يتولى معك عرض السعر والتسليم."] }
     ]
   },
   {
-    "slug": "services/partners",
-    "title": ["Traders and distributors", "التجار والموزعون"],
-    "lead": ["A wholesale price list, quantity discounts and private label.", "قائمة أسعار الجملة، وخصومات الكميات، والتصنيع بعلامتك."],
-    "items": [
-      {
-        "id": "distributors",
-        "name": ["Traders and distributors", "التجار والموزعون"],
-        "desc": ["A wholesale price list, with discounts on quantity and for cash payment.", "قائمة أسعار الجملة، مع خصومات على الكميات وخصم على الدفع النقدي."]
-      },
-      {
-        "id": "importers",
-        "name": ["Importers abroad", "المستوردون في الخارج"],
-        "page": "services/export",
-        "desc": ["Our products for your market, through the export department.", "منتجاتنا لسوقك، عبر قسم التصدير."]
-      },
-      {
-        "id": "oem",
-        "name": ["Private label", "التصنيع بعلامتك الخاصة"],
-        "page": "services/oem",
-        "desc": ["Your brand on products made in our factory.", "علامتك التجارية على منتجات من مصنعنا."]
-      }
+    "id": "pharmacies", "as": "pharmacy", "icon": "pharmacy", "prices": true, "steps": "small",
+    "name": ["Pharmacies", "الصيدليات"],
+    "title": ["Supplies for pharmacies", "نورّد للصيدليات"],
+    "lead": ["A price list for pharmacies, in every governorate.", "قائمة أسعار خاصة بالصيدليات، في كل المحافظات."],
+    "about": ["Right Pro dressings and eye patches for pharmacies in every governorate of Egypt, with a price list for pharmacies from your region’s sales manager.", "غيارات رايت برو وأغطية العين للصيدليات في كل محافظات مصر، بقائمة أسعار خاصة بالصيدليات من مدير مبيعات منطقتك."],
+    "photo": "img/cut/right-pro-10x12.webp",
+    "alt": ["The 10 × 12 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 10 × 12 سم مع علبته وعبوته"],
+    "points": [
+      { "name": ["The pharmacy price list", "قائمة أسعار الصيدليات"], "text": ["Ask for it in the order form, and your region’s sales manager sends it.", "اطلبها من نموذج الطلب، ويرسلها لك مدير مبيعات منطقتك."] },
+      { "name": ["Clearly labelled boxes", "علب واضحة البيانات"], "text": ["Name, size and pieces on every box, in Arabic and English.", "الاسم والمقاس وعدد القطع على كل علبة، بالعربية والإنجليزية."] },
+      { "name": ["Dates on every pouch", "تاريخ على كل عبوة"], "text": ["Each piece is in a pouch of its own, printed with its production and expiry dates.", "كل قطعة في عبوة مستقلة، عليها تاريخ الإنتاج والانتهاء."] }
+    ]
+  },
+  {
+    "id": "tenders", "as": "public", "icon": "tender", "samples": true, "steps": "hospital",
+    "name": ["Government hospitals and tenders", "المستشفيات الحكومية والمناقصات"],
+    "title": ["Supplies for government hospitals and tenders", "نورّد للمستشفيات الحكومية والمناقصات"],
+    "lead": ["The items and documents the specification asks for.", "بالأصناف والمستندات التي تطلبها كراسة الشروط."],
+    "about": ["Tenders, government and military hospitals, and health programmes: items and documents prepared to each specification, from a company with its own factory in Egypt.", "المناقصات والمستشفيات الحكومية والعسكرية والبرامج الصحية: أصناف ومستندات وفق كراسة الشروط لكل جهة، من شركة لها مصنعها في مصر."],
+    "photo": "img/cut/right-pro-10x25.webp",
+    "alt": ["The 10 × 25 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 10 × 25 سم مع علبته وعبوته"],
+    "points": [
+      { "id": "specification", "name": ["Tenders", "المناقصات"], "text": ["We take part with the items and documents each specification asks for.", "نتقدم للمناقصات بالأصناف والمستندات التي تطلبها كراسة الشروط."] },
+      { "name": ["The tender file", "ملف المناقصة"], "text": ["Samples of the items, with copies of our licences and certificates.", "عينات من الأصناف، ومعها نسخ التراخيص والشهادات."] },
+      { "id": "public-hospitals", "name": ["Government and military hospitals", "المستشفيات الحكومية والعسكرية"], "text": ["Supply under each buyer’s own procurement terms.", "التوريد وفق شروط الشراء لدى كل جهة."] },
+      { "id": "programmes", "name": ["Health and relief programmes", "البرامج الصحية والإغاثية"], "text": ["Quantities and delivery dates planned with the programme team.", "كميات ومواعيد تسليم نخططها مع فريق البرنامج."] }
+    ]
+  },
+  {
+    "id": "traders", "as": "trader", "icon": "trader", "prices": true, "steps": "trader",
+    "name": ["Traders and distributors", "التجار والموزعون"],
+    "title": ["Wholesale for traders and distributors", "نورّد للتجار والموزعين"],
+    "lead": ["The wholesale price list, with discounts on quantity and for cash.", "قائمة أسعار الجملة، مع خصومات على الكميات وعلى الدفع النقدي."],
+    "about": ["A wholesale price list with discounts on quantity and for cash payment for traders and distributors in Egypt, an export department for importers abroad, and private label.", "قائمة أسعار الجملة مع خصومات على الكميات وعلى الدفع النقدي للتجار والموزعين في مصر، وقسم تصدير للمستوردين في الخارج، والتصنيع بعلامتك الخاصة."],
+    "photo": "img/cut/right-pro.webp",
+    "alt": ["The 10 × 18 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 10 × 18 سم مع علبته وعبوته"],
+    "points": [
+      { "id": "distributors", "name": ["Wholesale prices", "أسعار الجملة"], "text": ["The price per box and the boxes in every carton. Your region’s sales manager sends the list.", "سعر العلبة وعدد العلب في كل كرتونة. يرسل لك القائمة مدير مبيعات منطقتك."] },
+      { "id": "importers", "name": ["Outside Egypt", "خارج مصر"], "text": ["Our export department serves distributors abroad.", "يخدم قسم التصدير الموزعين في الخارج."], "more": { "name": ["Export", "التصدير"], "path": "services/export" } },
+      { "id": "oem", "name": ["Private label", "التصنيع بعلامتك"], "text": ["Your brand on products from our factory.", "علامتك التجارية على منتجات من مصنعنا."], "more": { "name": ["How it works", "طريقة العمل"], "path": "services/oem" } }
     ]
   }
 ];
@@ -306,33 +356,12 @@ export const SERVICES: ServiceGroup[] = [
 /** Named clients scroll in the strip; groups of clients are listed in one line under it.
  *  Use a client's logo only with that client's approval, especially government and military bodies. */
 export const CLIENTS: Client[] = [
-  { "name": ["Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"], "logo": "img/clients/maadi.webp", "icon": "hospital" },
-  { "name": ["International Medical Center", "المركز الطبي العالمي"], "logo": "img/clients/imc.webp", "icon": "hospital" },
-  { "name": ["Military Production hospitals", "مستشفيات الإنتاج الحربي"], "logo": "img/clients/military-production.webp", "icon": "factory" },
-  { "name": ["Aman", "أمان"], "logo": "img/clients/aman.webp", "wordmark": true, "icon": "clinic" },
-  { "name": ["Egypt Assistance", "إيجيبت أسيستنس"], "logo": "img/clients/egypt-assistance.webp", "wordmark": true, "icon": "clinic" }
-];
-export const CLIENT_GROUPS: L = [
-  "Private hospitals, clinics, pharmacies and distributors in governorates across Egypt.",
-  "إلى جانب مستشفيات خاصة وعيادات وصيدليات وتجار في محافظات مصر المختلفة."
-];
-
-export const CATEGORIES: Category[] = [
-  {
-    "id": "wound",
-    "name": ["Wound care", "العناية بالجروح"],
-    "desc": ["Right Pro adhesive dressings and absorbent dressings, made in our factory.", "غيار رايت برو الطبي اللاصق والغيار عالي الامتصاص، من مصنعنا."]
-  },
-  {
-    "id": "eye",
-    "name": ["Eye care", "العناية بالعين"],
-    "desc": ["The Right Pro adhesive eye patch.", "غطاء العين اللاصق من رايت برو."]
-  },
-  {
-    "id": "nonwoven",
-    "name": ["Non-woven", "النون ووفن"],
-    "desc": ["Non-woven swabs and non-woven fabric, made in our factory.", "سواب نون ووفن وثوب نون ووفن، من مصنعنا."]
-  }
+  { "name": ["Maadi Armed Forces Medical Complex", "المجمع الطبي للقوات المسلحة بالمعادي"], "logo": "img/clients/maadi.webp" },
+  { "name": ["International Medical Center", "المركز الطبي العالمي"], "logo": "img/clients/imc.webp" },
+  { "name": ["El Ezaby Pharmacy", "صيدليات العزبي"], "logo": "img/clients/elezaby.webp", "wordmark": true },
+  { "name": ["Military Production hospitals", "مستشفيات الإنتاج الحربي"], "logo": "img/clients/military-production.webp" },
+  { "name": ["Aman", "أمان"], "logo": "img/clients/aman.webp", "wordmark": true },
+  { "name": ["Egypt Assistance", "إيجيبت أسيستنس"], "logo": "img/clients/egypt-assistance.webp", "wordmark": true }
 ];
 
 export const PRODUCTS: Product[] = [
@@ -347,6 +376,7 @@ export const PRODUCTS: Product[] = [
     "short": ["Five sizes, from 6 × 8 to 10 × 35 cm", "خمسة مقاسات، من 6 × 8 حتى 10 × 35 سم"],
     "desc": ["Non-woven fabric adhesive dressing with an absorbent pad that does not stick to the wound.", "غيار لاصق من القماش غير المنسوج، بوسادة ماصّة لا تلتصق بالجرح."],
     "img": "img/products/set-rp-10x18.webp",
+    "cut": "img/cut/right-pro.webp",
     "bg": "#E1F1E7",
     "sizes": [
       { "key": "6x8", "w": 6, "h": 8, "pcs": 75, "carton": 18, "set": "img/products/set-rp-6x8.webp" },
@@ -377,7 +407,8 @@ export const PRODUCTS: Product[] = [
     "name": ["Absorbent Dressing", "غيار عالي الامتصاص غير لاصق"],
     "short": ["Three sizes, from 10 × 10 to 15 × 25 cm", "ثلاثة مقاسات، من 10 × 10 حتى 15 × 25 سم"],
     "desc": ["Soft absorbent dressing without adhesive, held in place with a bandage or tape.", "غيار ماصّ ناعم غير لاصق للعناية بالجروح، يُثبَّت بالرباط أو البلاستر."],
-    "img": "img/products/set-pad-10x20.webp",
+    "img": "img/products/set-pad-10x10.webp",
+    "cut": "img/cut/pads.webp",
     "bg": "#DDEAE3",
     "sizes": [
       { "key": "10x10", "w": 10, "h": 10, "pcs": 25, "carton": 40, "set": "img/products/set-pad-10x10.webp" },
@@ -406,13 +437,14 @@ export const PRODUCTS: Product[] = [
     "pcs": 40,
     "carton": 45,
     "variants": [
-      { "key": "adult", "label": ["Adult", "للكبار"], "pcs": 40, "carton": 45, "img": "img/products/set-eye.webp" },
-      { "key": "child", "label": ["Child", "للأطفال"], "pcs": 40, "carton": 45, "img": "img/products/set-eye-child.webp" }
+      { "key": "adult", "label": ["Adult", "للكبار"], "pcs": 40, "carton": 45, "img": "img/products/set-eye.webp", "cut": "img/cut/eye-pad.webp" },
+      { "key": "child", "label": ["Child", "للأطفال"], "pcs": 40, "carton": 45, "img": "img/products/set-eye-child.webp", "cut": "img/cut/eye-child.webp" }
     ],
     "name": ["Eye Patch", "غطاء عين لاصق"],
     "short": ["Adult and child. Box of 40, carton of 45 boxes", "للكبار وللأطفال. علبة 40 قطعة، وكرتونة 45 علبة"],
     "desc": ["Oval adhesive eye patch with a soft absorbent pad in the centre.", "غطاء عين بيضاوي لاصق، بوسادة ماصّة ناعمة في المنتصف."],
     "img": "img/products/set-eye.webp",
+    "cut": "img/cut/eye-pad.webp",
     "bg": "#FCECDD",
     "uses": [
       ["Covering the eye after eye surgery", "تغطية العين بعد عمليات العيون"],
@@ -434,14 +466,15 @@ export const PRODUCTS: Product[] = [
     "id": "swab",
     "cat": "nonwoven",
     "made": true,
-    "badge": ["Pack of 100", "عبوة 100 قطعة"],
+    "badge": ["10 × 10 cm, 4-ply", "10 × 10 سم، 4 طبقات"],
     "unit": "pack",
     "pcs": 100,
     "name": ["Non-woven Swab", "سواب نون ووفن"],
     "short": ["10 × 10 cm, 4-ply, pack of 100", "10 × 10 سم، 4 طبقات، عبوة 100 قطعة"],
     "desc": ["Non-woven swabs, 10 × 10 cm, four layers, without X-ray thread.", "سواب من النون ووفن، مقاس 10 × 10 سم، 4 طبقات، بدون مظهر."],
-    "img": "img/products/swab.webp",
-    "bg": "#E4ECE8",
+    "img": "img/cut/swab.webp",
+    "cut": "img/cut/swab.webp",
+    "bg": "#EAF3EE",
     "uses": [
       ["Cleaning and covering wounds during dressing changes", "تنظيف الجروح وتغطيتها أثناء تغيير الغيار"],
       ["Clinics, emergency rooms and wards", "العيادات والطوارئ والأقسام"],
@@ -454,7 +487,7 @@ export const PRODUCTS: Product[] = [
       [["X-ray thread", "المظهر"], ["Without", "بدون مظهر"]],
       [["Pack", "العبوة"], ["100 pieces", "100 قطعة"]]
     ],
-    "white": true
+    "whole": true
   },
   {
     "id": "fabric-roll",
@@ -465,8 +498,9 @@ export const PRODUCTS: Product[] = [
     "name": ["Non-woven Fabric Bolt", "ثوب نون ووفن"],
     "short": ["1 m wide", "بعرض 1 متر"],
     "desc": ["White non-woven fabric, 1 m wide.", "قماش نون ووفن أبيض، بعرض 1 متر."],
-    "img": "img/products/fabric-roll.webp",
-    "bg": "#E4ECE8",
+    "img": "img/cut/fabric-roll.webp",
+    "cut": "img/cut/fabric-roll.webp",
+    "bg": "#EAF3EE",
     "uses": [
       ["Covering examination couches and treatment beds", "فرش أسرّة الكشف وأسرّة العلاج"],
       ["Making single-use sheets and covers", "تصنيع الملايات والأغطية التي تُستخدم مرة واحدة"],
@@ -474,13 +508,13 @@ export const PRODUCTS: Product[] = [
     ],
     "benefits": [
       ["1 m wide, enough to cover an examination couch", "عرض 1 متر يكفي لفرش سرير الكشف"],
-      ["Cut to the length you need", "تقصّ منه الطول اللي تحتاجه"],
+      ["Cut to the length you need", "تقصّ منه الطول الذي تحتاجه"],
       ["Single use, nothing to wash", "يُستخدم مرة واحدة، فلا يحتاج غسيلًا"]
     ],
     "spec": [
       [["Width", "العرض"], ["1 m", "1 متر"]]
     ],
-    "white": true
+    "whole": true
   }
 ];
 
@@ -503,12 +537,3 @@ export const ORDER_GROUPS: OrderGroup[] = PRODUCTS.map((p) => {
   }
   return { product: p, unit: p.unit, rows };
 });
-
-/** The first form row of each product, for single "add to request" links. */
-export const ORDER_ROW: Record<string, string> = Object.fromEntries(ORDER_GROUPS.map((g) => [g.product.id, g.rows[0].id]));
-
-/** What the factory makes: [products, items]. */
-export const MADE_COUNTS: readonly [number, number] = [
-  ORDER_GROUPS.filter((g) => g.product.made).length,
-  ORDER_GROUPS.filter((g) => g.product.made).reduce((n, g) => n + g.rows.length, 0),
-];

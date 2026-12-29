@@ -4,7 +4,7 @@
 
 **Who we are, in one line:** An Egyptian medical supplies company that brings manufacturing, supply, import and export under one management. / شركة مصرية للمستلزمات الطبية تجمع التصنيع والتوريد والاستيراد والتصدير تحت إدارة واحدة.
 
-**Naming (Omar, 11 Dec 2026):** the official name «مجموعة 3MA للمستلزمات الطبية» stays in titles, the hero kicker, the footer and the brand. In running text write «3MA» (أنشطة 3MA، مصنع 3MA بمحافظة المنوفية), and «شركة مصرية للمستلزمات الطبية» when a sentence needs a description. Don't repeat «المجموعة».
+**Naming (Omar, 11 Dec 2026):** the official name «مجموعة 3MA للمستلزمات الطبية» stays in titles, the footer and the brand, and it is the headline of the home page (Omar, 29 Dec 2026). In running text write «3MA» (أنشطة 3MA، مصنع 3MA), and «شركة مصرية للمستلزمات الطبية» when a sentence needs a description. Don't repeat «المجموعة».
 
 ## Where the tone comes from
 

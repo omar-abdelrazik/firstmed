@@ -1,6 +1,6 @@
 // After "next build": completes out/ for a plain file host.
 //  - 404.html and en/404.html: the "page not found" page in each language
-//  - _redirects: the addresses of the old static site (".html", and Arabic under /ar), to the same page here
+//  - _redirects: the addresses of the old static site (".html", and Arabic under /ar), to the same page here, and pages that moved
 //  - _headers: long caching for files whose name changes with their content, and security headers
 import { existsSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,7 +30,9 @@ const old = paths.flatMap((p) => {
   const en = p ? `/en/${p}` : "/en";
   return [`/${file} /${p} 301`, `/en/${file} ${en} 301`, `/ar/${file} /${p} 301`];
 });
+const moved = [...src.matchAll(/\{ from: "([^"]+)", to: "([^"]+)" \}/g)].flatMap(([, from, to]) => ["", ".html"].flatMap((end) => [`/${from}${end} /${to} 301`, `/en/${from}${end} /en/${to} 301`, `/ar/${from}${end} /${to} 301`]));
 writeFileSync(join(out, "_redirects"), [
+  ...moved,
   ...old,
   "/ar / 301",
   "/ar/* /:splat 301",
@@ -47,4 +49,4 @@ writeFileSync(join(out, "_headers"), [
   "/_img/*", "  Cache-Control: public, max-age=604800",
   "/assets/img/*", "  Cache-Control: public, max-age=604800",
 ].join("\n") + "\n");
-console.log(`export: ${paths.length * 2} pages, ${old.length + 2} redirects`);
+console.log(`export: ${paths.length * 2} pages, ${old.length + moved.length + 2} redirects`);

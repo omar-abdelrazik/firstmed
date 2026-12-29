@@ -18,7 +18,7 @@ export const siteMetadata: Metadata = {
   },
 };
 
-export const siteViewport: Viewport = { themeColor: "#061816" };
+export const siteViewport: Viewport = { themeColor: "#F5F8F6" };
 
 /** Title, description, canonical address, the other language, and the link preview for one page. */
 export function pageMetadata(lang: Lang, path: string, { title, description }: PageMeta): Metadata {
@@ -55,7 +55,8 @@ export const organizationJsonLd = () => ({
   url: SITE_URL + "/",
   logo: SITE_URL + "/assets/img/brand/3ma-logo.png",
   foundingDate: BRAND.founded,
-  address: { "@type": "PostalAddress", addressRegion: "Menoufia", addressCountry: "EG" },
+  identifier: { "@type": "PropertyValue", name: "Commercial Register, Egypt", value: "42989" },
+  address: { "@type": "PostalAddress", addressLocality: "6th of October City", addressRegion: "Giza", addressCountry: "EG" },
   ...(CONTACT.email ? { email: CONTACT.email } : {}),
   contactPoint: [
     ...REGIONS.map((r) => ({

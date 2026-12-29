@@ -1,102 +1,38 @@
 "use client";
-import Link from "next/link";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { Img, SHOW } from "./Img";
-import { addHref, type Lang } from "@/lib/i18n";
+import type { GroupView } from "@/lib/items";
+import { i18n, type Lang } from "@/lib/i18n";
 
-/** One size, with every line the chart shows for it already written in the page's language. */
-export interface SizeView {
-  key: string; w: number; h: number;
-  /** catalogue photo of the box, pouch and piece */
-  img: string; alt: string;
-  /** flattened photo of the piece itself (absorbent dressings) */
-  piece?: string;
-  label: string; size: string; pack: string; carton: string; boxn: string; cartonn: string;
-}
+export type Drawn = "right-pro" | "pads";
+export const isDrawn = (id: string): id is Drawn => id === "right-pro" || id === "pads";
+/** "10x18" out of "right-pro:10x18" */
+const sizeOf = (id: string) => id.split(":")[1].split("x").map(Number) as [number, number];
 
-export interface ChartText {
-  chart: string; cm: string; size: string; box: string; carton: string; add: string; details: string; detailsHref: string;
-  line?: string; name?: string; desc?: string;
-}
-
-/**
- * Sizes of one product drawn to scale, 1 cm the same length in every chart.
- * kind 'rp': adhesive dressings drawn; 'pad': absorbent dressings as flattened real photos.
- * Choosing a size swaps the catalogue photo and the box and carton lines.
- */
-export function SizeChart({ lang, product, kind, catalog, start, bg, sizes, text, children }: {
-  lang: Lang; product: string; kind: "rp" | "pad"; catalog: boolean; start: string; bg: string;
-  sizes: SizeView[]; text: ChartText; children?: ReactNode;
-}) {
-  const [key, setKey] = useState(start);
-  const sel = sizes.find((z) => z.key === key) ?? sizes[0];
-  const rmax = kind === "rp" ? 35 : 25;
-  const add = addHref(lang, `${product}:${sel.key}`);
-  const photo = (
-    <div className="rp-photo" style={{ "--bg": bg } as CSSProperties}>
-      <Img src={sel.img} alt={sel.alt} show={SHOW.wide} />
-    </div>
-  );
-
-  const chart = (
-    <div className={kind === "pad" ? "rp-chart rp-chart--center" : "rp-chart"} style={{ "--rmax": rmax } as CSSProperties}
-         role="group" aria-label={text.chart}>
-      <div className="ruler" aria-hidden="true">
-        <span className="ruler-unit">{text.cm}</span>
-        <span className="ruler-scale">
-          {Array.from({ length: rmax / 5 + 1 }, (_, i) => i * 5).map((n) => <i key={n} style={{ "--n": n } as CSSProperties}>{n}</i>)}
-        </span>
-      </div>
-      {sizes.map((z) => {
-        const b = z.w === 6 ? 14 : 24;
+/** A product's sizes side by side on one line, drawn to one scale: the adhesive dressing as a drawing, the absorbent one from its own photos. Touch one to choose it. */
+export function SizeChart({ lang, g, at, onPick }: { lang: Lang; g: GroupView; at: string; onPick: (id: string) => void }) {
+  const { t } = i18n(lang), all = g.rows.map((r) => ({ r, s: sizeOf(r.id) })), tall = Math.max(...all.map(({ s }) => s[1])), wide = Math.max(...all.map(({ s }) => s[0]));
+  return (
+    <div className="chart" style={{ "--tall": tall, "--wide": wide, "--n": all.length } as CSSProperties} role="group" aria-label={g.name + t(", sizes", "، المقاسات")}>
+      <div className="ruler" aria-hidden="true">{Array.from({ length: Math.floor(tall / 10) + 1 }, (_, i) => <i key={i} style={{ "--at": i * 10 } as CSSProperties}>{i * 10}</i>)}</div>
+      {all.map(({ r, s: [w, h] }) => {
+        const edge = w < 10 ? 14 : 24;
         return (
-          <button key={z.key} type="button" className={kind === "pad" ? "dressing dressing--pad" : "dressing"} data-key={z.key}
-                  style={{ "--w": z.w, "--h": z.h } as CSSProperties} aria-pressed={z.key === sel.key} aria-label={z.label}
-                  onClick={() => setKey(z.key)}>
-            {kind === "rp" ? (
-              <svg viewBox={`0 0 ${z.w * 10} ${z.h * 10}`} aria-hidden="true" focusable="false">
-                <rect className="d-edge" width={z.w * 10} height={z.h * 10} rx="8" fill="url(#fm-nonwoven)" />
-                <rect x={b} y={b} width={z.w * 10 - 2 * b} height={z.h * 10 - 2 * b} rx="3" fill="url(#fm-pad)" stroke="#E2E8E4" strokeWidth=".8" />
-              </svg>
-            ) : (
-              <Img src={z.piece!} alt="" show={SHOW.piece} />
+          <button type="button" key={r.id} className="piece" aria-pressed={r.id === at} aria-label={`${r.size}${t(", ", "، ")}${r.pack}`} style={{ "--w": w, "--h": h } as CSSProperties} onClick={() => onPick(r.id)}>
+            {g.id === "pads" ? <Img src={`img/products/pad-${w}x${h}.webp`} alt="" show={SHOW.piece} /> : (
+              <svg viewBox={`0 0 ${w * 10} ${h * 10}`} aria-hidden="true"><rect width={w * 10} height={h * 10} rx="8" fill="url(#weave)" /><rect x={edge} y={edge} width={w * 10 - 2 * edge} height={h * 10 - 2 * edge} rx="4" fill="url(#pad)" stroke="#E2E8E4" /></svg>
             )}
-            <span className="dressing-label">{`${z.w}\u202f×\u202f${z.h}`}</span>
+            <span>{`${w}\u202f×\u202f${h}`}</span>
           </button>
         );
       })}
     </div>
   );
-
-  return (
-    <div className={`rp${catalog ? " rp--catalog" : ""}${kind === "pad" && catalog ? " rp--flip" : ""}`} data-product={product}>
-      {catalog ? <div className="rp-stage">{chart}{photo}</div> : chart}
-      <div className="rp-info">
-        {catalog ? (
-          <>
-            <p className="line-tag">{text.line}</p>
-            <h3 id={`${product}-title`}>{text.name}</h3>
-            <p>{text.desc}</p>
-            <table className="spec spec--size"><tbody>
-              <tr><th scope="row">{text.size}</th><td data-bind="size">{sel.size}</td></tr>
-              <tr><th scope="row">{text.box}</th><td data-bind="boxn">{sel.boxn}</td></tr>
-              <tr><th scope="row">{text.carton}</th><td data-bind="cartonn">{sel.cartonn}</td></tr>
-            </tbody></table>
-            {children}
-            <Link className="btn btn--line" href={add}>{text.add}</Link>
-          </>
-        ) : (
-          <>
-            {photo}
-            <p className="rp-size"><span data-bind="size">{sel.size}</span></p>
-            <p className="rp-pack"><span data-bind="pack">{sel.pack}</span><br /><span data-bind="carton">{sel.carton}</span></p>
-            <div className="actions">
-              <Link className="btn btn--primary" href={add}>{text.add}</Link>
-              <Link className="btn btn--ghost" href={text.detailsHref}>{text.details}</Link>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
 }
+/** The fabric and the pad every drawn dressing is filled with, once per page. */
+export const ChartPaint = () => (
+  <svg className="paint" aria-hidden="true"><defs>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#FCFDFC" /><circle cx="1" cy="1" r=".7" fill="#E3EAE6" /><circle cx="3" cy="3" r=".7" fill="#E3EAE6" /></pattern>
+    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#EDF2EF" /></linearGradient>
+  </defs></svg>
+);
