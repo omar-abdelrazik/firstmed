@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Icon } from "./Icon";
 import { Img, SHOW } from "./Img";
-import { ACTIVITIES, BUYERS, ORDER_GROUPS, PRODUCTS, STEPS, type L, type OrderGroup, type Way } from "@/lib/data";
+import { ACTIVITIES, BUYERS, ORDER_GROUPS, PRODUCTS, STEPS, type L, type OrderGroup, type Product, type Way } from "@/lib/data";
 import { fmt, i18n, type Lang } from "@/lib/i18n";
-import { ORDER, SERVICES } from "@/lib/nav";
+import { asks, SERVICES } from "@/lib/nav";
 
 /** The top of an inner page: the way back when it sits under another, its name, and one line. `plain` leaves out the green behind it. */
 export const Head = ({ title, lead, back, plain, children }: { title: string; lead?: ReactNode; back?: [string, string]; plain?: boolean; children?: ReactNode }) => (
@@ -50,15 +50,16 @@ export function Tiles({ lang, not, most }: { lang: Lang; not?: string; most?: nu
   );
 }
 
-/** What a box and a carton hold, item by item: the numbers a buyer plans an order with. On a phone the whole range folds, one line for each product. */
+/** What a box and a carton hold, item by item: the numbers a buyer plans an order with. Each product stands under its own name, on its own shade, with a dot in the colour of its box. On a phone the whole range folds, one line for each product. */
 export function PackTable({ lang, only }: { lang: Lang; only?: string }) {
   const { t, tt } = i18n(lang), list = ORDER_GROUPS.filter((g) => !only || g.product.id === only);
   const head = <thead><tr><th scope="col">{t("Size", "المقاس")}</th><th scope="col">{t("Pieces per box", "القطع في العلبة")}</th><th scope="col">{t("Boxes per carton", "العلب في الكرتونة")}</th><th scope="col" className="only-wide">{t("Pieces per carton", "القطع في الكرتونة")}</th></tr></thead>;
+  const name = (p: Product) => <span className="pack-name"><i style={{ "--dot": p.dot } as CSSProperties} />{tt(p.name)}</span>;
   const rows = (g: OrderGroup) => g.rows.map((r) => <tr key={r.id}><th scope="row">{tt(r.label)}</th><td>{r.pcs ?? t("By the bolt", "بالثوب")}</td><td>{r.carton ?? t("On request", "حسب الطلب")}</td><td className="only-wide">{r.pcs && r.carton ? fmt(r.pcs * r.carton) : ""}</td></tr>);
   return (
     <>
-      {!only && <div className="card folds only-phone">{list.map((g) => <details key={g.product.id}><summary>{tt(g.product.name)}<Icon name="plus" size={18} /></summary><table className="packs">{head}<tbody>{rows(g)}</tbody></table></details>)}</div>}
-      <div className={only ? "card table-card" : "card table-card only-wide"}><table className="packs">{head}{list.map((g) => <tbody key={g.product.id}>{!only && <tr className="group"><th scope="rowgroup" colSpan={4}>{tt(g.product.name)}</th></tr>}{rows(g)}</tbody>)}</table></div>
+      {!only && <div className="card folds only-phone">{list.map((g) => <details key={g.product.id}><summary>{name(g.product)}<Icon name="plus" size={18} /></summary><table className="packs">{head}<tbody>{rows(g)}</tbody></table></details>)}</div>}
+      <div className={only ? "card table-card" : "card table-card only-wide"}><table className="packs">{head}{list.map((g) => <tbody key={g.product.id}>{!only && <tr className="group" style={{ "--bg": g.product.bg } as CSSProperties}><th scope="rowgroup" colSpan={4}>{name(g.product)}</th></tr>}{rows(g)}</tbody>)}</table></div>
     </>
   );
 }
@@ -85,7 +86,7 @@ export const Steps = ({ lang, of = "order", ask }: { lang: Lang; of?: Way; ask?:
       <Part id="steps" title={of === "hospital" ? t("How supply works", "خطوات التوريد") : t("How to order", "خطوات الطلب")}>
         <ol className="card pad steps">{STEPS[of].map(([name, text]) => <li key={name[0]}><strong>{tt(name)}</strong><p>{tt(text)}</p></li>)}</ol>
       </Part>
-      {ask && <div className="wrap end-act"><Link className="btn warm" href={link(ORDER)}>{tt(ask)}</Link></div>}
+      {ask && <div className="wrap end-act"><Link className="btn main big" href={link(asks(ask))}>{tt(ask)}</Link></div>}
     </>
   );
 };

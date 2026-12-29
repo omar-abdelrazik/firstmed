@@ -22,7 +22,7 @@ export const meta = (lang: Lang): PageMeta => {
 /** The products that pass in the hero: the whole range, then each one with its box, its pouch and the piece itself. */
 function shown(lang: Lang): Shown[] {
   const { t, tt, link } = i18n(lang);
-  const one = (id: string, alt: string): Shown => { const p = PRODUCTS.find((x) => x.id === id)!; return { img: p.cut, alt, name: p.line ? `${tt(p.line)} ${tt(p.name)}` : tt(p.name), href: link(`products/${id}`) }; };
+  const one = (id: string, alt: string): Shown => { const p = PRODUCTS.find((x) => x.id === id)!; return { img: p.cut, alt, name: tt(p.name), href: link(`products/${id}`) }; };
   return [
     { img: "img/hero/range.webp", alt: t("The Right Pro range in its boxes: adhesive dressings, absorbent dressings and the eye patch", "منتجات رايت برو في علبها: الغيار الطبي اللاصق والغيار عالي الامتصاص وغطاء العين"), name: t("The Right Pro range", "منتجات رايت برو"), href: link("products") },
     one("right-pro", t("The adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مع علبته وعبوته")),
@@ -41,7 +41,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <Hero lang={lang} items={shown(lang)}>
         <h1>{tt(BRAND.name)}</h1>
         <p>{t("We keep healthcare supplied: manufacturing, supply, import and export.", "نؤمّن احتياجات القطاع الصحي: تصنيع وتوريد واستيراد وتصدير.")}</p>
-        <div className="acts"><Link className="btn warm" href={link(ORDER)}>{tt(QUOTE)}</Link><Link className="btn" href={link("products")}>{t("Products", "المنتجات")}</Link></div>
+        <div className="acts"><Link className="btn main big" href={link(ORDER)}>{tt(QUOTE)}</Link><Link className="btn" href={link("products")}>{t("Products", "المنتجات")}</Link></div>
       </Hero>
 
       <Clients lang={lang} />

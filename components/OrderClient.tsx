@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Field, Stepper, Units } from "./fields";
 import { Icon } from "./Icon";
 import { Img, SHOW } from "./Img";
 import { Done, Failed, PersonFields, SendButton, usePerson } from "./person";
 import { Sheet } from "./Sheet";
-import { basket, useBasket } from "@/lib/basket";
+import { baskets } from "@/lib/basket";
 import { i18n, type Lang } from "@/lib/i18n";
 import type { AnswerView, GroupView, ItemView, PlaceView } from "@/lib/items";
-import { reader, startsAs, still, triesFirst } from "@/lib/send";
+import { triesFirst } from "@/lib/send";
 import { count, type Unit, whole } from "@/lib/words";
 
 interface Line { g: GroupView; row: ItemView; n: number; u: Unit }
@@ -17,17 +17,19 @@ interface Line { g: GroupView; row: ItemView; n: number; u: Unit }
 const SECOND = "#details";
 
 export function OrderClient({ lang, mode, groups, places, people }: { lang: Lang; mode: "supply" | "export"; groups: GroupView[]; places: PlaceView[]; people: AnswerView[] }) {
-  const { t, ar, link } = i18n(lang), abroad = mode === "export", b = useBasket(), p = usePerson({ lang, abroad, places, people });
-  const kind = useSyncExternalStore(still, reader, () => ""), starts = (r: ItemView): Unit => (abroad ? r.unit : startsAs(kind, r));
+  const { t, ar, link } = i18n(lang), abroad = mode === "export", basket = baskets[mode], b = basket.useAll(), p = usePerson({ lang, abroad, places, people });
+  /* everything starts by the carton, except for whoever pressed "Request samples" */
+  const [tries, setTries] = useState(false), starts = (r: ItemView): Unit => (tries ? "sample" : r.unit);
   const [step, setStep] = useState<1 | 2>(1), [open, setOpen] = useState<string | null>(null), [note, setNote] = useState<string | null>(null), [bought, setBought] = useState<Line[]>([]);
   const lines: Line[] = groups.flatMap((g) => g.rows.flatMap((row) => (b.items[row.id] ? [{ g, row, n: b.items[row.id].n, u: b.items[row.id].u }] : [])));
   const text = b.other.trim(), something = lines.length > 0 || !!text || b.prices, nothing = something ? undefined : t("Choose at least one item", "اختر صنفًا واحدًا على الأقل");
 
-  /* links from products and price lists arrive as ?add=right-pro:10x18, and from buyers who want the price list as ?prices=1; the phone's back button moves between the two steps */
+  /* links from products and price lists arrive as ?add=right-pro:10x18, from buyers who want the price list as ?prices=1, and from hospitals as ?samples=1; the phone's back button moves between the two steps */
   useEffect(() => {
-    const q = new URLSearchParams(location.search), ids = q.getAll("add").join(",").split(",").filter(Boolean), rows = groups.flatMap((g) => g.rows);
+    const q = new URLSearchParams(location.search), ids = q.getAll("add").join(",").split(",").filter(Boolean), rows = groups.flatMap((g) => g.rows), first = q.has("samples") && !abroad;
+    setTries(first);
     if (q.has("prices") && !abroad) basket.prices(true);
-    basket.add(rows.filter((r) => ids.includes(r.id)).map((r) => ({ id: r.id, u: starts(r) })));
+    basket.add(rows.filter((r) => ids.includes(r.id)).map((r) => ({ id: r.id, u: first ? "sample" : r.unit })));
     const back = () => setStep(location.hash === SECOND ? 2 : 1);
     back(); addEventListener("popstate", back);
     return () => removeEventListener("popstate", back);
@@ -103,8 +105,8 @@ export function OrderClient({ lang, mode, groups, places, people }: { lang: Lang
             <div className="card pad">
               <h2>{t("Your details", "بياناتك")}</h2>
               <PersonFields p={p} />
-              {/* a hospital that came another way chose cartons: its committee needs samples first, so they are one touch away */}
-              {!abroad && triesFirst(p.f.buyer) && lines.length > 0 && !samples && <p className="hint offer">{t("Would your committee like samples first?", "هل تحتاج اللجنة إلى عينات أولًا؟")} <button type="button" className="link" onClick={() => lines.forEach((l) => basket.put(l.row.id, 1, "sample"))}>{t("Send samples instead", "اطلبها عينات")}</button></p>}
+              {/* a hospital that came another way chose cartons: samples are one touch away */}
+              {!abroad && triesFirst(p.f.buyer) && lines.length > 0 && !samples && <p className="hint offer">{t("Would you like samples first?", "هل تريد عينات أولًا؟")} <button type="button" className="link" onClick={() => lines.forEach((l) => basket.put(l.row.id, 1, "sample"))}>{t("Send samples instead", "اطلبها عينات")}</button></p>}
               {samples ? <Field label={t("The quantities you need", "الكميات التي تحتاجها")} hint={t("Roughly, by the month or the year. The quotation is worked out on them.", "تقريبًا، بالشهر أو بالسنة. نحسب عرض السعر على أساسها.")}>{(a) => <textarea className="input" {...a} rows={2} maxLength={1000} value={note ?? ""} onChange={(e) => setNote(e.target.value)} placeholder={t("For example: 10 × 18 cm, 20 cartons a month", "مثال: 10 × 18 سم، 20 كرتونة شهريًا")} />}</Field>
                 : note === null ? <button type="button" className="link plus" onClick={() => setNote("")}><Icon name="plus" size={18} />{t("Add a note", "إضافة ملاحظة")}</button>
                 : <Field label={t("Notes", "ملاحظات")}>{(a) => <textarea className="input" {...a} rows={3} autoFocus maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("Delivery date, documents, contract", "موعد التسليم، المستندات، التعاقد")} />}</Field>}
@@ -117,7 +119,7 @@ export function OrderClient({ lang, mode, groups, places, people }: { lang: Lang
         <aside className="order-side">
           <div className="card pad">
             <h2>{t("Your order", "طلبك")}</h2>
-            {something ? <Lines lang={lang} lines={lines} extras={extras} /> : <p className="quiet">{t("Set a quantity or a sample beside any item.", "حدّد كمية أو عينة أمام أي صنف.")}</p>}
+            {something ? <Lines lang={lang} lines={lines} extras={extras} /> : <p className="quiet">{t("Press + beside the items you want.", "اضغط + أمام الأصناف التي تريدها.")}</p>}
             {p.wrong.items && <p className="wrong only-wide" role="alert">{p.wrong.items}</p>}
             <div className="only-wide">{button}{failed}</div>
           </div>

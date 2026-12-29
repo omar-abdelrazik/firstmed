@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Head, Part, Points, Tiles } from "@/components/blocks";
 import { Img, SHOW } from "@/components/Img";
+import { Licences } from "@/components/People";
 import { i18n, type Lang } from "@/lib/i18n";
 import { ORDER, QUOTE } from "@/lib/nav";
 import type { PageMeta } from "@/lib/seo";
@@ -32,14 +33,14 @@ export default function Manufacturing({ lang }: { lang: Lang }) {
         </div>
       </section>
       <Part id="range" title={t("What the factory makes", "ما ينتجه المصنع")} more={[t("Sizes and packing", "المقاسات والتعبئة"), link("products#packing")]}><Tiles lang={lang} /></Part>
-      <Part id="quality" title={t("Documents and visits", "المستندات والزيارات")}>
+      <Part id="quality" title={t("Work with the factory", "خدمات المصنع")}>
         <Points items={[
-          { name: t("Licences and certificates", "التراخيص والشهادات"), text: t("The factory is licensed by the Egyptian Drug Authority, holds an ISO 13485 certificate, and is in the industrial register. Copies of the licences and certificates are available on request, for tenders and supplier files.", "المصنع مرخص من هيئة الدواء المصرية، وحاصل على شهادة ISO 13485، ومقيّد في السجل الصناعي. ونسخ التراخيص والشهادات متاحة عند الطلب لملفات المناقصات واعتماد الموردين.") },
           { name: t("Visit the factory", "زيارة المصنع"), text: t("Hospitals and distributors assessing us as a supplier are welcome. Your region’s sales manager arranges the date.", "نرحب بزيارة المستشفيات والموزعين الذين يقيّموننا كمورّد، ويرتب مدير مبيعات منطقتك الموعد."), more: [t("Contact us", "تواصل معنا"), link("contact")] },
           { id: "private-label", name: t("Private label", "التصنيع بعلامتك"), text: t("Your brand on the pouch and the box, with the pack count your market needs.", "علامتك التجارية على العبوة والعلبة، وبعدد القطع الذي يحتاجه سوقك."), more: [t("How it works", "طريقة العمل"), link("services/oem")] },
         ]} />
       </Part>
-      <div className="wrap end-act"><Link className="btn warm" href={link(ORDER)}>{tt(QUOTE)}</Link></div>
+      <div className="wrap end-act"><Link className="btn main big" href={link(ORDER)}>{tt(QUOTE)}</Link></div>
+      <Licences lang={lang} />
     </>
   );
 }

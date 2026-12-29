@@ -3,19 +3,19 @@
 Bilingual website for 3MA Medical Supplies Group (مجموعة 3MA للمستلزمات الطبية), an Egyptian medical supplies group: manufacturing, supply, import and export.
 Built with Next.js (App Router, TypeScript). Arabic pages live at the root (the site opens in Arabic) and English pages under `/en`. Each language is written for its own reader, not translated.
 
-The look is the same calm system as the group's ERP, in the colours of the logo: a pale page, white cards, thin lines and light weights, lighter still on a phone, where everything is close together. Green (`#009A4E` in the logo, deeper where text stands on it) carries the brand; orange (`#F37023`, with white on it) is kept for ordering and for the size that was chosen. The home page opens on the logo's green, melting into the page, with the logo as a watermark; inner pages open on the same green at its palest. Nearly all visitors come on a phone, so every page is made for a phone first: four places and "More" in a bar at the bottom, details in sheets that rise from below, and an order form of two short steps. A laptop gets the same parts with more columns.
+The look is the same calm system as the group's ERP, in the colours of the logo: a pale page, white cards, thin lines and light weights, lighter still on a phone, where everything is close together. Green (`#009A4E` in the logo, deeper where text stands on it) carries the brand, and every button that moves an order on is the same deep green as the header's. Orange (`#F37023`) is kept for small marks: the size that was chosen, the product on show, how many items wait in the order. The home page opens on the logo's green, melting into the page, with the logo as a watermark; inner pages open on the same green at its palest. Nearly all visitors come on a phone, so every page is made for a phone first: four places and "More" in a bar at the bottom, details in sheets that rise from below, and an order form of two short steps. A laptop gets the same parts with more columns.
 
 ## Pages
 
 | Address (Arabic; English adds `/en`) | What it is for |
 |---|---|
-| `/` | The group's name and promise with the products passing one at a time, clients, products, the Right Pro sizes with the box, pouch and piece of each, and the way to everything else. |
+| `/` | The group's name and promise with the products passing one at a time and the clients right under them, all on the first screen; then the products, the Right Pro sizes with the box, pouch and piece of each, and the way to everything else. |
 | `/supply` | Supply, introduced: who we supply, a page for each. |
 | `/hospitals`, `/clinics`, `/pharmacies`, `/tenders`, `/traders` | One page for each kind of buyer, short enough to print in an advert: what we offer them, clients, products and the way from a first request to the delivery (`STEPS` in `lib/data.ts`). The form opens on their kind; pharmacies and traders can ask for their price list. |
-| `/manufacturing` | The factory, how each piece is packed and labelled, what it makes, documents and visits. |
-| `/services/supply` | The order form, first thing on the page. An item is taken by the carton, by the box, or as a sample to try. It starts as a sample for a hospital, a box for a pharmacy or a clinic, a carton for everyone else (`startsAs` in `lib/send.ts`). Samples ask for the quantities needed, because the quotation is worked out on them. The governorate decides which sales manager follows the order. |
+| `/manufacturing` | The factory, how each piece is packed and labelled, what it makes, visits and private label. |
+| `/services/supply` | The order form, first thing on the page. An item always starts as a carton, here and on every product, with the box and the sample beside it. Only the button «اطلب عينات» on the pages for hospitals and tenders opens the form with samples first (`?samples=1`, `asks` in `lib/nav.ts`). Samples ask for the quantities needed, because the quotation is worked out on them. The governorate decides which sales manager follows the order. |
 | `/services/import` | Importing items outside our range, and the import request form. |
-| `/services/export` | The export enquiry form, the export department's lines, and packing data. |
+| `/services/export` | The export enquiry form, the export department's lines, and packing data with each product on its own shade. The enquiry is an order of its own: what was chosen for Egypt never shows here, nor the other way round (`baskets` in `lib/basket.ts`). |
 | `/products` | The full range, and the sizes and packing of every item in one table. |
 | `/products/right-pro`, `/pads`, `/eye-pad`, `/swab`, `/fabric-roll` | One product: its sizes on one line, the box, pouch and piece of the size that is touched, what a carton holds, the button that adds it to the order, uses and benefits. |
 | `/services/oem` | Private label. |
@@ -24,11 +24,13 @@ The look is the same calm system as the group's ERP, in the colours of the logo:
 
 What we do and who we supply stand together under «خدماتنا» in a laptop's header. A phone has no such group: "More" opens nine icons, as Omar chose them (29 Dec 2026). Both lists are in `lib/nav.ts`.
 
-The footer says who the company is: one line, the commercial register with the office that keeps it, and the sales number of each region, which is nowhere else. No street address.
+The footer says who the company is: one line, the commercial register with the office that keeps it, the group's pages on other sites (`SOCIAL` in `lib/data.ts`; a new one is a line there and its mark in `components/Social.tsx`), and the sales number of each region, which is nowhere else. No street address.
 
-What the factory holds (`LICENCES` in `lib/data.ts`) is always the last part of a page, before the footer: on the home page, and after the order steps on `/supply` and the buyers' pages. Its logos pass in the same slow line as the clients', so the two never stand next to each other. After an order the visitor gets two icons, WhatsApp and call, that lead to the region he chose.
+What the factory holds (`LICENCES` in `lib/data.ts`) is always the last part of a page, before the footer: on the home page, after the order steps on `/supply` and the buyers' pages, and on `/manufacturing` and `/services/export`. It is a strip of logos and never a paragraph. Its logos pass in the same slow line as the clients', so the two never stand next to each other. After an order the visitor gets two icons, WhatsApp and call, that lead to the region he chose.
 
 Addresses of the old static site (`/products.html`, `/en/services/supply.html`, `/ar/…`) redirect permanently to these. The pages `/services/enterprises`, `/services/government` and `/services/partners` became `/supply`, `/tenders` and `/traders` and redirect to them (`MOVED` in `lib/pages.ts`). Links printed in earlier price lists still work: `/products#right-pro` opens that product's page, and `/services/supply?add=right-pro:10x18#request` opens the form with the item in it. Unknown addresses get a 404 page in the right language. Both are written into `out/` by `scripts/finish-export.mjs`.
+
+The first screen of the home page holds the group's name, the products and the clients' logos on every phone and laptop from 390 × 660 up: the photo is as tall as the window leaves room for (`--tall` in `app/styles/site.css`). The products change every 2.8 seconds (`STAY` in `components/Hero.tsx`), and only the pause button stops them. The logo, «الرئيسية» and every other link of the header, the phone's bar and the footer go to the top of their page, also when it is the page already open (`components/Go.tsx`).
 
 ## What's where
 
@@ -37,7 +39,7 @@ Addresses of the old static site (`/products.html`, `/en/services/supply.html`, 
 | `lib/data.ts` | Activities, products, sizes and packing, regions and numbers, export lines, clients. Every visible string is a pair: `[English, Arabic]`. |
 | `lib/pages.ts`, `lib/nav.ts` | The list of pages, and what the header, the phone's bar and the footer lead to. |
 | `lib/places.ts` | Governorates with the region that follows each one, and the countries of the export form. |
-| `lib/basket.ts` | What a visitor has chosen so far, kept on their own device only. |
+| `lib/basket.ts` | What a visitor has chosen so far, one order for Egypt and one for export, kept on their own device only. |
 | `lib/send.ts`, `worker/index.ts` | Sending an order with what the visit says about it, and the small program on Cloudflare that takes it. |
 | `views/` | One file per page: its content in both languages, side by side as `t("English", "عربي")`, and its title and description. |
 | `app/(ar)/…`, `app/(en)/en/…` | The routes. Each is a few lines that render a view in one language. Each language has its own root layout (`<html lang dir>`). |

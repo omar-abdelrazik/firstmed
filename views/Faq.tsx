@@ -29,7 +29,7 @@ function faqs(lang: Lang): [string, Answer][] {
        t(": choose the items and quantities, and add your phone number and governorate. Your region’s sales manager calls you with the quotation. You can also call the manager directly.", ": اختر الأصناف والكميات، واكتب رقم هاتفك ومحافظتك، ويتواصل معك مدير مبيعات منطقتك بعرض السعر. ويمكنك أيضًا الاتصال به مباشرة.")]],
     [t("Can we try samples first?", "هل يمكن تجربة عينات أولًا؟"),
       [t("Yes. In the ", "نعم. في "), [t("request form", "نموذج الطلب"), "services/supply"],
-       t(", choose “Sample” in place of a carton or a box, and write the quantities you need, so that the quotation comes with the samples.", " اختر «عينة» بدل الكرتونة أو العلبة، واكتب الكميات التي تحتاجها، لنرسل عرض السعر مع العينات.")]],
+       t(", choose “Sample” in place of “Carton”, and write the quantities you need, so that the quotation comes with the samples.", " اختر «عينة» بدل «كرتونة»، واكتب الكميات التي تحتاجها، لنرسل عرض السعر مع العينات.")]],
     [t("How do I get your prices?", "كيف أعرف الأسعار؟"),
       [t("Pharmacies receive the pharmacy price list and traders the wholesale price list, both from the sales manager for their region. Hospitals and tenders receive a quotation for their quantities. ", "تحصل الصيدليات على قائمة أسعار الصيدليات، والتجار على قائمة أسعار الجملة، من مدير مبيعات المنطقة. وتحصل المستشفيات والمناقصات على عرض سعر لكمياتها. "),
        [t("Contact us", "تواصل معنا"), "contact"], "."]],
@@ -68,7 +68,7 @@ export default function Faq({ lang }: { lang: Lang }) {
         mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })),
       }} />
       <Head title={t("Frequently asked questions", "الأسئلة الشائعة")} />
-      <div className="wrap narrow"><div className="card folds">
+      <div className="wrap"><div className="card folds">
         {list.map(([q, a]) => <details key={q}><summary>{q}<Icon name="plus" size={20} /></summary><p>{answer(a)}</p></details>)}
       </div></div>
     </>

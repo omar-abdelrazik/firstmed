@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { BRAND, CONTACT, EXPORT, REGIONS, SITE_URL } from "./data";
+import { BRAND, CONTACT, EXPORT, REGIONS, SITE_URL, SOCIAL } from "./data";
 import { href, type Lang } from "./i18n";
 
 export interface PageMeta { title: string; description: string }
@@ -55,6 +55,7 @@ export const organizationJsonLd = () => ({
   url: SITE_URL + "/",
   logo: SITE_URL + "/assets/img/brand/3ma-logo.png",
   foundingDate: BRAND.founded,
+  sameAs: SOCIAL.map((x) => x.url),
   identifier: { "@type": "PropertyValue", name: "Commercial Register, Egypt", value: "42989" },
   address: { "@type": "PostalAddress", addressLocality: "6th of October City", addressRegion: "Giza", addressCountry: "EG" },
   ...(CONTACT.email ? { email: CONTACT.email } : {}),

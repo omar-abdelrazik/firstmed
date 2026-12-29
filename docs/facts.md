@@ -14,6 +14,7 @@ The site only states what is known. Anyone can read this repository, so points t
 - **Packing:** the figures of the December 2026 price lists. The swab and the fabric bolt have no boxes per carton, so the export table says «حسب الطلب».
 - **Fabric bolt** («ثوب نون ووفن»): it is sold folded, not on a roll. English says "bolt".
 - **Licences and certificates:** `LICENCES` in `lib/data.ts`.
+- **Pages on other sites:** LinkedIn, Instagram and Facebook, `SOCIAL` in `lib/data.ts`.
 - **Privacy page** (`/privacy`): what the site and the ERP really do. It must change before any advertising or statistics tag is added.
 
 ## Images

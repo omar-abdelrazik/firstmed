@@ -4,9 +4,11 @@ import { BUYERS, type L } from "./data";
 
 export interface Place { path: string; name: L; icon: IconName }
 export const ORDER = "services/supply";
-/** What the order button says, in the words this market uses. Hospitals are asked for samples: the same form then starts each item as one. */
+/** What the order button says, in the words this market uses. Hospitals are asked for samples. */
 export const QUOTE: L = ["Request a quote", "اطلب عرض سعر"];
 export const SAMPLES: L = ["Request samples", "اطلب عينات"];
+/** Where that button leads: one form for both. Whoever pressed "samples" finds each item start as a sample, everyone else as a carton. */
+export const asks = (what: L): string => (what === SAMPLES ? `${ORDER}?samples=1` : ORDER);
 /** What we do, under one name in a laptop's header. The supply page introduces the kinds of buyers; the order form is a step further. */
 export const SERVICES: Place[] = [
   { path: "supply", name: ["Supply", "التوريدات"], icon: "supply" },

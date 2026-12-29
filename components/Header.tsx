@@ -1,19 +1,19 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { Go } from "./Go";
 import { Icon, type IconName } from "./Icon";
 import { LangLink } from "./LangLink";
 import { Sheet } from "./Sheet";
-import { useBasket } from "@/lib/basket";
+import { baskets } from "@/lib/basket";
 import { i18n, pagePath, type Lang } from "@/lib/i18n";
 import { HOUSE, LABEL, MORE, ORDER, PRODUCTS_PAGE, QUOTE, SERVICES, WHO, type Place } from "@/lib/nav";
 import { hasTabs } from "@/lib/pages";
 import { arrived, read } from "@/lib/send";
 
-/** How many items wait in the order, beside its name. */
+/** How many items wait in the order for Egypt, beside its name. */
 function Count({ lang }: { lang: Lang }) {
-  const n = Object.keys(useBasket().items).length;
+  const n = Object.keys(baskets.supply.useAll().items).length;
   return n ? <span className="count"><span className="hidden">{lang === "ar" ? "، أصناف مختارة: " : ", items chosen: "}</span>{n}</span> : null;
 }
 const useHere = () => { const { path } = pagePath(usePathname()); return (to: string) => (path === to || (to && path.startsWith(to + "/")) ? ("page" as const) : undefined); };
@@ -23,7 +23,7 @@ function ServicesMenu({ lang }: { lang: Lang }) {
   const { t, tt, link } = i18n(lang), here = useHere(), path = usePathname(), id = useId(), [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null);
   const all = [...SERVICES, ...WHO, LABEL];
   useEffect(() => setOpen(false), [path]);
-  const item = (p: Place) => <li key={p.path}><Link href={link(p.path)} aria-current={here(p.path)} onClick={() => setOpen(false)}><Icon name={p.icon} size={20} />{tt(p.name)}</Link></li>;
+  const item = (p: Place) => <li key={p.path}><Go href={link(p.path)} aria-current={here(p.path)} onClick={() => setOpen(false)}><Icon name={p.icon} size={20} />{tt(p.name)}</Go></li>;
   return (
     <div className="drop" ref={box} data-open={open || undefined}
          onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setOpen(false); }}
@@ -40,15 +40,15 @@ function ServicesMenu({ lang }: { lang: Lang }) {
 export function Header({ lang }: { lang: Lang }) {
   const { path } = pagePath(usePathname());
   useEffect(() => { arrived(); read(path); }, [path]);
-  const { t, tt, link } = i18n(lang), here = useHere(), one = (p: Place) => <Link key={p.path} href={link(p.path)} aria-current={here(p.path)}>{tt(p.name)}</Link>;
+  const { t, tt, link } = i18n(lang), here = useHere(), one = (p: Place) => <Go key={p.path} href={link(p.path)} aria-current={here(p.path)}>{tt(p.name)}</Go>;
   return (
     <header className="top"><div className="wrap">
-      <Link className="logo" href={link("")} aria-label={t("3MA Medical Supplies Group, home page", "مجموعة 3MA للمستلزمات الطبية، الصفحة الرئيسية")}>
+      <Go className="logo" href={link("")} aria-label={t("3MA Medical Supplies Group, home page", "مجموعة 3MA للمستلزمات الطبية، الصفحة الرئيسية")}>
         <img className="logo-full" src="/assets/img/brand/3ma-logo.svg" width={495} height={100} alt="" loading="lazy" /><img className="logo-mark" src="/assets/img/brand/3ma-mark.svg" width={146} height={100} alt="" />
-      </Link>
+      </Go>
       <nav aria-label={t("Main", "القائمة الرئيسية")}>{one(PRODUCTS_PAGE)}<ServicesMenu lang={lang} />{HOUSE.map(one)}</nav>
       <LangLink lang={lang} className="lang" label>{lang === "ar" ? "EN" : "عربي"}</LangLink>
-      <Link className="btn main top-order" href={link(ORDER)}>{tt(QUOTE)}<Count lang={lang} /></Link>
+      <Go className="btn main top-order" href={link(ORDER)}>{tt(QUOTE)}<Count lang={lang} /></Go>
     </div></header>
   );
 }
@@ -57,7 +57,7 @@ export function Header({ lang }: { lang: Lang }) {
 export function Tabs({ lang }: { lang: Lang }) {
   const { t, tt, link } = i18n(lang), here = useHere(), { path } = pagePath(usePathname()), [more, setMore] = useState(false);
   if (!hasTabs(path)) return null;
-  const tab = (to: string, name: string, icon: IconName) => <Link href={link(to)} aria-current={to ? here(to) : path ? undefined : "page"}><Icon name={icon} size={22} /><span>{name}</span>{icon === "order" && <Count lang={lang} />}</Link>;
+  const tab = (to: string, name: string, icon: IconName) => <Go href={link(to)} aria-current={to ? here(to) : path ? undefined : "page"}><Icon name={icon} size={22} /><span>{name}</span>{icon === "order" && <Count lang={lang} />}</Go>;
   return (
     <>
       <nav className="tabs" aria-label={t("Quick links", "روابط سريعة")}>
@@ -65,7 +65,7 @@ export function Tabs({ lang }: { lang: Lang }) {
         <button type="button" aria-haspopup="dialog" aria-expanded={more} data-here={MORE.some((p) => here(p.path)) || undefined} onClick={() => setMore(true)}><Icon name="more" size={22} /><span>{t("More", "المزيد")}</span></button>
       </nav>
       {more && <Sheet lang={lang} title={t("More", "المزيد")} onClose={() => setMore(false)}>
-        <div className="more-grid" onClick={(e) => { if ((e.target as Element).closest("a")) setMore(false); }}>{MORE.map((p) => <Link key={p.path} href={link(p.path)} aria-current={here(p.path)}><Icon name={p.icon} size={24} /><span>{tt(p.name)}</span></Link>)}</div>
+        <div className="more-grid" onClick={(e) => { if ((e.target as Element).closest("a")) setMore(false); }}>{MORE.map((p) => <Go key={p.path} href={link(p.path)} aria-current={here(p.path)}><Icon name={p.icon} size={24} /><span>{tt(p.name)}</span></Go>)}</div>
       </Sheet>}
     </>
   );

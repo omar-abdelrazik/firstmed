@@ -39,7 +39,7 @@ export interface Buyer {
   points: { id?: string; name: L; text: L; more?: { name: L; path: string } }[];
 }
 /** The ways from a first request to a delivery, in STEPS. */
-export type Way = "order" | "small" | "trader" | "hospital" | "export";
+export type Way = "order" | "trader" | "hospital" | "export";
 export interface Client { name: L; logo: string; wordmark?: boolean }
 export interface Size { key: string; w: number; h: number; pcs: number; carton: number; set: string }
 export interface Variant { key: string; label: L; pcs: number; carton: number; img: string; cut: string }
@@ -47,6 +47,8 @@ export interface Product {
   id: string; cat: string; line?: L; made?: boolean; badge?: L;
   unit: "box" | "pack" | "roll";
   name: L; short: L; desc: L; img: string; bg: string;
+  /** the colour printed on its box: a dot of it stands beside the name in the packing table */
+  dot: string;
   /** the same photo lifted off its background, for the tiles and the home page */
   cut: string;
   /** there is no other photo: the lifted one is shown whole wherever the product appears */
@@ -172,6 +174,13 @@ export const CONTACT: { wa: string; email: string | null; address: L; register: 
   register: ["Commercial Register no. 42989, 6th of October Investment Office", "سجل تجاري رقم 42989، مكتب استثمار 6\u00A0أكتوبر"],
 };
 
+/** The group's own pages, in the order they stand in the footer. The next one (TikTok, say) is a line here and its mark in components/Social.tsx. */
+export const SOCIAL: { id: "linkedin" | "instagram" | "facebook"; name: string; url: string }[] = [
+  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/company/147195419/" },
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/3mamedical/" },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597614234264" },
+];
+
 /** What the factory holds, each with the mark of the body behind it.
  *  Nothing goes in here until the owners hold it. `h` is how tall the mark stands on a phone, so that a wide one and a round one look the same size. */
 export const LICENCES: { id: string; logo: string; h: number; text: [L, L] }[] = [
@@ -258,16 +267,15 @@ const SEND: [L, L] = [["Send your request", "أرسل الطلب"], ["Your organ
 const OFFER: [L, L] = [["Receive the quotation", "استلم عرض السعر"], ["Your region’s sales manager calls you with it.", "يتواصل معك مدير مبيعات منطقتك بالأسعار."]];
 const RECEIVE: [L, L] = [["Receive your order", "استلم طلبك"], ["Once you approve the quotation, in any governorate.", "بعد موافقتك على العرض، في أي محافظة."]];
 /** From the first request to the delivery, as suppliers who sell this way write it: choose, send, receive the offer, receive the goods.
- *  A hospital goes another way: samples for its technical committee first, then the quantities and the contract. */
+ *  A hospital goes another way: samples first, then the quantities. No step speaks of what it does with the samples. */
 export const STEPS: Record<Way, [L, L][]> = {
-  order: [[["Choose the items", "اختر الأصناف"], ["By the carton, by the box, or a sample to try first.", "بالكرتونة أو بالعلبة، أو عينة للتجربة أولًا."]], SEND, OFFER, RECEIVE],
-  small: [[["Choose the items", "اختر الأصناف"], ["Start with one box to try, or order by the carton.", "ابدأ بعلبة واحدة للتجربة، أو بالكرتونة."]], SEND, OFFER, RECEIVE],
+  order: [[["Choose the items", "اختر الأصناف"], ["By the carton, or a sample to try first.", "بالكرتونة، أو عينة للتجربة أولًا."]], SEND, OFFER, RECEIVE],
   trader: [[["Choose the items and quantities", "اختر الأصناف والكميات"], ["By the carton, or a sample of each first.", "بالكرتونة، أو عينة من كل صنف أولًا."]], SEND, OFFER, RECEIVE],
   hospital: [
-    [["Ask for a sample of each size", "اطلب عينة من كل مقاس"], ["And write the quantities you need, so that we can work out the price.", "واكتب الكميات التي تحتاجها، لنحسب لك السعر."]],
+    [["Ask for a sample of each size", "اطلب عينة من كل مقاس"], ["And write roughly how much you need, so that we can work out the price.", "واكتب الكميات التي تحتاجها تقريبًا، لنحسب لك السعر."]],
     [["Receive the samples and the quotation", "استلم العينات وعرض السعر"], ["With copies of our licences and certificates.", "ومعهما نسخ التراخيص والشهادات."]],
-    [["Examine them", "افحصها مع اللجنة الفنية"], ["With your technical committee, and the wards that will use them.", "وجرّبها في الأقسام التي ستستخدمها."]],
-    [["Agree the supply with us", "اتفق معنا على التوريد"], ["The quantities, the delivery dates and the contract.", "الكميات ومواعيد التسليم والتعاقد."]],
+    [["Agree the quantities with us", "اتفق معنا على الكميات"], ["And on the delivery dates and the contract.", "وعلى مواعيد التسليم والتعاقد."]],
+    [["Receive your order", "استلم طلبك"], ["On the dates agreed, in any governorate.", "في المواعيد المتفق عليها، في أي محافظة."]],
   ],
   export: [
     [["Choose the items and quantities", "اختر الأصناف والكميات"], ["And the country they go to.", "والدولة التي ستصل إليها."]],
@@ -295,21 +303,21 @@ export const BUYERS: Buyer[] = [
     ]
   },
   {
-    "id": "clinics", "as": "clinic", "icon": "clinic", "steps": "small",
+    "id": "clinics", "as": "clinic", "icon": "clinic", "steps": "order",
     "name": ["Clinics and medical centres", "العيادات والمراكز الطبية"],
     "title": ["Supplies for clinics and medical centres", "نورّد للعيادات والمراكز الطبية"],
-    "lead": ["By the box, in quantities that suit daily use.", "بالعلبة، وبكميات تناسب الاستهلاك اليومي."],
-    "about": ["Dressings, swabs and non-woven fabric for clinics and medical centres in every governorate of Egypt, by the box, in quantities that suit daily use.", "غيارات وسواب وثوب نون ووفن للعيادات والمراكز الطبية في كل محافظات مصر، بالعلبة وبكميات تناسب الاستهلاك اليومي."],
+    "lead": ["Dressings, swabs and non-woven fabric, delivered in every governorate.", "غيارات وسواب وثوب نون ووفن، بتسليم في كل المحافظات."],
+    "about": ["Dressings, swabs and non-woven fabric for clinics and medical centres in every governorate of Egypt, with a sales manager in each region who handles the quotation and the delivery.", "غيارات وسواب وثوب نون ووفن للعيادات والمراكز الطبية في كل محافظات مصر، مع مدير مبيعات لكل منطقة يتولى عرض السعر والتسليم."],
     "photo": "img/cut/right-pro-6x8.webp",
     "alt": ["The 6 × 8 cm adhesive dressing with its box and pouch", "الغيار الطبي اللاصق مقاس 6 × 8 سم مع علبته وعبوته"],
     "points": [
-      { "name": ["Boxes that suit a clinic", "علب تناسب العيادة"], "text": ["Adhesive dressings in boxes of 20, or 75 for the 6 × 8 cm size.", "الغيار اللاصق في علب 20 قطعة، أو 75 قطعة لمقاس 6 × 8 سم."] },
+      { "name": ["By the carton", "بالكرتونة"], "text": ["Adhesive dressings come 18 to 38 boxes to a carton, depending on the size.", "الغيار اللاصق من 18 إلى 38 علبة في الكرتونة، حسب المقاس."] },
       { "name": ["For the examination room", "لغرفة الكشف"], "text": ["Dressings for minor wounds, swabs for cleaning, and non-woven fabric for the couch.", "غيار للجروح البسيطة، وسواب للتنظيف، وثوب نون ووفن لفرش السرير."] },
       { "name": ["Someone in your region", "متابعة من منطقتك"], "text": ["Your region’s sales manager handles the quotation and the delivery.", "مدير مبيعات منطقتك يتولى معك عرض السعر والتسليم."] }
     ]
   },
   {
-    "id": "pharmacies", "as": "pharmacy", "icon": "pharmacy", "prices": true, "steps": "small",
+    "id": "pharmacies", "as": "pharmacy", "icon": "pharmacy", "prices": true, "steps": "order",
     "name": ["Pharmacies", "الصيدليات"],
     "title": ["Supplies for pharmacies", "نورّد للصيدليات"],
     "lead": ["A price list for pharmacies, in every governorate.", "قائمة أسعار خاصة بالصيدليات، في كل المحافظات."],
@@ -378,6 +386,7 @@ export const PRODUCTS: Product[] = [
     "img": "img/products/set-rp-10x18.webp",
     "cut": "img/cut/right-pro.webp",
     "bg": "#E1F1E7",
+    "dot": "#F37023",
     "sizes": [
       { "key": "6x8", "w": 6, "h": 8, "pcs": 75, "carton": 18, "set": "img/products/set-rp-6x8.webp" },
       { "key": "10x12", "w": 10, "h": 12, "pcs": 20, "carton": 38, "set": "img/products/set-rp-10x12.webp" },
@@ -410,6 +419,7 @@ export const PRODUCTS: Product[] = [
     "img": "img/products/set-pad-10x10.webp",
     "cut": "img/cut/pads.webp",
     "bg": "#DDEAE3",
+    "dot": "#24277E",
     "sizes": [
       { "key": "10x10", "w": 10, "h": 10, "pcs": 25, "carton": 40, "set": "img/products/set-pad-10x10.webp" },
       { "key": "10x20", "w": 10, "h": 20, "pcs": 15, "carton": 40, "set": "img/products/set-pad-10x20.webp" },
@@ -446,6 +456,7 @@ export const PRODUCTS: Product[] = [
     "img": "img/products/set-eye.webp",
     "cut": "img/cut/eye-pad.webp",
     "bg": "#FCECDD",
+    "dot": "#7D2F4B",
     "uses": [
       ["Covering the eye after eye surgery", "تغطية العين بعد عمليات العيون"],
       ["Protecting an injured eye", "حماية العين المصابة"],
@@ -475,6 +486,7 @@ export const PRODUCTS: Product[] = [
     "img": "img/cut/swab.webp",
     "cut": "img/cut/swab.webp",
     "bg": "#EAF3EE",
+    "dot": "#009A4E",
     "uses": [
       ["Cleaning and covering wounds during dressing changes", "تنظيف الجروح وتغطيتها أثناء تغيير الغيار"],
       ["Clinics, emergency rooms and wards", "العيادات والطوارئ والأقسام"],
@@ -501,6 +513,7 @@ export const PRODUCTS: Product[] = [
     "img": "img/cut/fabric-roll.webp",
     "cut": "img/cut/fabric-roll.webp",
     "bg": "#EAF3EE",
+    "dot": "#7DC39C",
     "uses": [
       ["Covering examination couches and treatment beds", "فرش أسرّة الكشف وأسرّة العلاج"],
       ["Making single-use sheets and covers", "تصنيع الملايات والأغطية التي تُستخدم مرة واحدة"],

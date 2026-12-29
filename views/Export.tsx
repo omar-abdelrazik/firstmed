@@ -1,6 +1,6 @@
 import { Head, PackTable, Part, Points, Steps } from "@/components/blocks";
 import { OrderForm } from "@/components/OrderForm";
-import { ExportLines } from "@/components/People";
+import { ExportLines, Licences } from "@/components/People";
 import { i18n, type Lang } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/seo";
 
@@ -24,11 +24,12 @@ export default function Export({ lang }: { lang: Lang }) {
       <Part id="offer" title={t("For importers", "للمستورد")}>
         <Points items={[
           { name: t("Labels", "بيانات العبوة"), text: t("Every box is labelled in Arabic and English: name, size and pieces.", "كل علبة عليها الاسم والمقاس وعدد القطع، بالعربية والإنجليزية.") },
-          { name: t("Documents", "المستندات"), text: t("The factory is licensed by the Egyptian Drug Authority, holds an ISO 13485 certificate, and is in the exporters’ register. Copies of the licences and certificates needed for export are available on request.", "المصنع مرخص من هيئة الدواء المصرية، وحاصل على شهادة ISO 13485، ومقيّد في سجل المصدرين. ونسخ التراخيص والشهادات اللازمة للتصدير متاحة عند الطلب.") },
+          { name: t("Documents", "المستندات"), text: t("Copies of the licences and certificates your market asks for, on request.", "نسخ التراخيص والشهادات التي يطلبها سوقك، عند الطلب.") },
         ]} />
       </Part>
       <Steps lang={lang} of="export" />
       <Part id="range" title={t("Packing data", "بيانات التعبئة")}><PackTable lang={lang} /></Part>
+      <Licences lang={lang} />
     </>
   );
 }

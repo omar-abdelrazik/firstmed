@@ -1,23 +1,23 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Choose, Seg, Stepper, Units } from "./fields";
 import { Icon } from "./Icon";
 import { Img, SHOW } from "./Img";
 import { isDrawn, SizeChart } from "./SizeChart";
-import { basket, useBasket } from "@/lib/basket";
+import { baskets } from "@/lib/basket";
 import { fmt, i18n, type Lang } from "@/lib/i18n";
 import type { GroupView, ItemView } from "@/lib/items";
-import { reader, startsAs, still } from "@/lib/send";
+import { ORDER } from "@/lib/nav";
 
-/** One button that adds the item; once it is in the order, its quantity takes the button's place. */
+/** One button that adds a carton of the item; once it is in the order, its quantity takes the button's place. */
 function AddItem({ lang, g, row }: { lang: Lang; g: GroupView; row: ItemView }) {
-  const { t, link } = i18n(lang), x = useBasket().items[row.id], kind = useSyncExternalStore(still, reader, () => "");
-  if (!x) return <button type="button" className="btn warm" onClick={() => basket.put(row.id, 1, startsAs(kind, row))}><Icon name="plus" size={18} />{t("Add to your order", "أضف إلى الطلب")}</button>;
+  const { t, link } = i18n(lang), basket = baskets.supply, x = basket.useAll().items[row.id];
+  if (!x) return <button type="button" className="btn main big" onClick={() => basket.put(row.id, 1, row.unit)}><Icon name="plus" size={18} />{t("Add to your order", "أضف إلى الطلب")}</button>;
   return (
     <div className="added">
       <span className="qty"><Stepper lang={lang} name={`${g.name} ${row.size}`} value={x.n} onChange={(n) => basket.put(row.id, n, x.u)} /><Units lang={lang} value={x.u} own={row.per ? undefined : row.unit} samples onChange={(u) => basket.put(row.id, u === "sample" ? 1 : x.n, u)} /></span>
-      <Link className="btn warm" href={link("services/supply")}>{t("Review your order", "مراجعة الطلب")}</Link>
+      <Link className="btn main big" href={link(ORDER)}>{t("Review your order", "مراجعة الطلب")}</Link>
     </div>
   );
 }

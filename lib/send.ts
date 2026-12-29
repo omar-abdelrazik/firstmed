@@ -1,6 +1,5 @@
 import { BUYERS } from "./data";
 import { pagePath } from "./i18n";
-import type { Unit } from "./words";
 
 /** Sending an order: it is recorded at the factory first and gets a number. WhatsApp comes after, and stands in if recording fails. */
 export interface OrderSent {
@@ -54,9 +53,5 @@ export const cameFrom = (): string => kept(FROM) ?? "";
 /** Whoever reads the page for pharmacies finds the form open on "pharmacy". They can still choose another. */
 export function read(path: string): void { const b = BUYERS.find((x) => x.id === path); if (b) keep(KIND, b.as); }
 export const reader = (): string => kept(KIND) ?? "";
-/** Hospitals try samples first: a technical committee examines them before anything is bought. */
+/** Hospitals and tenders try samples before they buy, so the form offers them some. */
 export const triesFirst = (kind: string): boolean => kind === "hospital" || kind === "public";
-/** What an item starts as for this buyer: a sample for a hospital, a box for a pharmacy or a clinic, a carton for everyone else. */
-export const startsAs = (kind: string, r: { per: number | null; unit: Unit }): Unit => (triesFirst(kind) ? "sample" : r.per && (kind === "pharmacy" || kind === "clinic") ? "box" : r.unit);
-/** For useSyncExternalStore: the kind of buyer whose page was read does not change while a page is open. */
-export const still = () => () => {};
